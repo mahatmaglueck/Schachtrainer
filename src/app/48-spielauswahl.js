@@ -443,7 +443,7 @@ function spSetupHTML() {
     tabs = [
       ['reise', stT(['Reise', 'Journey'])],
       ['spezial', stT(['Spezial', 'Special'])],
-      ...(mtOK() ? [['freunde', T('kz.nc')]] : []),
+      ...(mtOK() && SPV.zweck !== 'neun' ? [['freunde', T('kz.nc')]] : []),
     ]
       .map(
         ([id, t]) =>
@@ -604,6 +604,7 @@ function spBindSetup(st) {
       (b.onclick = () => {
         const id = b.dataset.spc;
         if (SPV.zweck === 'wahl') return spNimm(id);
+        if (SPV.zweck === 'neun') return neunNimm(id); // 46b-schach960.js
         if (SPV.zweck !== 'ueben') return (rvAsks(id) ? rvChallenge : cpOpen)(id);
         // Auf „Trainieren“ stehen die Übungen auf der Karte des Gegners. In der Vorbereitung wechselt er gleich.
         if (view !== 'gegner') return cpOpen(id);

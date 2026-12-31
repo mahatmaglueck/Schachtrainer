@@ -380,7 +380,15 @@ function charMove() {
       coPrefetch();
     }
   };
-  if (c.id == 'schatten' && (!SH.none || Date.now() - SH.t > 3e5) && window.__SERVER && typeof api == 'function') {
+  // Aus einer eigenen Startstellung helfen weder Eröffnungen noch der Server, der von der Grundstellung aus rechnet.
+  const eigen = !!game.__start;
+  if (
+    !eigen &&
+    c.id == 'schatten' &&
+    (!SH.none || Date.now() - SH.t > 3e5) &&
+    window.__SERVER &&
+    typeof api == 'function'
+  ) {
     shLoad().then(d => {
       if (!active()) return;
       if (d && !SH.none) shadowMove(d, play);
@@ -392,8 +400,8 @@ function charMove() {
     });
     return;
   }
-  const bk = c.bot ? null : charBook(c);
-  if (!bk && window.__SERVER && typeof api == 'function') {
+  const bk = c.bot || eigen ? null : charBook(c);
+  if (!bk && !eigen && window.__SERVER && typeof api == 'function') {
     const moves = game.history({ verbose: true }).map(m => m.from + m.to + (m.promotion || ''));
     api('/api/play/move', {
       method: 'POST',
@@ -453,11 +461,12 @@ function charMove() {
       }, 500);
       return;
     }
-    if (c.sf && !GV.busy) {
-      sfMove(fen, c.sf, c.ms).then(u => {
+    const sf = c.sf || (eigen && c.elo >= 1800 && Math.max(0, Math.min(20, Math.round((c.elo - 1500) / 45))));
+    if (sf && !GV.busy) {
+      sfMove(fen, sf, c.ms || 800).then(u => {
         if (!active()) return;
-        if (u) play(u, `${c.n}: Stockfish-Stufe ${c.sf} · ${Math.round(performance.now() - t0)} ms`);
-        else think(fen, c.ms, mv => play(mv, TRACE));
+        if (u) play(u, `${c.n}: Stockfish-Stufe ${sf} · ${Math.round(performance.now() - t0)} ms`);
+        else think(fen, c.ms || 800, mv => play(mv, TRACE));
       });
       return;
     }
@@ -562,7 +571,7 @@ function playTap(n) {
   )
     return;
   const p = game.get(n);
-  if (p && p.color == side) {
+  if (p && p.color == side && !zugTurm(game, sel, n)) {
     sel = sel == n ? null : n;
     if (sel) {
       lotteZug(p.type);
@@ -573,7 +582,7 @@ function playTap(n) {
     return;
   }
   if (!sel) return;
-  const legal = game.moves({ square: sel, verbose: true }).filter(m => m.to == n);
+  const legal = zugAuf(game, sel, n);
   if (!legal.length) {
     sel = null;
     draw();
@@ -850,6 +859,7 @@ function trainerPgn() {
   if (game.__start) {
     headers.SetUp = '1';
     headers.FEN = game.__start;
+    if (neunVon(game.__odds) !== null) headers.Variant = 'Chess960';
   }
   const tags = Object.entries(headers)
     .map(([k, v]) => '[' + k + ' "' + v.replace(/["\\\r\n\[\]]/g, ' ') + '"]')

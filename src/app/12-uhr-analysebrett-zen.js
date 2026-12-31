@@ -207,7 +207,7 @@ function zVarTap(n) {
   if (!ZV) ZV = { base: Z.i, g: new Chess(zVarStartFen()), sel: null, ev: null, busy: false };
   const g = ZV.g,
     p = g.get(n);
-  if (p && p.color == g.turn()) {
+  if (p && p.color == g.turn() && !zugTurm(g, ZV.sel, n)) {
     ZV.sel = ZV.sel == n ? null : n;
     renderZen();
     return;
@@ -216,7 +216,7 @@ function zVarTap(n) {
     if (!g.history().length) ZV = null;
     return;
   }
-  const legal = g.moves({ square: ZV.sel, verbose: true }).filter(m => m.to == n);
+  const legal = zugAuf(g, ZV.sel, n);
   if (!legal.length) {
     ZV.sel = null;
     renderZen();

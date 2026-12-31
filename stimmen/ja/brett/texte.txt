@@ -2345,6 +2345,30 @@ gustav: [warmly] ハリネズミは待つ。突くのは、すべての駒が整
 [gustav-kfd0e3bae]
 gustav: [warmly] ハリネズミには忍耐を。急な攻めは中央を開かせてしまう。
 
+[gustav-k20348e59]
+gustav: [warmly] よいか、ここでは本は役に立たぬ。
+
+[gustav-k93c18e7c]
+gustav: [warmly] 隅のナイトには早くもっと良いマスが必要です。
+
+[gustav-k84ba4299]
+gustav: [warmly] 隅のクイーンには開いた斜線が必要です。
+
+[gustav-k1dfbc9df]
+gustav: [warmly] 隅のビショップには開いた斜線が必要です。
+
+[gustav-k8a3d53e0]
+gustav: [warmly] まずナイトとビショップを出します。
+
+[gustav-k3f0be4eb]
+gustav: [warmly] 短いキャスリングがいちばん早いです。
+
+[gustav-k75a2a959]
+gustav: [warmly] 長いキャスリングがいちばん早いです。
+
+[gustav-k7889125a]
+gustav: [warmly] どちら側のキャスリングも同じくらい良いです。
+
 [erna-k9a611673]
 erna: [warmly] 最後の一手で何が変わった？
 
@@ -2629,6 +2653,30 @@ erna: [warmly] ハリネズミは待つ。突くのは、すべての駒が整�
 [erna-ka041cf14]
 erna: [warmly] ハリネズミには忍耐を。急な攻めは中央を開かせてしまう。
 
+[erna-k6ce112b7]
+erna: [warmly] あらまあ、ごちゃまぜだね！
+
+[erna-k176b2c56]
+erna: [warmly] 隅のナイトには早くもっと良いマスが必要です。
+
+[erna-k28e89dc7]
+erna: [warmly] 隅のクイーンには開いた斜線が必要です。
+
+[erna-k2cea8305]
+erna: [warmly] 隅のビショップには開いた斜線が必要です。
+
+[erna-k6fcda89e]
+erna: [warmly] まずナイトとビショップを出します。
+
+[erna-k21e73175]
+erna: [warmly] 短いキャスリングがいちばん早いです。
+
+[erna-kc59c976f]
+erna: [warmly] 長いキャスリングがいちばん早いです。
+
+[erna-k8f90c014]
+erna: [warmly] どちら側のキャスリングも同じくらい良いです。
+
 [theo-kb49acad9]
 theo: [calmly] 最後の一手で何が変わった？
 
@@ -2909,6 +2957,30 @@ theo: [calmly] ハリネズミは待つ。突くのは、すべての駒が整�
 
 [theo-k98875f26]
 theo: [calmly] ハリネズミには忍耐を。急な攻めは中央を開かせてしまう。
+
+[theo-k1162cd21]
+theo: [calmly] 全部ちがう場所だ、わくわくする！
+
+[theo-kb678e2c4]
+theo: [calmly] 隅のナイトには早くもっと良いマスが必要です。
+
+[theo-k8522e8c1]
+theo: [calmly] 隅のクイーンには開いた斜線が必要です。
+
+[theo-k49ab4ab7]
+theo: [calmly] 隅のビショップには開いた斜線が必要です。
+
+[theo-k014c7448]
+theo: [calmly] まずナイトとビショップを出します。
+
+[theo-k808c10e3]
+theo: [calmly] 短いキャスリングがいちばん早いです。
+
+[theo-kc23c7961]
+theo: [calmly] 長いキャスリングがいちばん早いです。
+
+[theo-k4e89af72]
+theo: [calmly] どちら側のキャスリングも同じくらい良いです。
 
 [fridolin-ka42cf78a]
 fridolin: [dryly] 最後の一手で何が変わりましたか？
@@ -3209,6 +3281,30 @@ fridolin: [dryly] ハリネズミは待つ。突くのは、すべての駒が�
 [fridolin-k888627a7]
 fridolin: [dryly] ハリネズミには忍耐を。急な攻めは中央を開かせてしまう。
 
+[fridolin-k3ecc8051]
+fridolin: [dryly] どうぞよくご覧ください。
+
+[fridolin-ka2a01113]
+fridolin: [dryly] 隅のナイトには早くもっと良いマスが必要です。
+
+[fridolin-kd9bd0540]
+fridolin: [dryly] 隅のクイーンには開いた斜線が必要です。
+
+[fridolin-kcdd88cc4]
+fridolin: [dryly] 隅のビショップには開いた斜線が必要です。
+
+[fridolin-kb5a87429]
+fridolin: [dryly] まずナイトとビショップを出します。
+
+[fridolin-kb4fa2cb4]
+fridolin: [dryly] 短いキャスリングがいちばん早いです。
+
+[fridolin-k4eccf8f2]
+fridolin: [dryly] 長いキャスリングがいちばん早いです。
+
+[fridolin-kae4ae0c5]
+fridolin: [dryly] どちら側のキャスリングも同じくらい良いです。
+
 [irina-k23f09fe8]
 irina: [coolly] 最後の一手で何が変わった？
 
@@ -3495,6 +3591,30 @@ irina: [coolly] ハリネズミは待つ。突くのは、すべての駒が整�
 
 [irina-k17e9867f]
 irina: [coolly] ハリネズミには忍耐を。急な攻めは中央を開かせてしまう。
+
+[irina-kb99b422c]
+irina: [coolly] まず見る。それから指す。
+
+[irina-kdf3a537b]
+irina: [coolly] 隅のナイトには早くもっと良いマスが必要です。
+
+[irina-k10575168]
+irina: [coolly] 隅のクイーンには開いた斜線が必要です。
+
+[irina-k86b4447c]
+irina: [coolly] 隅のビショップには開いた斜線が必要です。
+
+[irina-k8f4ef3f1]
+irina: [coolly] まずナイトとビショップを出します。
+
+[irina-ke706eccc]
+irina: [coolly] 短いキャスリングがいちばん早いです。
+
+[irina-k0461481a]
+irina: [coolly] 長いキャスリングがいちばん早いです。
+
+[irina-kd03f61fd]
+irina: [coolly] どちら側のキャスリングも同じくらい良いです。
 
 [gustav-k92c09431]
 gustav: [warmly] 練習に適した局面はありません。一手ずつ振り返れます。

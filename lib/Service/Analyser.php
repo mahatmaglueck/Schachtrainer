@@ -105,7 +105,7 @@ class Analyser {
 			foreach (array_slice($s['ex'], 0, 12) as $e) {
 				$u = '/^[a-h][1-8][a-h][1-8][qrbn]?$/';
 				if (is_array($e) && in_array($e['t'] ?? '', ['hang', 'mate', 'mated', 'other'], true)
-					&& is_string($e['fen'] ?? null) && preg_match('#^[1-8pnbrqkPNBRQK/]+ [wb] [KQkq-]+ [a-h1-8-]+ \d+ \d+$#', $e['fen'])
+					&& is_string($e['fen'] ?? null) && preg_match('#^[1-8pnbrqkPNBRQK/]+ [wb] [KQA-Hkqa-h-]+ [a-h1-8-]+ \d+ \d+$#', $e['fen'])
 					&& preg_match($u, (string)($e['pre'] ?? '')) && preg_match($u, (string)($e['best'] ?? '')) && preg_match($u, (string)($e['mine'] ?? ''))) {
 					$reply = is_string($e['reply'] ?? null) && preg_match($u, $e['reply']) ? ['reply' => $e['reply']] : [];
 					$line = self::line($e['line'] ?? null, $e['best']);

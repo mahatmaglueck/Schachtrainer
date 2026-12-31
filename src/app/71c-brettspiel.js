@@ -160,6 +160,11 @@ function ebSchonWeiter(S, ist) {
 }
 // Der Turm zog zuerst: Das kann noch eine Rochade werden, also länger warten.
 function ebTurmZuerst(S, m) {
+  // In Schach960 kann auch der erste Schritt des Königs oder des Turms schon ein erlaubter Zug für sich sein.
+  if (S.g.frc?.())
+    return S.g
+      .moves({ verbose: true })
+      .some(x => x.frc && [x.from + x.frc[0], x.to + x.frc[1]].includes(m.from + m.to));
   if (m.piece !== 'r') return false;
   const r = S.ich === 'w' ? '1' : '8';
   return S.g
@@ -373,8 +378,9 @@ function ebWarnen(m) {
 EB.nachstellen = (S, m, falsch) => {
   const r = m.to[1],
     L = [m.from, m.to];
-  if (m.flags.includes('k')) L.push('h' + r, 'f' + r);
-  if (m.flags.includes('q')) L.push('a' + r, 'd' + r);
+  if (m.frc) L.push(...m.frc);
+  else if (m.flags.includes('k')) L.push('h' + r, 'f' + r);
+  else if (m.flags.includes('q')) L.push('a' + r, 'd' + r);
   if (m.flags.includes('e')) L.push(m.to[0] + m.from[1]);
   const N = L.map(ebFeldNr);
   return falsch.every(i => N.includes(i)) ? falsch.concat(N.slice(0, 2)).filter((x, i, a) => a.indexOf(x) === i) : null;

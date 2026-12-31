@@ -243,7 +243,7 @@ async function daRechne(fen, zeig, noch) {
         }
       };
       SF.w.postMessage('setoption name MultiPV value 3');
-      SF.w.postMessage('position fen ' + fen);
+      sfFen(fen);
       SF.w.postMessage('go depth 18 movetime 4000');
     });
     if (!noch()) return;
@@ -425,13 +425,13 @@ ${
       }
       const g = new Chess(at.fen);
       bdPromoEnd();
-      if (g.get(f)?.color === g.turn()) {
+      if (g.get(f)?.color === g.turn() && !zugTurm(g, sel, f)) {
         sel = sel === f ? null : f;
         return brett();
       }
       if (!sel) return;
       const ab = sel,
-        L = g.moves({ square: ab, verbose: true }).filter(m => m.to === f);
+        L = zugAuf(g, ab, f);
       if (L[0]?.promotion) return void bdPromo(f, g.turn(), k => spiel(ab + f + k), el);
       sel = null;
       if (L.length) spiel(ab + f);

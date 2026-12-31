@@ -151,7 +151,7 @@ class SocialController extends Controller {
 		if (!$to || count($to) > 10) {
 			return new JSONResponse(['detail' => 'Bitte mindestens eine Person auswählen.'], 400);
 		}
-		if (!preg_match('#^[rnbqkpRNBQKP1-8/]{15,90} [wb] [KQkq-]{1,4} [a-h1-8-]{1,2} \d{1,3} \d{1,4}$#', $fen) || !preg_match('/^([a-h][1-8][a-h][1-8][qrbn]? ?){2,8}$/', trim($moves))) {
+		if (!preg_match('#^[rnbqkpRNBQKP1-8/]{15,90} [wb] [KQA-Hkqa-h-]{1,4} [a-h1-8-]{1,2} \d{1,3} \d{1,4}$#', $fen) || !preg_match('/^([a-h][1-8][a-h][1-8][qrbn]? ?){2,8}$/', trim($moves))) {
 			return new JSONResponse(['detail' => 'Ungültige Stellung'], 400);
 		}
 		$id = substr(bin2hex(random_bytes(6)), 0, 10);

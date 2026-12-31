@@ -157,6 +157,8 @@ var Chess = function(fen) {
       { square: SQUARES.h8, flag: BITS.KSIDE_CASTLE }
     ]
   }
+  /* Schachtrainer: Schach960. frc merkt sich, dass diese Partie so begonnen hat. */
+  var frc = false
 
   var board = new Array(128)
   var kings = { w: EMPTY, b: EMPTY }
@@ -190,6 +192,11 @@ var Chess = function(fen) {
     half_moves = 0
     move_number = 1
     history = []
+    frc = false
+    ROOKS.w[0].square = SQUARES.a1
+    ROOKS.w[1].square = SQUARES.h1
+    ROOKS.b[0].square = SQUARES.a8
+    ROOKS.b[1].square = SQUARES.h8
     if (!keep_headers) header = {}
     update_setup(generate_fen())
   }
@@ -229,17 +236,8 @@ var Chess = function(fen) {
 
     turn = tokens[1]
 
-    if (tokens[2].indexOf('K') > -1) {
-      castling.w |= BITS.KSIDE_CASTLE
-    }
-    if (tokens[2].indexOf('Q') > -1) {
-      castling.w |= BITS.QSIDE_CASTLE
-    }
-    if (tokens[2].indexOf('k') > -1) {
-      castling.b |= BITS.KSIDE_CASTLE
-    }
-    if (tokens[2].indexOf('q') > -1) {
-      castling.b |= BITS.QSIDE_CASTLE
+    for (var c = 0; c < tokens[2].length; c++) {
+      set_castling(tokens[2].charAt(c))
     }
 
     ep_square = tokens[3] === '-' ? EMPTY : SQUARES[tokens[3]]
@@ -249,6 +247,77 @@ var Chess = function(fen) {
     update_setup(generate_fen())
 
     return true
+  }
+
+  /* Schachtrainer: ein Zeichen aus dem Rochadefeld. KQkq meint den äußersten Turm auf dieser Seite des Königs,
+   * ein Buchstabe wie „B“ den Turm auf der b-Linie. Steht dort keiner, bleibt es bei den üblichen Feldern.
+   */
+  function set_castling(ch) {
+    if (ch === '-') return
+    var color = ch < 'a' ? WHITE : BLACK
+    var side = ch.toLowerCase()
+    var base = color === WHITE ? SQUARES.a1 : SQUARES.a8
+    var king = kings[color]
+    var home = king !== EMPTY && rank(king) === rank(base)
+    var short = side === 'k'
+    var square = base + (short ? 7 : 0)
+    if (side !== 'k' && side !== 'q') {
+      square = base + side.charCodeAt(0) - 97
+      short = square > king
+      if (!home || !is_rook(square, color)) return
+    } else if (home) {
+      for (var i = square; i !== king; i += short ? -1 : 1) {
+        if (is_rook(i, color)) {
+          square = i
+          break
+        }
+      }
+    }
+    ROOKS[color][short ? 1 : 0].square = square
+    castling[color] |= short ? BITS.KSIDE_CASTLE : BITS.QSIDE_CASTLE
+    if (is_rook(square, color) && home && !usual(color, short)) frc = true
+  }
+
+  function is_rook(square, color) {
+    return !!board[square] && board[square].type === ROOK && board[square].color === color
+  }
+
+  /* König auf e und Turm auf a oder h: die Rochade wie im normalen Schach */
+  function usual(color, short) {
+    return file(kings[color]) === 4 && file(ROOKS[color][short ? 1 : 0].square) === (short ? 7 : 0)
+  }
+
+  /* Hat in dieser Stellung noch jemand eine Rochade mit König oder Turm auf einem anderen Feld?
+   * Dann heißt jede Rochade „König auf den eigenen Turm“, so wie es auch Stockfish und Lichess schreiben.
+   */
+  function frc_now() {
+    if (!frc) return false
+    for (var c in castling) {
+      if (castling[c] & BITS.KSIDE_CASTLE && !usual(c, true)) return true
+      if (castling[c] & BITS.QSIDE_CASTLE && !usual(c, false)) return true
+    }
+    return false
+  }
+
+  /* Rochade in Schach960: Alle Felder, über die König und Turm ziehen, sind bis auf die beiden frei,
+   * und der König steht und zieht nirgends im Schach.
+   */
+  function frc_castle(moves, us, them, short) {
+    var flag = short ? BITS.KSIDE_CASTLE : BITS.QSIDE_CASTLE
+    var king = kings[us]
+    var rook = ROOKS[us][short ? 1 : 0].square
+    var base = us === WHITE ? SQUARES.a1 : SQUARES.a8
+    var king_to = base + (short ? 6 : 2)
+    var rook_to = base + (short ? 5 : 3)
+    if (!(castling[us] & flag) || !is_rook(rook, us)) return
+    var last = Math.max(king, rook, king_to, rook_to)
+    for (var i = Math.min(king, rook, king_to, rook_to); i <= last; i++) {
+      if (i !== king && i !== rook && board[i] != null) return
+    }
+    for (var j = Math.min(king, king_to); j <= Math.max(king, king_to); j++) {
+      if (attacked(them, j)) return
+    }
+    moves.push({ color: us, from: king, to: rook, flags: flag, piece: KING, frc: [king_to, rook_to] })
   }
 
   /* TODO: this function is pretty much crap - it validates structure but
@@ -294,7 +363,7 @@ var Chess = function(fen) {
     }
 
     /* 5th criterion: 3th field is a valid castle-string? */
-    if (!/^(KQ?k?q?|Qk?q?|kq?|q|-)$/.test(tokens[2])) {
+    if (!/^(KQ?k?q?|Qk?q?|kq?|q|-|(?=.)[A-HKQ]{0,2}[a-hkq]{0,2})$/.test(tokens[2])) {
       return { valid: false, error_number: 5, error: errors[5] }
     }
 
@@ -378,25 +447,33 @@ var Chess = function(fen) {
       }
     }
 
-    var cflags = ''
-    if (castling[WHITE] & BITS.KSIDE_CASTLE) {
-      cflags += 'K'
-    }
-    if (castling[WHITE] & BITS.QSIDE_CASTLE) {
-      cflags += 'Q'
-    }
-    if (castling[BLACK] & BITS.KSIDE_CASTLE) {
-      cflags += 'k'
-    }
-    if (castling[BLACK] & BITS.QSIDE_CASTLE) {
-      cflags += 'q'
-    }
+    var cflags =
+      castling_flag(WHITE, true) +
+      castling_flag(WHITE, false) +
+      castling_flag(BLACK, true) +
+      castling_flag(BLACK, false)
 
     /* do we have an empty castling flag? */
     cflags = cflags || '-'
     var epflags = ep_square === EMPTY ? '-' : algebraic(ep_square)
 
     return [fen, turn, cflags, epflags, half_moves, move_number].join(' ')
+  }
+
+  /* K, Q, k, q. Steht weiter außen noch ein Turm, nennt der Buchstabe der Linie den richtigen. */
+  function castling_flag(color, short) {
+    if (!(castling[color] & (short ? BITS.KSIDE_CASTLE : BITS.QSIDE_CASTLE))) return ''
+    var flag = short ? 'k' : 'q'
+    var square = ROOKS[color][short ? 1 : 0].square
+    if (frc) {
+      for (var i = square + (short ? 1 : -1); !(i & 0x88); i += short ? 1 : -1) {
+        if (is_rook(i, color)) {
+          flag = algebraic(square).charAt(0)
+          break
+        }
+      }
+    }
+    return color === WHITE ? flag.toUpperCase() : flag
   }
 
   function set_header(args) {
@@ -607,8 +684,14 @@ var Chess = function(fen) {
      * single square move generation on the king's square
      */
     if (!single_square || last_sq === kings[us]) {
+      var other = frc_now()
+      if (other) {
+        frc_castle(moves, us, them, true)
+        frc_castle(moves, us, them, false)
+      }
+
       /* king-side castling */
-      if (castling[us] & BITS.KSIDE_CASTLE) {
+      if (!other && castling[us] & BITS.KSIDE_CASTLE) {
         var castling_from = kings[us]
         var castling_to = castling_from + 2
 
@@ -624,7 +707,7 @@ var Chess = function(fen) {
       }
 
       /* queen-side castling */
-      if (castling[us] & BITS.QSIDE_CASTLE) {
+      if (!other && castling[us] & BITS.QSIDE_CASTLE) {
         var castling_from = kings[us]
         var castling_to = castling_from - 2
 
@@ -883,8 +966,18 @@ var Chess = function(fen) {
     var them = swap_color(us)
     push(move)
 
-    board[move.to] = board[move.from]
-    board[move.from] = null
+    if (move.frc) {
+      var king = board[move.from]
+      var rook = board[move.to]
+      board[move.from] = board[move.to] = null
+      board[move.frc[0]] = king
+      board[move.frc[1]] = rook
+      kings[us] = move.frc[0]
+      castling[us] = ''
+    } else {
+      board[move.to] = board[move.from]
+      board[move.from] = null
+    }
 
     /* if ep capture, remove the captured pawn */
     if (move.flags & BITS.EP_CAPTURE) {
@@ -901,7 +994,7 @@ var Chess = function(fen) {
     }
 
     /* if we moved the king */
-    if (board[move.to].type === KING) {
+    if (!move.frc && board[move.to].type === KING) {
       kings[board[move.to].color] = move.to
 
       /* if we castled, move the rook next to the king */
@@ -989,6 +1082,15 @@ var Chess = function(fen) {
 
     var us = turn
     var them = swap_color(turn)
+
+    if (move.frc) {
+      var king = board[move.frc[0]]
+      var rook = board[move.frc[1]]
+      board[move.frc[0]] = board[move.frc[1]] = null
+      board[move.from] = king
+      board[move.to] = rook
+      return move
+    }
 
     board[move.from] = board[move.to]
     board[move.from].type = move.piece // to undo any promotions
@@ -1180,6 +1282,7 @@ var Chess = function(fen) {
     move.san = move_to_san(move, false)
     move.to = algebraic(move.to)
     move.from = algebraic(move.from)
+    if (move.frc) move.frc = move.frc.map(algebraic)
 
     var flags = ''
 
@@ -1661,6 +1764,19 @@ var Chess = function(fen) {
             break
           }
         }
+        /* Schach960: Die Rochade geht auch über das Zielfeld des Königs und immer auch über den Turm. */
+        for (var k = 0; frc && !move_obj && k < moves.length; k++) {
+          var m = moves[k]
+          var short = m.flags & BITS.KSIDE_CASTLE
+          if (
+            (short || m.flags & BITS.QSIDE_CASTLE) &&
+            move.from === algebraic(m.from) &&
+            (move.to === algebraic(m.frc ? m.frc[0] : m.to) ||
+              move.to === algebraic(ROOKS[m.color][short ? 1 : 0].square))
+          ) {
+            move_obj = m
+          }
+        }
       }
 
       /* failed to find move */
@@ -1676,6 +1792,11 @@ var Chess = function(fen) {
       make_move(move_obj)
 
       return pretty_move
+    },
+
+    /* Schachtrainer: Rochiert hier jemand noch wie in Schach960? */
+    frc: function() {
+      return frc_now()
     },
 
     undo: function() {

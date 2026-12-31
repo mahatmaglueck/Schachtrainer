@@ -148,13 +148,13 @@ async function pTap(n, promotion) {
   bdPromoEnd();
   const g = new Chess(P.fen),
     p = g.get(n);
-  if (p && p.color == g.turn()) {
+  if (p && p.color == g.turn() && !zugTurm(g, P.sel, n)) {
     P.sel = P.sel == n ? null : n;
     renderPuzzle();
     return;
   }
   if (!P.sel) return;
-  const legal = g.moves({ square: P.sel, verbose: true }).filter(m => m.to == n);
+  const legal = zugAuf(g, P.sel, n);
   if (!legal.length) {
     P.sel = null;
     renderPuzzle();

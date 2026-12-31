@@ -129,7 +129,7 @@ function szZwei(fen, ms) {
         ja();
       };
       SF.w.postMessage('setoption name MultiPV value 2');
-      SF.w.postMessage('position fen ' + fen);
+      sfFen(fen);
       SF.w.postMessage(`go depth 16 movetime ${ms}`);
     });
     if (mrPartie() && !SF.leise?.ab) mrMerke(MR.zwei, fen, L);

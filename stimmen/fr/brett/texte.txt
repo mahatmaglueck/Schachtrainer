@@ -2351,6 +2351,30 @@ gustav: [warmly] Le hérisson attend. La poussée vient quand toutes les pièces
 [gustav-k87a32bd0]
 gustav: [warmly] Contre le hérisson, il faut de la patience. Une attaque hâtive lui ouvre le centre.
 
+[gustav-k8e97e544]
+gustav: [warmly] Écoute, ici aucun livre n’aide.
+
+[gustav-k89989f2f]
+gustav: [warmly] Le cavalier dans le coin a vite besoin d’une meilleure case.
+
+[gustav-kd2200b55]
+gustav: [warmly] La dame dans le coin a besoin d’une diagonale libre.
+
+[gustav-k06455ba4]
+gustav: [warmly] Le fou dans le coin a besoin d’une diagonale libre.
+
+[gustav-k64686db3]
+gustav: [warmly] D’abord sortent cavaliers et fous.
+
+[gustav-kbfced4a4]
+gustav: [warmly] Le petit roque est le plus rapide.
+
+[gustav-kcd66edb6]
+gustav: [warmly] Le grand roque est le plus rapide.
+
+[gustav-k91a2fba2]
+gustav: [warmly] Le roque va aussi bien d’un côté que de l’autre.
+
 [erna-kc6c21f9e]
 erna: [warmly] Qu’a changé le dernier coup ?
 
@@ -2641,6 +2665,30 @@ erna: [warmly] Le hérisson attend. La poussée vient quand toutes les pièces s
 [erna-k828c9f86]
 erna: [warmly] Contre le hérisson, il faut de la patience. Une attaque hâtive lui ouvre le centre.
 
+[erna-kdb0ba403]
+erna: [warmly] Eh bien, quel désordre !
+
+[erna-k282e8d91]
+erna: [warmly] Le cavalier dans le coin a vite besoin d’une meilleure case.
+
+[erna-k997ae68f]
+erna: [warmly] La dame dans le coin a besoin d’une diagonale libre.
+
+[erna-k930d6382]
+erna: [warmly] Le fou dans le coin a besoin d’une diagonale libre.
+
+[erna-k6c9285f1]
+erna: [warmly] D’abord sortent cavaliers et fous.
+
+[erna-kc26b6442]
+erna: [warmly] Le petit roque est le plus rapide.
+
+[erna-k3a223b18]
+erna: [warmly] Le grand roque est le plus rapide.
+
+[erna-k9a5a2bd4]
+erna: [warmly] Le roque va aussi bien d’un côté que de l’autre.
+
 [theo-kde0243fc]
 theo: [calmly] Qu’a changé le dernier coup ?
 
@@ -2927,6 +2975,30 @@ theo: [calmly] Le hérisson attend. La poussée vient quand toutes les pièces s
 
 [theo-k05206cf8]
 theo: [calmly] Contre le hérisson, il faut de la patience. Une attaque hâtive lui ouvre le centre.
+
+[theo-k0e562753]
+theo: [calmly] Tout est ailleurs, passionnant !
+
+[theo-kb1287377]
+theo: [calmly] Le cavalier dans le coin a vite besoin d’une meilleure case.
+
+[theo-k9580dcbd]
+theo: [calmly] La dame dans le coin a besoin d’une diagonale libre.
+
+[theo-k3c28185c]
+theo: [calmly] Le fou dans le coin a besoin d’une diagonale libre.
+
+[theo-k9f3a78cb]
+theo: [calmly] D’abord sortent cavaliers et fous.
+
+[theo-k7c4e1cac]
+theo: [calmly] Le petit roque est le plus rapide.
+
+[theo-k636ebb9e]
+theo: [calmly] Le grand roque est le plus rapide.
+
+[theo-k2cbc838a]
+theo: [calmly] Le roque va aussi bien d’un côté que de l’autre.
 
 [fridolin-k1dd685f7]
 fridolin: [dryly] Qu’a changé le dernier coup ?
@@ -3227,6 +3299,30 @@ fridolin: [dryly] Le hérisson attend. La poussée vient quand toutes les pièce
 [fridolin-k1911bdd5]
 fridolin: [dryly] Contre le hérisson, il faut de la patience. Une attaque hâtive lui ouvre le centre.
 
+[fridolin-k3e15fa8c]
+fridolin: [dryly] Regardez bien, je vous prie.
+
+[fridolin-k4a0227d4]
+fridolin: [dryly] Le cavalier dans le coin a vite besoin d’une meilleure case.
+
+[fridolin-ke143adee]
+fridolin: [dryly] La dame dans le coin a besoin d’une diagonale libre.
+
+[fridolin-kc3cea54d]
+fridolin: [dryly] Le fou dans le coin a besoin d’une diagonale libre.
+
+[fridolin-k7e92eb6c]
+fridolin: [dryly] D’abord sortent cavaliers et fous.
+
+[fridolin-k998ed823]
+fridolin: [dryly] Le petit roque est le plus rapide.
+
+[fridolin-kfc5c5505]
+fridolin: [dryly] Le grand roque est le plus rapide.
+
+[fridolin-k0d512fbd]
+fridolin: [dryly] Le roque va aussi bien d’un côté que de l’autre.
+
 [irina-kb9619b5f]
 irina: [coolly] Qu’a changé le dernier coup ?
 
@@ -3519,6 +3615,30 @@ irina: [coolly] Le hérisson attend. La poussée vient quand toutes les pièces 
 
 [irina-k19bbf5dd]
 irina: [coolly] Contre le hérisson, il faut de la patience. Une attaque hâtive lui ouvre le centre.
+
+[irina-k1065b2f3]
+irina: [coolly] Regarde d’abord, joue ensuite.
+
+[irina-k7712ed3c]
+irina: [coolly] Le cavalier dans le coin a vite besoin d’une meilleure case.
+
+[irina-k7aeff976]
+irina: [coolly] La dame dans le coin a besoin d’une diagonale libre.
+
+[irina-k97183da5]
+irina: [coolly] Le fou dans le coin a besoin d’une diagonale libre.
+
+[irina-k23477844]
+irina: [coolly] D’abord sortent cavaliers et fous.
+
+[irina-k63a4e4cb]
+irina: [coolly] Le petit roque est le plus rapide.
+
+[irina-k7c2c284d]
+irina: [coolly] Le grand roque est le plus rapide.
+
+[irina-kc071b885]
+irina: [coolly] Le roque va aussi bien d’un côté que de l’autre.
 
 [gustav-k6a827822]
 gustav: [warmly] Aucune position à travailler. Tu peux rejouer la partie coup par coup.

@@ -52,6 +52,12 @@ module.exports=async function pruefen(browser,out){
    await p.evaluate(()=>PRF.wecker?.());await p.waitForTimeout(400);assert.deepEqual([s.puts.length,await p.evaluate(()=>PRF.jetzt)],[1,null])
    await p.evaluate(()=>goPartien());await s.weiter();await p.waitForFunction(()=>L.rows.find(g=>g.id===31).ready,null,{timeout:15000})
    assert.deepEqual(s.errors,[]);await p.close()})(),
+  // 4 · Eine eigene Startstellung (Vorgabe, Schach960) kann der Server nicht lesen: Die prüft das Gerät auch dann, wenn der Server sonst alles übernimmt.
+  (async()=>{const s=await seite(390),{p}=s,uci=[],offen=[31,32];s.W.alive=true
+   await p.route('**/api/games/pending**',r=>r.fulfill({json:offen.filter(id=>!s.G.get(id).summary).map(id=>({id,pgn:s.G.get(id).pgn}))}));await p.route('**/api/games/uci',r=>{uci.push(...r.request().postDataJSON().items);r.fulfill({json:{saved:1}})})
+   s.G.get(32).pgn='[Variant "Chess960"]\n[SetUp "1"]\n[FEN "rk5r/pppppppp/8/8/8/8/PPPPPPPP/RK5R w KQkq - 0 1"]\n[Result "1-0"]\n\n1. O-O O-O-O 2. e4 e5 3. d4 exd4 1-0'
+   await s.liste();await s.weiter();await p.waitForFunction(()=>L.rows.find(g=>g.id===32).ready);assert.deepEqual([s.puts.map(x=>x[0]),uci.map(x=>x.id)],[[32],[31]]);assert.equal(s.puts[0][1].analysis.an.length,7)
+   assert.deepEqual(s.errors,[]);await p.close()})(),
   // 3 · Prüft der Server von selbst, rechnet der Browser nichts. Was sich nicht lesen lässt, hält die anderen nicht auf.
   (async()=>{const s=await seite(390),{p}=s;s.W.alive=true;await s.liste();await s.weiter();await p.waitForFunction(()=>!!PRF.wecker);assert.deepEqual([s.puts.length,s.W.fragen],[0,1])
    s.W.alive=false;s.G.get(31).pgn='kaputt';await s.weiter();await p.waitForFunction(()=>PRF.aus.has(31));await s.weiter();await p.waitForFunction(()=>L.rows.find(g=>g.id===32).ready);assert.deepEqual(s.puts.map(x=>x[0]),[32])

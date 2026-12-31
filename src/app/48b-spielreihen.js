@@ -243,8 +243,8 @@ function spPersonKey(p) {
   const bot = ['lichess', 'chesscom'].includes(p.src) ? pfBot({ site: p.src, name: p.name }) : null;
   return bot ? 'b' + bot.id : 'pp:' + p.k;
 }
-// Jemand zum Spielen, nicht „Alle“, „Zu zweit am Brett“ oder „Freund herausfordern“
-const spPerson = x => !['more', 'duo-neu', 'invite'].includes(x.id);
+// Jemand zum Spielen, nicht „Alle“, „Zu zweit am Brett“, „Schach960“ oder „Freund herausfordern“
+const spPerson = x => !['more', 'duo-neu', 'neun', 'invite'].includes(x.id);
 function spFriends(nur) {
   const out = spPeople()
     // Was noch läuft, steht unter „Offene Partien“. Hier stehen Leute, gegen die schon eine Partie zu Ende ging.
@@ -266,6 +266,7 @@ function spFriends(nur) {
       };
     });
   out.push({ id: 'duo-neu', art: { ic: 'users' }, t: T('zz.t'), go: () => zzSeite() });
+  out.push({ id: 'neun', art: { ic: 'wuerfel' }, t: T('neun.t'), go: () => neunSeite() });
   // Herausfordern geht nur innerhalb der Nextcloud. Die Karte steht immer da, damit die Reihe nie fehlt (Wunsch von René, 26.12.2026).
   if (mtOK()) out.push({ id: 'invite', art: { ic: 'plus' }, t: T('sp.invite'), go: spInvite });
   return out;
@@ -594,7 +595,7 @@ function spSide() {
   const G = [
     ['spOpen', T('sp.open'), spOpen()],
     reihe('spBots', 'Bots', spBots),
-    reihe('spFriends', T('mt.tab'), spFriends),
+    reihe('spFriends', T('sp.spiele'), spFriends),
     ['spMini', T('jr.mini'), spMinis()],
     ['spPlat', T('sp.plat'), spPlatCards()],
   ];

@@ -2230,6 +2230,30 @@ gustav: [warmly] Der Igel wartet ab. Der Vorstoß kommt erst, wenn alle Figuren 
 [gustav-k32091152]
 gustav: [warmly] Gegen den Igel hilft Geduld. Wer überstürzt angreift, öffnet ihm die Mitte.
 
+[gustav-ke649525b]
+gustav: [warmly] Horch, hier hilft kein Buch.
+
+[gustav-k0d32640d]
+gustav: [warmly] Der Springer in der Ecke braucht bald ein besseres Feld.
+
+[gustav-kc4d4648d]
+gustav: [warmly] Die Dame in der Ecke braucht eine freie Diagonale.
+
+[gustav-k1a521d48]
+gustav: [warmly] Der Läufer in der Ecke braucht eine freie Diagonale.
+
+[gustav-k0daaa33e]
+gustav: [warmly] Erst kommen Springer und Läufer heraus.
+
+[gustav-k8cf0321d]
+gustav: [warmly] Die kurze Rochade geht am schnellsten.
+
+[gustav-kee70751d]
+gustav: [warmly] Die lange Rochade geht am schnellsten.
+
+[gustav-kf5513977]
+gustav: [warmly] Rochieren geht nach beiden Seiten.
+
 [erna-k100e2b7e]
 erna: [warmly] Was hat der letzte Zug verändert?
 
@@ -2520,6 +2544,30 @@ erna: [warmly] Der Igel wartet ab. Der Vorstoß kommt erst, wenn alle Figuren st
 [erna-kf97e6dbc]
 erna: [warmly] Gegen den Igel hilft Geduld. Wer überstürzt angreift, öffnet ihm die Mitte.
 
+[erna-ke66f93a3]
+erna: [warmly] Na so was, alles durcheinander!
+
+[erna-k6cdb75e3]
+erna: [warmly] Der Springer in der Ecke braucht bald ein besseres Feld.
+
+[erna-k17615f13]
+erna: [warmly] Die Dame in der Ecke braucht eine freie Diagonale.
+
+[erna-k10c654f2]
+erna: [warmly] Der Läufer in der Ecke braucht eine freie Diagonale.
+
+[erna-k9a69f708]
+erna: [warmly] Erst kommen Springer und Läufer heraus.
+
+[erna-k73b87d77]
+erna: [warmly] Die kurze Rochade geht am schnellsten.
+
+[erna-k9be7f503]
+erna: [warmly] Die lange Rochade geht am schnellsten.
+
+[erna-k6b83a661]
+erna: [warmly] Rochieren geht nach beiden Seiten.
+
 [theo-kc8aa38e8]
 theo: [calmly] Was hat der letzte Zug verändert?
 
@@ -2806,6 +2854,30 @@ theo: [calmly] Der Igel wartet ab. Der Vorstoß kommt erst, wenn alle Figuren st
 
 [theo-k6917837a]
 theo: [calmly] Gegen den Igel hilft Geduld. Wer überstürzt angreift, öffnet ihm die Mitte.
+
+[theo-k3d5520df]
+theo: [calmly] Alles steht anders, spannend!
+
+[theo-k30e920f5]
+theo: [calmly] Der Springer in der Ecke braucht bald ein besseres Feld.
+
+[theo-k2b9f9665]
+theo: [calmly] Die Dame in der Ecke braucht eine freie Diagonale.
+
+[theo-k9feb6280]
+theo: [calmly] Der Läufer in der Ecke braucht eine freie Diagonale.
+
+[theo-k95b725c6]
+theo: [calmly] Erst kommen Springer und Läufer heraus.
+
+[theo-k72a99305]
+theo: [calmly] Die kurze Rochade geht am schnellsten.
+
+[theo-kffd0df85]
+theo: [calmly] Die lange Rochade geht am schnellsten.
+
+[theo-ke78ae02f]
+theo: [calmly] Rochieren geht nach beiden Seiten.
 
 [fridolin-kf188749b]
 fridolin: [dryly] Was hat der letzte Zug verändert?
@@ -3106,6 +3178,30 @@ fridolin: [dryly] Der Igel wartet ab. Der Vorstoß kommt erst, wenn alle Figuren
 [fridolin-kf93651dd]
 fridolin: [dryly] Gegen den Igel hilft Geduld. Wer überstürzt angreift, öffnet ihm die Mitte.
 
+[fridolin-kf780630b]
+fridolin: [dryly] Bitte sehen Sie genau hin.
+
+[fridolin-k6b9a0576]
+fridolin: [dryly] Der Springer in der Ecke braucht bald ein besseres Feld.
+
+[fridolin-k7b02457a]
+fridolin: [dryly] Die Dame in der Ecke braucht eine freie Diagonale.
+
+[fridolin-kd28eaf49]
+fridolin: [dryly] Der Läufer in der Ecke braucht eine freie Diagonale.
+
+[fridolin-kc3085bc1]
+fridolin: [dryly] Erst kommen Springer und Läufer heraus.
+
+[fridolin-ka27816d2]
+fridolin: [dryly] Die kurze Rochade geht am schnellsten.
+
+[fridolin-k3b9dfdea]
+fridolin: [dryly] Die lange Rochade geht am schnellsten.
+
+[fridolin-k13a1d6b8]
+fridolin: [dryly] Rochieren geht nach beiden Seiten.
+
 [irina-k900a3393]
 irina: [coolly] Was hat der letzte Zug verändert?
 
@@ -3398,6 +3494,30 @@ irina: [coolly] Der Igel wartet ab. Der Vorstoß kommt erst, wenn alle Figuren s
 
 [irina-k8bab9345]
 irina: [coolly] Gegen den Igel hilft Geduld. Wer überstürzt angreift, öffnet ihm die Mitte.
+
+[irina-k89bfdd2d]
+irina: [coolly] Schau erst, dann zieh.
+
+[irina-kb5b1de5e]
+irina: [coolly] Der Springer in der Ecke braucht bald ein besseres Feld.
+
+[irina-kd0614952]
+irina: [coolly] Die Dame in der Ecke braucht eine freie Diagonale.
+
+[irina-k01dff461]
+irina: [coolly] Der Läufer in der Ecke braucht eine freie Diagonale.
+
+[irina-kebb59a09]
+irina: [coolly] Erst kommen Springer und Läufer heraus.
+
+[irina-k488728fa]
+irina: [coolly] Die kurze Rochade geht am schnellsten.
+
+[irina-kf7a2e9d2]
+irina: [coolly] Die lange Rochade geht am schnellsten.
+
+[irina-k8ca652d0]
+irina: [coolly] Rochieren geht nach beiden Seiten.
 
 [gustav-k8a9dc086]
 gustav: [warmly] Keine passende Übungsstellung. Du kannst die Partie Zug für Zug nachspielen.
