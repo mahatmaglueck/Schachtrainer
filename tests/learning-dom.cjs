@@ -1915,26 +1915,26 @@ async function checkPlaySide(w){
   run("$('cpw').__close()");assert.ok(now()===elo&&run('RV.active')===null,'Zurück heißt: heute nicht');assert.equal(q('#spBots [data-td]:not([data-td=next]) small.hot'),null,'Nach der Absage fragt heute niemand erneut')
   run('spSetup()');q(`#spsetup [data-spc="${id}"]`).click()
   assert.ok(!q('#cpw [data-rvyes]')&&q('#cpw [data-pract=play]'),'Auswählen fragt nach der Absage nicht erneut')
-  // Später doch annehmen: 200 Elo mehr in der Liste, Start zählt als Revanche
+  // Später doch annehmen: Die Stärke bleibt, sie wächst nur mit den Partien (#351). Der Start zählt als Revanche.
   q('#cpw [data-rvgo]').click();q('#cpw [data-rvyes]').click()
-  assert.equal(now(),elo+200);assert.ok(q(`#spsetup [data-spc="${id}"]`).textContent.includes((elo+200).toLocaleString('de')))
+  assert.equal(now(),elo);run(`rvState()[${J}].e=37;prPaint(${J});renderChars();spSeitePaint()`);assert.equal(now(),elo+37);assert.ok(q(`#spsetup [data-spc="${id}"]`).textContent.includes((elo+37).toLocaleString('de')))
   assert.equal(q('#cpw [data-rvgo]'),null)
   q('#cpw [data-pract=play]').click()
-  assert.equal(run('RV.active+"|"+RV.b+"|"+curChar().elo'),id+'|200|'+(elo+200))
+  assert.equal(run('RV.active+"|"+RV.b+"|"+curChar().elo'),id+'|37|'+(elo+37))
   // Der Bonus gehört zur Partie: Fortsetzen behält ihn, auch wenn die Liste sich ändert
   run("game.move('e4');game.move('e5');spSave();spBack()")
-  run(`rvState()[${J}].on=0;spResume()`)
-  assert.equal(run('RV.active+"|"+curChar().elo'),id+'|'+(elo+200))
+  run(`rvState()[${J}].e=0;spResume()`)
+  assert.equal(run('RV.active+"|"+curChar().elo'),id+'|'+(elo+37))
   // Sieg: Stufe steigt, nächste Rückkehr in sieben Tagen, die Stärke bleibt
-  run(`spBack();ls.set('ot-spsave','');rvState()[${J}].on=1;spStart(spOpp(${J}),'w','off');PG.over={res:'1-0'};side='w';rvAfter()`)
-  assert.equal(run(`JSON.stringify([rvState()[${J}].lv,rvState()[${J}].next>Date.now()+6*864e5,rvBonus(${J}),rvLive(${J}),rvDue().length])`),'[1,true,200,false,0]')
+  run(`spBack();ls.set('ot-spsave','');Object.assign(rvState()[${J}],{on:1,e:37});spStart(spOpp(${J}),'w','off');PG.over={res:'1-0'};side='w';rvAfter()`)
+  assert.equal(run(`JSON.stringify([rvState()[${J}].lv,rvState()[${J}].next>Date.now()+6*864e5,rvBonus(${J}),rvLive(${J}),rvDue().length])`),'[1,true,37,false,0]')
   run(`PG.over=null;spBack();rvState()[${J}].next=0`)
-  // Zweite Rückkehr bietet zweimal 200 Elo auf die Ausgangsstärke
-  run(`rvChallenge(${J})`);assert.ok(q('#cpw .rvElo').textContent.includes((elo+400).toLocaleString('de')))
-  q('#cpw [data-rvyes]').click();assert.equal(now(),elo+400)
+  // Die zweite Rückkehr nennt die erreichte Stärke und lässt sie, wie sie ist
+  run(`rvChallenge(${J})`);assert.ok(q('#cpw .rvElo').textContent.includes((elo+37).toLocaleString('de')))
+  q('#cpw [data-rvyes]').click();assert.equal(now(),elo+37)
   q('#cpw [data-rvoff]').click();assert.equal(now(),elo,'Zurück zur gewohnten Stärke')
   // Geschichte und Vorgaben bleiben ohne Bonus
-  run(`rvState()[${J}].on=2;HJ.s.duel={k:'dorf1',bot:${J}};SP.c=${J};setMode('play',true)`)
+  run(`Object.assign(rvState()[${J}],{on:2,e:37});HJ.s.duel={k:'dorf1',bot:${J}};SP.c=${J};setMode('play',true)`)
   assert.equal(run('String(RV.active)+"|"+RV.b'),'null|0');run('HJ.s.duel=null;spBack()')
   // Alle offenen Rivalen, die am längsten wartenden zuerst
   run("window.__lock=hjLocked;hjLocked=()=>false;HJ.s.riv={};RV_IDS.forEach((x,i)=>HJ.s.riv[x]={lv:0,next:100-i});ls.set('ot-spsave','');$('cpw')?.__close?.();renderChars()")

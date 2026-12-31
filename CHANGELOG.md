@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.60 – 2026-12-31
+
+- **Lotte, Ben, Mira, Kai, Vera und dein Schatten gehen mit dir mit.** Gewinnst du gegen sie 12 Elo, werden sie um 12 stärker. Verlierst du 12, werden sie um 12 schwächer. Vorher wurden sie in Sprüngen von 200 stärker und nie wieder schwächer.
+- Das beginnt nach deinem ersten Sieg gegen die Figur. Unter ihre Start-Elo aus der Reise fällt niemand, und Partien der Geschichte behalten ihre feste Stärke.
+- Die Revanche bleibt als Einladung, nur ohne den großen Sprung.
+- **Gemeinsam am Brett ohne zweite Rückfrage**: Wählst du „Brett über … verbinden“ und ist das Brett dort schon verbunden, könnt ihr sofort zusammen spielen. Die andere Person muss nicht mehr zustimmen.
+
 ## 1.95.59 – 2026-12-31
 
 - **Ein Brett für zwei**: Sitzt ihr zusammen an einem elektronischen Brett, zieht ihr jetzt auch in Partien gegen Freunde, im Turnier und in Minispielen beide direkt dort. Es reicht, wenn ein Gerät mit dem Brett verbunden ist.

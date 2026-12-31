@@ -1,14 +1,19 @@
 /* ================= Rivalen kehren zurück =================
    Wen du besiegt hast, der übt weiter: 7 Tage nach deiner letzten Partie will er eine Revanche.
-   Beim Auswählen fragt er selbst. Nach „Annehmen“ steht er 200 Elo stärker in der Bot-Liste (höchstens dreimal).
-   Schlägst du ihn so, behält er die Stärke und fragt nach weiteren 7 Tagen erneut.
-   Zustand: HJ.s.riv[id] = {lv: gewonnene Revanchen, next: Rückkehr, on: angenommene Stufe, no: Tag der Absage}.
+   Beim Auswählen fragt er selbst (höchstens dreimal). Schlägst du ihn, fragt er nach weiteren 7 Tagen erneut.
+   Seine Elo geht nach jeder Partie gegen ihn mit deiner mit, um gleich viele Punkte in dieselbe Richtung (René, 31.12.2026, #351): Gewinnst du,
+   hat er geübt, verlierst du, wird er wieder leichter. Tiefer als seine Start-Elo in der Reise geht es nie, höher als RV_HOCH darüber auch nicht.
+   Zustand: HJ.s.riv[id] = {lv: gewonnene Revanchen, next: Rückkehr, on: angenommene Stufe, no: Tag der Absage, e: Elo über dem Start}.
+   Bis 1.95.59 brachte jede angenommene Revanche 200 Elo auf einmal. Wo e noch fehlt, zählt dieser Stand weiter.
    RV beschreibt die laufende Partie: Gegner, Bonus und ob sie als Revanche zählt. */
 const RV_IDS = ['lotte', 'ben', 'mira', 'kai', 'vera', 'schatten'],
   RV_DAY = 864e5,
   RV_WAIT = 7,
   RV_MAX = 3,
-  RV_STEP = 200;
+  RV_STEP = 200,
+  RV_HOCH = 600,
+  // Darüber spielt auch der stärkste Bot nicht besser.
+  RV_ENDE = 2400;
 const RV = { active: null, id: null, b: 0 };
 const RV_SAY = {
   lotte: [
@@ -40,7 +45,33 @@ function rvWins(id) {
   return o ? (typeof o.w == 'number' ? o.w : o.w ? 1 : 0) : 0;
 }
 function rvBonus(id) {
-  return RV_STEP * (rvState()[id]?.on || 0);
+  const r = rvState()[id];
+  return r?.e ?? RV_STEP * (r?.on || 0);
+}
+// Ist er in der Geschichte gerade dran, spielt er dort mit fester Stärke, außer du hast seine Revanche angenommen.
+const rvPlus = id => (spStep(id) && !rvLive(id) ? 0 : rvBonus(id));
+// d: was die Partie an deiner Elo geändert hat
+function rvMit(id, d) {
+  const start = CHARS.find(c => c.id === id).elo,
+    r = (rvState()[id] = rvState()[id] || { lv: 0, next: Date.now() + RV_WAIT * RV_DAY });
+  r.e = Math.max(0, Math.min(RV_HOCH, RV_ENDE - start, rvBonus(id) + d));
+}
+{
+  const e0 = hjEloGame;
+  hjEloGame = function () {
+    // Der Sieg, mit dem alles anfängt, zählt noch nicht. Partien der Geschichte auch nicht.
+    const id = view === 'spiel' && mode === 'play' && game ? curChar()?.id : null,
+      zaehlt = RV_IDS.includes(id) && RV.id === id && rvWins(id) > 0 && !(HJ.s.duel?.bot === id && !HJ.s.duel.rv),
+      r = e0.apply(this, arguments);
+    if (r?.d && zaehlt)
+      try {
+        rvMit(id, r.d);
+        hjSave();
+      } catch (e) {
+        stErr(e);
+      }
+    return r;
+  };
 }
 // Angenommen und noch nicht gewonnen
 function rvLive(id) {
@@ -70,7 +101,7 @@ function rvAsks(id) {
   hjBoost = function (id) {
     const b = b0.apply(this, arguments);
     try {
-      return b + (view === 'spiel' && mode === 'play' && !SPV.sel && RV.id === id ? RV.b : rvBonus(id));
+      return b + (view === 'spiel' && mode === 'play' && !SPV.sel && RV.id === id ? RV.b : rvPlus(id));
     } catch (e) {
       stErr(e);
     }
@@ -159,10 +190,8 @@ function rvAfter() {
 /* Die Figur fragt dort, wo du bist: auf ihrer Karte oder in der Zeile auf „Heute“. Auf ihrer Karte
    heißt „Zurück“: heute nicht (René, 27.12.2026). Auf „Heute“ lässt „Zurück“ die Zeile stehen, „Jetzt nicht“ räumt sie weg. */
 function rvElo(id) {
-  const r = rvState()[id],
-    now = spOpp(id).elo - rvBonus(id),
-    n = x => Number(x).toLocaleString(LANG || 'de');
-  return T('rv.elo', { a: n(now + RV_STEP * (r.lv + 1)), b: n(now) });
+  const c = spOpp(id);
+  return T('rv.done', { n: c.n, e: Number(c.elo).toLocaleString(LANG || 'de') });
 }
 const rvYes = () => `<button type="button" class="btn pri" data-rvyes>${esc(T('rv.yes'))}</button>`;
 const rvHTML = id =>
@@ -170,6 +199,8 @@ const rvHTML = id =>
 function rvAnswer(id, yes) {
   const r = rvState()[id];
   if (yes) {
+    // Der bisherige Stand bleibt, die Zusage allein macht niemanden stärker.
+    r.e = rvBonus(id);
     r.on = r.lv + 1;
     delete r.no;
   } else r.no = hjToday();
@@ -209,7 +240,7 @@ function rvAsk(id) {
 function rvNormal(id) {
   const r = rvState()[id];
   if (!r) return;
-  r.on = 0;
+  r.on = r.e = 0;
   rvAnswer(id, false);
   prPaint(id);
   spSeitePaint();
