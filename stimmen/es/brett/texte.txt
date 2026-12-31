@@ -2351,6 +2351,30 @@ gustav: [warmly] El erizo espera. El avance llega cuando todas las piezas están
 [gustav-kefee174a]
 gustav: [warmly] Contra el erizo ayuda la paciencia. Atacar con prisa le abre el centro.
 
+[gustav-kafbb8d00]
+gustav: [warmly] Escucha, aquí no ayuda ningún libro.
+
+[gustav-k87c3a29c]
+gustav: [warmly] El caballo de la esquina necesita pronto una casilla mejor.
+
+[gustav-k5f5d9170]
+gustav: [warmly] La dama de la esquina necesita una diagonal libre.
+
+[gustav-kc8384c15]
+gustav: [warmly] El alfil de la esquina necesita una diagonal libre.
+
+[gustav-kf4fda2e8]
+gustav: [warmly] Primero salen caballos y alfiles.
+
+[gustav-k48f17049]
+gustav: [warmly] El enroque corto es lo más rápido.
+
+[gustav-kfbbef061]
+gustav: [warmly] El enroque largo es lo más rápido.
+
+[gustav-k0424514b]
+gustav: [warmly] Se puede enrocar igual de bien a ambos lados.
+
 [erna-k1900cc2a]
 erna: [warmly] ¿Qué cambió la última jugada?
 
@@ -2641,6 +2665,30 @@ erna: [warmly] El erizo espera. El avance llega cuando todas las piezas están l
 [erna-ka6d259a0]
 erna: [warmly] Contra el erizo ayuda la paciencia. Atacar con prisa le abre el centro.
 
+[erna-k1ff1a96a]
+erna: [warmly] ¡Vaya, qué revoltijo!
+
+[erna-k38c6029a]
+erna: [warmly] El caballo de la esquina necesita pronto una casilla mejor.
+
+[erna-kea594a4e]
+erna: [warmly] La dama de la esquina necesita una diagonal libre.
+
+[erna-k98b0c8cb]
+erna: [warmly] El alfil de la esquina necesita una diagonal libre.
+
+[erna-k6f0e895a]
+erna: [warmly] Primero salen caballos y alfiles.
+
+[erna-ke8125c1b]
+erna: [warmly] El enroque corto es lo más rápido.
+
+[erna-ke8d668a7]
+erna: [warmly] El enroque largo es lo más rápido.
+
+[erna-ka4ac5541]
+erna: [warmly] Se puede enrocar igual de bien a ambos lados.
+
 [theo-k0b1bde38]
 theo: [calmly] ¿Qué cambió la última jugada?
 
@@ -2927,6 +2975,30 @@ theo: [calmly] El erizo espera. El avance llega cuando todas las piezas están l
 
 [theo-k304a9112]
 theo: [calmly] Contra el erizo ayuda la paciencia. Atacar con prisa le abre el centro.
+
+[theo-k40bdd3a5]
+theo: [calmly] Todo está en otro sitio, ¡qué emoción!
+
+[theo-ke415ba04]
+theo: [calmly] El caballo de la esquina necesita pronto una casilla mejor.
+
+[theo-k494b0b78]
+theo: [calmly] La dama de la esquina necesita una diagonal libre.
+
+[theo-kbe80e8cd]
+theo: [calmly] El alfil de la esquina necesita una diagonal libre.
+
+[theo-k01775d80]
+theo: [calmly] Primero salen caballos y alfiles.
+
+[theo-k9f196a11]
+theo: [calmly] El enroque corto es lo más rápido.
+
+[theo-k0923fd89]
+theo: [calmly] El enroque largo es lo más rápido.
+
+[theo-k2af23643]
+theo: [calmly] Se puede enrocar igual de bien a ambos lados.
 
 [fridolin-kf152a41d]
 fridolin: [dryly] ¿Qué cambió la última jugada?
@@ -3227,6 +3299,30 @@ fridolin: [dryly] El erizo espera. El avance llega cuando todas las piezas está
 [fridolin-k10c940f7]
 fridolin: [dryly] Contra el erizo ayuda la paciencia. Atacar con prisa le abre el centro.
 
+[fridolin-kc205656c]
+fridolin: [dryly] Mire con atención, por favor.
+
+[fridolin-kb10515dd]
+fridolin: [dryly] El caballo de la esquina necesita pronto una casilla mejor.
+
+[fridolin-kfc62776b]
+fridolin: [dryly] La dama de la esquina necesita una diagonal libre.
+
+[fridolin-k137fba98]
+fridolin: [dryly] El alfil de la esquina necesita una diagonal libre.
+
+[fridolin-k4d5f3109]
+fridolin: [dryly] Primero salen caballos y alfiles.
+
+[fridolin-ka627081a]
+fridolin: [dryly] El enroque corto es lo más rápido.
+
+[fridolin-kd667fc86]
+fridolin: [dryly] El enroque largo es lo más rápido.
+
+[fridolin-ke9e88386]
+fridolin: [dryly] Se puede enrocar igual de bien a ambos lados.
+
 [irina-ka85c9915]
 irina: [coolly] ¿Qué cambió la última jugada?
 
@@ -3519,6 +3615,30 @@ irina: [coolly] El erizo espera. El avance llega cuando todas las piezas están 
 
 [irina-k6fb436ff]
 irina: [coolly] Contra el erizo ayuda la paciencia. Atacar con prisa le abre el centro.
+
+[irina-ka7cb94e1]
+irina: [coolly] Primero mira, luego juega.
+
+[irina-kd29ec8a5]
+irina: [coolly] El caballo de la esquina necesita pronto una casilla mejor.
+
+[irina-k7bdfdbf3]
+irina: [coolly] La dama de la esquina necesita una diagonal libre.
+
+[irina-k6fbb8730]
+irina: [coolly] El alfil de la esquina necesita una diagonal libre.
+
+[irina-kee8d67e1]
+irina: [coolly] Primero salen caballos y alfiles.
+
+[irina-k2ccef4a2]
+irina: [coolly] El enroque corto es lo más rápido.
+
+[irina-kbaa1adee]
+irina: [coolly] El enroque largo es lo más rápido.
+
+[irina-ka39490de]
+irina: [coolly] Se puede enrocar igual de bien a ambos lados.
 
 [gustav-k8e4cb354]
 gustav: [warmly] No hay posiciones para practicar. Puedes repasar la partida jugada a jugada.

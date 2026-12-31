@@ -2351,6 +2351,30 @@ gustav: [warmly] The hedgehog waits. The push only comes once all the pieces are
 [gustav-k1580b356]
 gustav: [warmly] Patience helps against the hedgehog. A hasty attack opens the centre for it.
 
+[gustav-k95ffe372]
+gustav: [warmly] Hark, no book will help here.
+
+[gustav-k912879ba]
+gustav: [warmly] The knight in the corner needs a better square soon.
+
+[gustav-kb80fcf82]
+gustav: [warmly] The queen in the corner needs an open diagonal.
+
+[gustav-k40597ca9]
+gustav: [warmly] The bishop in the corner needs an open diagonal.
+
+[gustav-kacdf3284]
+gustav: [warmly] Knights and bishops come out first.
+
+[gustav-k8747dd23]
+gustav: [warmly] Castling short is quickest.
+
+[gustav-kac36f13f]
+gustav: [warmly] Castling long is quickest.
+
+[gustav-ka48cb35a]
+gustav: [warmly] Castling works equally well on either side.
+
 [erna-k572fb8ed]
 erna: [warmly] What did the last move change?
 
@@ -2641,6 +2665,30 @@ erna: [warmly] The hedgehog waits. The push only comes once all the pieces are i
 [erna-k5c92ecb8]
 erna: [warmly] Patience helps against the hedgehog. A hasty attack opens the centre for it.
 
+[erna-k985f41a0]
+erna: [warmly] Well now, what a muddle!
+
+[erna-k268b6ad8]
+erna: [warmly] The knight in the corner needs a better square soon.
+
+[erna-k8d862c14]
+erna: [warmly] The queen in the corner needs an open diagonal.
+
+[erna-k4d5cca87]
+erna: [warmly] The bishop in the corner needs an open diagonal.
+
+[erna-ke677ef0e]
+erna: [warmly] Knights and bishops come out first.
+
+[erna-kde40f2cd]
+erna: [warmly] Castling short is quickest.
+
+[erna-ke1139b0d]
+erna: [warmly] Castling long is quickest.
+
+[erna-kc0a9d380]
+erna: [warmly] Castling works equally well on either side.
+
 [theo-kf690df5f]
 theo: [calmly] What did the last move change?
 
@@ -2927,6 +2975,30 @@ theo: [calmly] The hedgehog waits. The push only comes once all the pieces are i
 
 [theo-k1160e65e]
 theo: [calmly] Patience helps against the hedgehog. A hasty attack opens the centre for it.
+
+[theo-k1d49b2fa]
+theo: [calmly] Everything is somewhere else, exciting!
+
+[theo-kc99d7a22]
+theo: [calmly] The knight in the corner needs a better square soon.
+
+[theo-k9e80b62a]
+theo: [calmly] The queen in the corner needs an open diagonal.
+
+[theo-kdddaeae1]
+theo: [calmly] The bishop in the corner needs an open diagonal.
+
+[theo-ke48a2b9c]
+theo: [calmly] Knights and bishops come out first.
+
+[theo-k69eced1b]
+theo: [calmly] Castling short is quickest.
+
+[theo-k45b33577]
+theo: [calmly] Castling long is quickest.
+
+[theo-k7ad68c62]
+theo: [calmly] Castling works equally well on either side.
 
 [fridolin-k827c4a54]
 fridolin: [dryly] What did the last move change?
@@ -3227,6 +3299,30 @@ fridolin: [dryly] The hedgehog waits. The push only comes once all the pieces ar
 [fridolin-kcdf983e5]
 fridolin: [dryly] Patience helps against the hedgehog. A hasty attack opens the centre for it.
 
+[fridolin-k98cfe89c]
+fridolin: [dryly] Please look closely.
+
+[fridolin-k9aba22e9]
+fridolin: [dryly] The knight in the corner needs a better square soon.
+
+[fridolin-k871733f7]
+fridolin: [dryly] The queen in the corner needs an open diagonal.
+
+[fridolin-kc39622de]
+fridolin: [dryly] The bishop in the corner needs an open diagonal.
+
+[fridolin-k829245fd]
+fridolin: [dryly] Knights and bishops come out first.
+
+[fridolin-kccd76c8a]
+fridolin: [dryly] Castling short is quickest.
+
+[fridolin-k94576b68]
+fridolin: [dryly] Castling long is quickest.
+
+[fridolin-k847272bb]
+fridolin: [dryly] Castling works equally well on either side.
+
 [irina-k638cf9bc]
 irina: [coolly] What did the last move change?
 
@@ -3519,6 +3615,30 @@ irina: [coolly] The hedgehog waits. The push only comes once all the pieces are 
 
 [irina-k3c26178d]
 irina: [coolly] Patience helps against the hedgehog. A hasty attack opens the centre for it.
+
+[irina-kea026aaf]
+irina: [coolly] Look first, then move.
+
+[irina-k01163a71]
+irina: [coolly] The knight in the corner needs a better square soon.
+
+[irina-k4a0848bf]
+irina: [coolly] The queen in the corner needs an open diagonal.
+
+[irina-k97099736]
+irina: [coolly] The bishop in the corner needs an open diagonal.
+
+[irina-k685a36b5]
+irina: [coolly] Knights and bishops come out first.
+
+[irina-k52cb5302]
+irina: [coolly] Castling short is quickest.
+
+[irina-kf7079540]
+irina: [coolly] Castling long is quickest.
+
+[irina-k01530523]
+irina: [coolly] Castling works equally well on either side.
 
 [gustav-k105c8ee9]
 gustav: [warmly] No suitable practice position. You can replay the game move by move.

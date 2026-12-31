@@ -20,6 +20,7 @@ const ZZ = {
   fern: null, // jeder am eigenen Gerät (73c-zuzweitfern.js)
   fen: '', // eine Stellung ausspielen statt einer ganzen Partie (73d-gegner.js)
   heim: null, // von welcher Aufgabe man kam
+  neun: undefined, // „960:123“: die ausgeloste Aufstellung (46b-schach960.js)
   runde: 0, // die Klassenrunde, an deren Brett man sitzt (65i-klassenrunde.js)
 };
 const ZZ_KEY = 'ot-duo',
@@ -40,7 +41,7 @@ const zzOffen = () => {
   try {
     const x = JSON.parse(ls.get(ZZ_KEY, 'null'));
     if (!x || typeof x.n !== 'string' || !Array.isArray(x.m) || !x.m.length || !ZZ_ZEIT.includes(x.tc)) return null;
-    const g = new Chess();
+    const g = neunSpiel(x.neun);
     if (!x.m.every(u => mvUci(g, String(u))) || g.game_over()) return null;
     return { ...x, g };
   } catch (e) {
@@ -193,9 +194,12 @@ function zzPlatz(los) {
 }
 
 /* ---------- Partie ---------- */
-function zzStart(n, ich, tc) {
+function zzStart(n, ich, tc, neun) {
   const ms = tc === 'off' ? 0 : tc.split('+')[0] * 60e3;
-  zzAuf({ n, ich, tc, g: new Chess(), t: { w: ms, b: ms }, uhr: [] });
+  zzAuf({ n, ich, tc, neun, g: neunSpiel(neun), t: { w: ms, b: ms }, uhr: [] });
+  if (!neun) return;
+  ZZ.msg = neunText(neunVon(neun)) + ' · ' + T('neun.roch');
+  draw();
 }
 // Eine Stellung gegeneinander ausspielen: eine Übung ohne Uhr, sie kommt nicht zu den Partien.
 function zzStellung(n, ich, fen) {
@@ -205,7 +209,7 @@ function zzStellung(n, ich, fen) {
 }
 function zzWeiter() {
   const x = zzOffen();
-  if (x) zzAuf({ n: x.n, ich: x.ich === 'b' ? 'b' : 'w', tc: x.tc, g: x.g, t: x.t, uhr: x.uhr });
+  if (x) zzAuf({ n: x.n, ich: x.ich === 'b' ? 'b' : 'w', tc: x.tc, neun: x.neun, g: x.g, t: x.t, uhr: x.uhr });
 }
 function zzAuf(x) {
   // Noch einmal oder mit getauschten Farben: Der Weg zurück bleibt derselbe.
@@ -216,7 +220,7 @@ function zzAuf(x) {
   SPV.y = 0;
   extEnter('duo');
   if (mode !== 'duo') return;
-  Object.assign(ZZ, { lern: null, fern: null, fen: '', heim, runde }, x, {
+  Object.assign(ZZ, { lern: null, fern: null, fen: '', neun: undefined, heim, runde }, x, {
     on: true,
     id: ZZ.id + 1,
     at: Date.now(),
@@ -241,6 +245,7 @@ function zzMerken() {
       n: ZZ.n,
       ich: ZZ.ich,
       tc: ZZ.tc,
+      neun: ZZ.neun,
       m: ZZ.g.history({ verbose: true }).map(m => m.from + m.to + (m.promotion || '')),
       t: ZZ.t,
       uhr: ZZ.uhr,
@@ -369,6 +374,7 @@ function zzPgn() {
     const [m, s] = ZZ.tc.split('+');
     kopf.TimeControl = m * 60 + '+' + s;
   }
+  if (ZZ.neun) Object.assign(kopf, { Variant: 'Chess960', SetUp: '1', FEN: ZZ.g.header().FEN });
   return (
     Object.entries(kopf)
       .map(([k, v]) => '[' + k + ' "' + String(v).replace(/["\\\r\n\[\]]/g, ' ') + '"]')
@@ -458,7 +464,7 @@ function zzCard() {
     (L && !F?.zu ? zlBlase(n, bis) : '') +
     (L?.l.meister && (!n || L.fertig) ? msQuelle(L.l.meister) : '') +
     (n
-      ? `<div class="zzZuege">${zlHtml(ZZ.fen || new Chess().fen(), [{ id: 'z', ab: 0, ms: ZZ.g.history({ verbose: true }).map(m => ({ u: m.from + m.to, san: m.san, c: m.color })) }], { id: 'z', i: bis })}</div>`
+      ? `<div class="zzZuege">${zlHtml(ZZ.fen || neunSpiel(ZZ.neun).fen(), [{ id: 'z', ab: 0, ms: ZZ.g.history({ verbose: true }).map(m => ({ u: m.from + m.to, san: m.san, c: m.color })) }], { id: 'z', i: bis })}</div>`
       : '');
   zlBind($('otext'), (z, i) => vwSet(i));
   const an = $('otext').querySelector('.on'),
@@ -506,7 +512,7 @@ function zzA() {
   if (!ZZ.res) return zzWahl(true);
   // Noch einmal, mit getauschten Farben
   if (ZZ.fen) zzStellung(ZZ.n, zzAnders(ZZ.ich), ZZ.fen);
-  else zzStart(ZZ.n, zzAnders(ZZ.ich), ZZ.tc);
+  else zzStart(ZZ.n, zzAnders(ZZ.ich), ZZ.tc, ZZ.neun);
 }
 function zzB() {
   if (!ZZ.res) return zzZurueck();

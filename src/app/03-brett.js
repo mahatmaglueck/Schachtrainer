@@ -283,7 +283,7 @@ function cgInfo0(fen) {
     check = g.in_check();
     g.moves({ verbose: true }).forEach(m => {
       if (!d.has(m.from)) d.set(m.from, []);
-      d.get(m.from).push(m.to);
+      d.get(m.from).push(m.to, ...(m.frc ? m.frc.slice(0, 1) : []));
     });
   } catch (e) {
     stErr(e);

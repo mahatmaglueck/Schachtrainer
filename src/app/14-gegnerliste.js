@@ -145,7 +145,7 @@ function sfMove(fen, skill, ms) {
         }
       };
       SF.w.postMessage('setoption name Skill Level value ' + skill);
-      SF.w.postMessage('position fen ' + fen);
+      sfFen(fen);
       SF.w.postMessage('go movetime ' + ms);
     });
   });

@@ -1,5 +1,5 @@
 /* ===== Partien prüfen, ohne dass jemand darauf wartet (Wunsch von René, 30.12.2026) =====
-   Prüft der Server von selbst, hat der Browser nichts zu tun. Sonst nimmt er sich eine Partie nach der anderen vor, neueste zuerst,
+   Prüft der Server von selbst, bleiben dem Browser nur Partien mit eigener Startstellung (Vorgabe, Schach960). Sonst nimmt er sich eine Partie nach der anderen vor, neueste zuerst,
    solange die App offen ist und niemand am Brett nachdenkt. „Jetzt prüfen“ in der Partienliste geht immer vor.
    Gespeichert wird jede Stellung. Das Analysebrett zeigt die Fehler danach sofort. */
 const PRF = { jetzt: null, wahl: [], liste: [], aus: new Set(), ohne: new Set(), wecker: null };
@@ -128,8 +128,9 @@ async function prfAuto() {
       const ohne = (w.why || []).filter(id => !PRF.ohne.has(id));
       nochmal = ohne.length > 0;
       await prfUrsachen(ohne);
-      if (w.alive) await tvUciBackfill();
-      else PRF.liste = (w.games || []).map(g => g.id).filter(id => !PRF.aus.has(id));
+      PRF.liste = (w.alive ? (await tvUciBackfill()) || [] : (w.games || []).map(g => g.id)).filter(
+        id => !PRF.aus.has(id),
+      );
     } catch (e) {
       return PRF_RUHE;
     }

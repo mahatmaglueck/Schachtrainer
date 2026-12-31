@@ -71,7 +71,7 @@ class ReviewController extends Controller {
 			}
 			if (preg_match('/^\[FEN\s+"([^"]+)"\]/mi', $m['pgn'], $tag)) {
 				$fen = trim($tag[1]);
-				if (!preg_match('/^[prnbqkPRNBQK1-8\/]+ [wb] [-KQkq]+ (?:-|[a-h][36]) \d+ \d+$/D', $fen)) {
+				if (!preg_match('/^[prnbqkPRNBQK1-8\/]+ [wb] [-KQkqA-Ha-h]+ (?:-|[a-h][36]) \d+ \d+$/D', $fen)) {
 					return null;
 				}
 			}

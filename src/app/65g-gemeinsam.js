@@ -496,13 +496,13 @@ function glZug(x) {
     tipp = n => {
       const g = new Chess(r.fen);
       bdPromoEnd();
-      if (g.get(n)?.color === g.turn()) {
+      if (g.get(n)?.color === g.turn() && !zugTurm(g, sel, n)) {
         sel = sel === n ? null : n;
         return mal();
       }
       if (!sel) return;
       const ab = sel,
-        L = g.moves({ square: ab, verbose: true }).filter(m => m.to === n);
+        L = zugAuf(g, ab, n);
       if (L[0]?.promotion) return void bdPromo(n, g.turn(), k => gib(ab + n + k), $('glZb'));
       sel = null;
       if (L.length) gib(ab + n);

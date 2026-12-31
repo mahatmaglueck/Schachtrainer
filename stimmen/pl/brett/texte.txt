@@ -2351,6 +2351,30 @@ gustav: [warmly] Jeż czeka. Atak rusza dopiero, gdy wszystkie figury są gotowe
 [gustav-k39cd25e0]
 gustav: [warmly] Przeciw jeżowi pomaga cierpliwość. Pochopny atak otwiera mu centrum.
 
+[gustav-k063c9d04]
+gustav: [warmly] Słuchaj, tu żadna książka nie pomoże.
+
+[gustav-ke134e1c0]
+gustav: [warmly] Skoczek w rogu szybko potrzebuje lepszego pola.
+
+[gustav-kb824852f]
+gustav: [warmly] Hetman w rogu potrzebuje wolnej przekątnej.
+
+[gustav-k141c12bb]
+gustav: [warmly] Goniec w rogu potrzebuje wolnej przekątnej.
+
+[gustav-kf66759d6]
+gustav: [warmly] Najpierw wychodzą skoczki i gońce.
+
+[gustav-k71e5344d]
+gustav: [warmly] Najszybciej idzie krótka roszada.
+
+[gustav-k37bc3cac]
+gustav: [warmly] Najszybciej idzie długa roszada.
+
+[gustav-kf06af44d]
+gustav: [warmly] Roszada jest równie dobra w obie strony.
+
 [erna-kf06db95d]
 erna: [warmly] Co zmienił ostatni ruch?
 
@@ -2641,6 +2665,30 @@ erna: [warmly] Jeż czeka. Atak rusza dopiero, gdy wszystkie figury są gotowe.
 [erna-kddb6d73a]
 erna: [warmly] Przeciw jeżowi pomaga cierpliwość. Pochopny atak otwiera mu centrum.
 
+[erna-kb7627145]
+erna: [warmly] No proszę, ale bałagan!
+
+[erna-kd6f306fa]
+erna: [warmly] Skoczek w rogu szybko potrzebuje lepszego pola.
+
+[erna-k89e6968d]
+erna: [warmly] Hetman w rogu potrzebuje wolnej przekątnej.
+
+[erna-k5a055b95]
+erna: [warmly] Goniec w rogu potrzebuje wolnej przekątnej.
+
+[erna-kb7deecdc]
+erna: [warmly] Najpierw wychodzą skoczki i gońce.
+
+[erna-kf908750b]
+erna: [warmly] Najszybciej idzie krótka roszada.
+
+[erna-k351197b2]
+erna: [warmly] Najszybciej idzie długa roszada.
+
+[erna-kff6ed6b7]
+erna: [warmly] Roszada jest równie dobra w obie strony.
+
 [theo-kfd01754f]
 theo: [calmly] Co zmienił ostatni ruch?
 
@@ -2927,6 +2975,30 @@ theo: [calmly] Jeż czeka. Atak rusza dopiero, gdy wszystkie figury są gotowe.
 
 [theo-k9b1e0688]
 theo: [calmly] Przeciw jeżowi pomaga cierpliwość. Pochopny atak otwiera mu centrum.
+
+[theo-k0ce7650d]
+theo: [calmly] Wszystko stoi inaczej, ciekawie!
+
+[theo-k277d3888]
+theo: [calmly] Skoczek w rogu szybko potrzebuje lepszego pola.
+
+[theo-k579905c7]
+theo: [calmly] Hetman w rogu potrzebuje wolnej przekątnej.
+
+[theo-k0fce6bf3]
+theo: [calmly] Goniec w rogu potrzebuje wolnej przekątnej.
+
+[theo-k6d3b443e]
+theo: [calmly] Najpierw wychodzą skoczki i gońce.
+
+[theo-kd91b7f25]
+theo: [calmly] Najszybciej idzie krótka roszada.
+
+[theo-k78330114]
+theo: [calmly] Najszybciej idzie długa roszada.
+
+[theo-kfcf2e415]
+theo: [calmly] Roszada jest równie dobra w obie strony.
 
 [fridolin-k65d73f4a]
 fridolin: [dryly] Co zmienił ostatni ruch?
@@ -3227,6 +3299,30 @@ fridolin: [dryly] Jeż czeka. Atak rusza dopiero, gdy wszystkie figury są gotow
 [fridolin-k4a0179ad]
 fridolin: [dryly] Przeciw jeżowi pomaga cierpliwość. Pochopny atak otwiera mu centrum.
 
+[fridolin-kc6da54a9]
+fridolin: [dryly] Proszę dobrze się przyjrzeć.
+
+[fridolin-kd8d469e5]
+fridolin: [dryly] Skoczek w rogu szybko potrzebuje lepszego pola.
+
+[fridolin-k985d1ab4]
+fridolin: [dryly] Hetman w rogu potrzebuje wolnej przekątnej.
+
+[fridolin-k00485414]
+fridolin: [dryly] Goniec w rogu potrzebuje wolnej przekątnej.
+
+[fridolin-k340f5735]
+fridolin: [dryly] Najpierw wychodzą skoczki i gońce.
+
+[fridolin-k2cbf5ef2]
+fridolin: [dryly] Najszybciej idzie krótka roszada.
+
+[fridolin-kdfb66e39]
+fridolin: [dryly] Najszybciej idzie długa roszada.
+
+[fridolin-kefaaa6e4]
+fridolin: [dryly] Roszada jest równie dobra w obie strony.
+
 [irina-k89abf722]
 irina: [coolly] Co zmienił ostatni ruch?
 
@@ -3519,6 +3615,30 @@ irina: [coolly] Jeż czeka. Atak rusza dopiero, gdy wszystkie figury są gotowe.
 
 [irina-k7db6ef95]
 irina: [coolly] Przeciw jeżowi pomaga cierpliwość. Pochopny atak otwiera mu centrum.
+
+[irina-k6d6cb8fb]
+irina: [coolly] Najpierw patrz, potem ruszaj.
+
+[irina-k3b2e362d]
+irina: [coolly] Skoczek w rogu szybko potrzebuje lepszego pola.
+
+[irina-k4e5ea80c]
+irina: [coolly] Hetman w rogu potrzebuje wolnej przekątnej.
+
+[irina-k8a9d43ac]
+irina: [coolly] Goniec w rogu potrzebuje wolnej przekątnej.
+
+[irina-k9c3be91d]
+irina: [coolly] Najpierw wychodzą skoczki i gońce.
+
+[irina-ke54882aa]
+irina: [coolly] Najszybciej idzie krótka roszada.
+
+[irina-k3210bb61]
+irina: [coolly] Najszybciej idzie długa roszada.
+
+[irina-ka083d38c]
+irina: [coolly] Roszada jest równie dobra w obie strony.
 
 [gustav-kc8a69fc5]
 gustav: [warmly] Brak pozycji do ćwiczeń. Możesz przejrzeć partię ruch po ruchu.

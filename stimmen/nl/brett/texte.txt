@@ -2351,6 +2351,30 @@ gustav: [warmly] De egel wacht af. De opmars komt pas als alle stukken klaarstaa
 [gustav-k43df2aae]
 gustav: [warmly] Tegen de egel helpt geduld. Wie overhaast aanvalt, opent het centrum voor hem.
 
+[gustav-k3f0317f2]
+gustav: [warmly] Luister, hier helpt geen boek.
+
+[gustav-k4487a5cb]
+gustav: [warmly] Het paard in de hoek heeft snel een beter veld nodig.
+
+[gustav-ka953020f]
+gustav: [warmly] De dame in de hoek heeft een vrije diagonaal nodig.
+
+[gustav-kb769a1c2]
+gustav: [warmly] De loper in de hoek heeft een vrije diagonaal nodig.
+
+[gustav-k348ae0a4]
+gustav: [warmly] Eerst komen paarden en lopers naar buiten.
+
+[gustav-kd402178c]
+gustav: [warmly] De korte rokade gaat het snelst.
+
+[gustav-k86de439c]
+gustav: [warmly] De lange rokade gaat het snelst.
+
+[gustav-ke498db50]
+gustav: [warmly] Rokeren kan naar beide kanten even goed.
+
 [erna-k344a7ca3]
 erna: [warmly] Wat heeft de laatste zet veranderd?
 
@@ -2641,6 +2665,30 @@ erna: [warmly] De egel wacht af. De opmars komt pas als alle stukken klaarstaan.
 [erna-k03650ec4]
 erna: [warmly] Tegen de egel helpt geduld. Wie overhaast aanvalt, opent het centrum voor hem.
 
+[erna-k9663ec5b]
+erna: [warmly] Nou zeg, alles door elkaar!
+
+[erna-k384d0b01]
+erna: [warmly] Het paard in de hoek heeft snel een beter veld nodig.
+
+[erna-k05229e95]
+erna: [warmly] De dame in de hoek heeft een vrije diagonaal nodig.
+
+[erna-k4af0f4dc]
+erna: [warmly] De loper in de hoek heeft een vrije diagonaal nodig.
+
+[erna-k8036963a]
+erna: [warmly] Eerst komen paarden en lopers naar buiten.
+
+[erna-k3dba12ce]
+erna: [warmly] De korte rokade gaat het snelst.
+
+[erna-k40066d2a]
+erna: [warmly] De lange rokade gaat het snelst.
+
+[erna-kca7fe2c6]
+erna: [warmly] Rokeren kan naar beide kanten even goed.
+
 [theo-k8db5d5a5]
 theo: [calmly] Wat heeft de laatste zet veranderd?
 
@@ -2927,6 +2975,30 @@ theo: [calmly] De egel wacht af. De opmars komt pas als alle stukken klaarstaan.
 
 [theo-k86fcffe6]
 theo: [calmly] Tegen de egel helpt geduld. Wie overhaast aanvalt, opent het centrum voor hem.
+
+[theo-kb01c5dd2]
+theo: [calmly] Alles staat anders, spannend!
+
+[theo-ka5045b83]
+theo: [calmly] Het paard in de hoek heeft snel een beter veld nodig.
+
+[theo-k4b0a5a57]
+theo: [calmly] De dame in de hoek heeft een vrije diagonaal nodig.
+
+[theo-k54310d0a]
+theo: [calmly] De loper in de hoek heeft een vrije diagonaal nodig.
+
+[theo-kdcc4dfdc]
+theo: [calmly] Eerst komen paarden en lopers naar buiten.
+
+[theo-k654410a4]
+theo: [calmly] De korte rokade gaat het snelst.
+
+[theo-kdc3015d4]
+theo: [calmly] De lange rokade gaat het snelst.
+
+[theo-k81cb3078]
+theo: [calmly] Rokeren kan naar beide kanten even goed.
 
 [fridolin-k45385340]
 fridolin: [dryly] Wat heeft de laatste zet veranderd?
@@ -3227,6 +3299,30 @@ fridolin: [dryly] De egel wacht af. De opmars komt pas als alle stukken klaarsta
 [fridolin-k6aced25d]
 fridolin: [dryly] Tegen de egel helpt geduld. Wie overhaast aanvalt, opent het centrum voor hem.
 
+[fridolin-k5189e47a]
+fridolin: [dryly] Kijkt u alstublieft goed.
+
+[fridolin-k45b5cd16]
+fridolin: [dryly] Het paard in de hoek heeft snel een beter veld nodig.
+
+[fridolin-kfc977596]
+fridolin: [dryly] De dame in de hoek heeft een vrije diagonaal nodig.
+
+[fridolin-kdb42508d]
+fridolin: [dryly] De loper in de hoek heeft een vrije diagonaal nodig.
+
+[fridolin-kfa1b3b1b]
+fridolin: [dryly] Eerst komen paarden en lopers naar buiten.
+
+[fridolin-k87018007]
+fridolin: [dryly] De korte rokade gaat het snelst.
+
+[fridolin-k64b0a96b]
+fridolin: [dryly] De lange rokade gaat het snelst.
+
+[fridolin-k41b07033]
+fridolin: [dryly] Rokeren kan naar beide kanten even goed.
+
 [irina-ke6d3f738]
 irina: [coolly] Wat heeft de laatste zet veranderd?
 
@@ -3519,6 +3615,30 @@ irina: [coolly] De egel wacht af. De opmars komt pas als alle stukken klaarstaan
 
 [irina-kcffbc7d5]
 irina: [coolly] Tegen de egel helpt geduld. Wie overhaast aanvalt, opent het centrum voor hem.
+
+[irina-k4a12f630]
+irina: [coolly] Eerst kijken, dan zetten.
+
+[irina-k541bdf4e]
+irina: [coolly] Het paard in de hoek heeft snel een beter veld nodig.
+
+[irina-k7efa417e]
+irina: [coolly] De dame in de hoek heeft een vrije diagonaal nodig.
+
+[irina-k272cd915]
+irina: [coolly] De loper in de hoek heeft een vrije diagonaal nodig.
+
+[irina-k5e5ec673]
+irina: [coolly] Eerst komen paarden en lopers naar buiten.
+
+[irina-kd03f7a7f]
+irina: [coolly] De korte rokade gaat het snelst.
+
+[irina-kf8e0fba3]
+irina: [coolly] De lange rokade gaat het snelst.
+
+[irina-kd942e2db]
+irina: [coolly] Rokeren kan naar beide kanten even goed.
 
 [gustav-kcdbeff30]
 gustav: [warmly] Geen geschikte oefenstelling. Je kunt de partij zet voor zet naspelen.

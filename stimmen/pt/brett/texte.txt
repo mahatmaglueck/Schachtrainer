@@ -2351,6 +2351,30 @@ gustav: [warmly] O ouriço espera. O avanço só vem quando todas as peças est�
 [gustav-kb5ff30a1]
 gustav: [warmly] Contra o ouriço, paciência. Atacar com pressa abre o centro para ele.
 
+[gustav-k6f2ddad6]
+gustav: [warmly] Escute, aqui nenhum livro ajuda.
+
+[gustav-kd61afcd1]
+gustav: [warmly] O cavalo no canto precisa logo de uma casa melhor.
+
+[gustav-k8fec065f]
+gustav: [warmly] A dama no canto precisa de uma diagonal livre.
+
+[gustav-k4245fc1f]
+gustav: [warmly] O bispo no canto precisa de uma diagonal livre.
+
+[gustav-k4c4aaae8]
+gustav: [warmly] Primeiro saem cavalos e bispos.
+
+[gustav-kc2f64090]
+gustav: [warmly] O roque pequeno é o mais rápido.
+
+[gustav-k83486ad2]
+gustav: [warmly] O roque grande é o mais rápido.
+
+[gustav-k8b3321d5]
+gustav: [warmly] O roque funciona bem dos dois lados.
+
 [erna-k95f7c82c]
 erna: [warmly] O que mudou o último lance?
 
@@ -2641,6 +2665,30 @@ erna: [warmly] O ouriço espera. O avanço só vem quando todas as peças estão
 [erna-k1ffe13cb]
 erna: [warmly] Contra o ouriço, paciência. Atacar com pressa abre o centro para ele.
 
+[erna-kaaf77407]
+erna: [warmly] Ora veja, que bagunça!
+
+[erna-k544ef23f]
+erna: [warmly] O cavalo no canto precisa logo de uma casa melhor.
+
+[erna-kdb6aef8d]
+erna: [warmly] A dama no canto precisa de uma diagonal livre.
+
+[erna-k2245b9f1]
+erna: [warmly] O bispo no canto precisa de uma diagonal livre.
+
+[erna-k6c917cfe]
+erna: [warmly] Primeiro saem cavalos e bispos.
+
+[erna-kb6d4c27e]
+erna: [warmly] O roque pequeno é o mais rápido.
+
+[erna-k84695348]
+erna: [warmly] O roque grande é o mais rápido.
+
+[erna-k134167cb]
+erna: [warmly] O roque funciona bem dos dois lados.
+
 [theo-k3ba3abe2]
 theo: [calmly] O que mudou o último lance?
 
@@ -2927,6 +2975,30 @@ theo: [calmly] O ouriço espera. O avanço só vem quando todas as peças estão
 
 [theo-kc9e84c19]
 theo: [calmly] Contra o ouriço, paciência. Atacar com pressa abre o centro para ele.
+
+[theo-ka6e2452e]
+theo: [calmly] Está tudo em outro lugar, que legal!
+
+[theo-kce4eef99]
+theo: [calmly] O cavalo no canto precisa logo de uma casa melhor.
+
+[theo-k1d0d3ff7]
+theo: [calmly] A dama no canto precisa de uma diagonal livre.
+
+[theo-kec3b50a7]
+theo: [calmly] O bispo no canto precisa de uma diagonal livre.
+
+[theo-k550db050]
+theo: [calmly] Primeiro saem cavalos e bispos.
+
+[theo-kf1c2a358]
+theo: [calmly] O roque pequeno é o mais rápido.
+
+[theo-keed77a1a]
+theo: [calmly] O roque grande é o mais rápido.
+
+[theo-k9c9e9ddd]
+theo: [calmly] O roque funciona bem dos dois lados.
 
 [fridolin-kba3ea35d]
 fridolin: [dryly] O que mudou o último lance?
@@ -3227,6 +3299,30 @@ fridolin: [dryly] O ouriço espera. O avanço só vem quando todas as peças est
 [fridolin-k430b2db8]
 fridolin: [dryly] Contra o ouriço, paciência. Atacar com pressa abre o centro para ele.
 
+[fridolin-k749663bd]
+fridolin: [dryly] Por favor, observe com atenção.
+
+[fridolin-kef574452]
+fridolin: [dryly] O cavalo no canto precisa logo de uma casa melhor.
+
+[fridolin-ka311f864]
+fridolin: [dryly] A dama no canto precisa de uma diagonal livre.
+
+[fridolin-k4b8c3842]
+fridolin: [dryly] O bispo no canto precisa de uma diagonal livre.
+
+[fridolin-k23e71e51]
+fridolin: [dryly] Primeiro saem cavalos e bispos.
+
+[fridolin-k1ba40c1b]
+fridolin: [dryly] O roque pequeno é o mais rápido.
+
+[fridolin-k07a5388f]
+fridolin: [dryly] O roque grande é o mais rápido.
+
+[fridolin-kfebcf3e6]
+fridolin: [dryly] O roque funciona bem dos dois lados.
+
 [irina-kb31f6235]
 irina: [coolly] O que mudou o último lance?
 
@@ -3519,6 +3615,30 @@ irina: [coolly] O ouriço espera. O avanço só vem quando todas as peças estã
 
 [irina-k7b9ab5f0]
 irina: [coolly] Contra o ouriço, paciência. Atacar com pressa abre o centro para ele.
+
+[irina-k3b43f0c7]
+irina: [coolly] Primeiro olhe, depois jogue.
+
+[irina-kafa5bfba]
+irina: [coolly] O cavalo no canto precisa logo de uma casa melhor.
+
+[irina-k57bb9c3c]
+irina: [coolly] A dama no canto precisa de uma diagonal livre.
+
+[irina-k066285ea]
+irina: [coolly] O bispo no canto precisa de uma diagonal livre.
+
+[irina-k707caa19]
+irina: [coolly] Primeiro saem cavalos e bispos.
+
+[irina-k9291e2a3]
+irina: [coolly] O roque pequeno é o mais rápido.
+
+[irina-k88faf557]
+irina: [coolly] O roque grande é o mais rápido.
+
+[irina-ke040e2ae]
+irina: [coolly] O roque funciona bem dos dois lados.
 
 [gustav-kfb1b70b0]
 gustav: [warmly] Sem posições para treinar. Você pode rever a partida lance a lance.

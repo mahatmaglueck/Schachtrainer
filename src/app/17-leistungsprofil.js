@@ -282,7 +282,9 @@ async function tvWerten(pgn, my, { ms = 90, max = 120, tief = 500, stop = () => 
   const ganz = h.length === alle.length && ev.every(e => e.src === 'Stockfish' || e.src === 'Regel');
   return { summary: s, analysis: ganz ? { an: ev, eng: 'Stockfish' } : null };
 }
+// Gibt die Partien zurück, die der Server nicht lesen kann: Er rechnet von der Grundstellung aus. Eigene Startstellungen prüft das Gerät.
 async function tvUciBackfill() {
+  let eigen = [];
   for (let round = 0; round < 30 && !TVA.stop; round++) {
     let L = [];
     try {
@@ -291,10 +293,12 @@ async function tvUciBackfill() {
       break;
     }
     if (!L || !L.length) break;
+    eigen = [];
     const items = L.map(g => {
       try {
         const c = new Chess();
         if (!c.load_pgn(g.pgn, { sloppy: true })) return null;
+        if (c.header().FEN && c.header().FEN !== START_FEN) return void eigen.push(g.id);
         const u = c
           .history({ verbose: true })
           .slice(0, 300)
@@ -314,6 +318,7 @@ async function tvUciBackfill() {
     }
     if (!r || !r.saved || L.length < 100) break;
   }
+  return eigen;
 }
 async function tvReload() {
   try {

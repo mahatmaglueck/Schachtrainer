@@ -2351,6 +2351,30 @@ gustav: [warmly] 刺猬在等待。所有棋子就位后再挺进。
 [gustav-k76cb3202]
 gustav: [warmly] 对付刺猬要有耐心。急着进攻，只会替它打开中心。
 
+[gustav-keea2225f]
+gustav: [warmly] 听着，这里没有书可依。
+
+[gustav-k9532fe8e]
+gustav: [warmly] 角上的马要尽快找个好位置。
+
+[gustav-k4e186a62]
+gustav: [warmly] 角上的后需要一条畅通的斜线。
+
+[gustav-kbeda5c45]
+gustav: [warmly] 角上的象需要一条畅通的斜线。
+
+[gustav-k0da85276]
+gustav: [warmly] 先出动马和象。
+
+[gustav-kc9ec7e3f]
+gustav: [warmly] 短易位最快。
+
+[gustav-kaac14a2d]
+gustav: [warmly] 长易位最快。
+
+[gustav-k9aeac5db]
+gustav: [warmly] 两边易位都一样好。
+
 [erna-k90a87a74]
 erna: [warmly] 上一步棋改变了什么？
 
@@ -2641,6 +2665,30 @@ erna: [warmly] 刺猬在等待。所有棋子就位后再挺进。
 [erna-k5f722180]
 erna: [warmly] 对付刺猬要有耐心。急着进攻，只会替它打开中心。
 
+[erna-kbae679b7]
+erna: [warmly] 哎呀，全乱套了！
+
+[erna-ka77be794]
+erna: [warmly] 角上的马要尽快找个好位置。
+
+[erna-kd33fe66c]
+erna: [warmly] 角上的后需要一条畅通的斜线。
+
+[erna-k9479dfa3]
+erna: [warmly] 角上的象需要一条畅通的斜线。
+
+[erna-kaf1ddca0]
+erna: [warmly] 先出动马和象。
+
+[erna-kb3407ca1]
+erna: [warmly] 短易位最快。
+
+[erna-kb99a813b]
+erna: [warmly] 长易位最快。
+
+[erna-k7f754395]
+erna: [warmly] 两边易位都一样好。
+
 [theo-k096aa2a6]
 theo: [calmly] 上一步棋改变了什么？
 
@@ -2927,6 +2975,30 @@ theo: [calmly] 刺猬在等待。所有棋子就位后再挺进。
 
 [theo-k7697435a]
 theo: [calmly] 对付刺猬要有耐心。急着进攻，只会替它打开中心。
+
+[theo-k54459ada]
+theo: [calmly] 一切都变了，真有意思！
+
+[theo-k0f1011b6]
+theo: [calmly] 角上的马要尽快找个好位置。
+
+[theo-kc855195a]
+theo: [calmly] 角上的后需要一条畅通的斜线。
+
+[theo-kfdc0693d]
+theo: [calmly] 角上的象需要一条畅通的斜线。
+
+[theo-k6e8068ce]
+theo: [calmly] 先出动马和象。
+
+[theo-k4a93dc97]
+theo: [calmly] 短易位最快。
+
+[theo-k48186865]
+theo: [calmly] 长易位最快。
+
+[theo-k82306153]
+theo: [calmly] 两边易位都一样好。
 
 [fridolin-k2d4522ad]
 fridolin: [dryly] 上一步棋改变了什么？
@@ -3227,6 +3299,30 @@ fridolin: [dryly] 刺猬在等待。所有棋子就位后再挺进。
 [fridolin-kd16fe067]
 fridolin: [dryly] 对付刺猬要有耐心。急着进攻，只会替它打开中心。
 
+[fridolin-kec774a60]
+fridolin: [dryly] 请您仔细看。
+
+[fridolin-k7e96ec03]
+fridolin: [dryly] 角上的马要尽快找个好位置。
+
+[fridolin-kcdd243b9]
+fridolin: [dryly] 角上的后需要一条畅通的斜线。
+
+[fridolin-k4c8b7632]
+fridolin: [dryly] 角上的象需要一条畅通的斜线。
+
+[fridolin-k78c37b03]
+fridolin: [dryly] 先出动马和象。
+
+[fridolin-kc0149434]
+fridolin: [dryly] 短易位最快。
+
+[fridolin-ke0bfc75a]
+fridolin: [dryly] 长易位最快。
+
+[fridolin-kf943dd9e]
+fridolin: [dryly] 两边易位都一样好。
+
 [irina-ka2eb31f5]
 irina: [coolly] 上一步棋改变了什么？
 
@@ -3519,6 +3615,30 @@ irina: [coolly] 刺猬在等待。所有棋子就位后再挺进。
 
 [irina-k8c24223f]
 irina: [coolly] 对付刺猬要有耐心。急着进攻，只会替它打开中心。
+
+[irina-kaf27a647]
+irina: [coolly] 先看，再走。
+
+[irina-k9213450b]
+irina: [coolly] 角上的马要尽快找个好位置。
+
+[irina-kad587fb1]
+irina: [coolly] 角上的后需要一条畅通的斜线。
+
+[irina-k475465ea]
+irina: [coolly] 角上的象需要一条畅通的斜线。
+
+[irina-k7e7d223b]
+irina: [coolly] 先出动马和象。
+
+[irina-keaf40fec]
+irina: [coolly] 短易位最快。
+
+[irina-kfff40b52]
+irina: [coolly] 长易位最快。
+
+[irina-k28a97216]
+irina: [coolly] 两边易位都一样好。
 
 [gustav-ka319b802]
 gustav: [warmly] 没有合适的练习局面。你可以逐步回顾对局。

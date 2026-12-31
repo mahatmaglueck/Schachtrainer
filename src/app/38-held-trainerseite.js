@@ -636,7 +636,7 @@ document.addEventListener(
   'click',
   e => {
     const t = e.target.closest && e.target.closest('[data-cp]');
-    if (!t || t.closest('.prHead,.fxsc,#hjtoast')) return;
+    if (!t || t.closest('.prHead,.fxsc,#hjtoast,.neunBot')) return;
     e.preventDefault();
     e.stopPropagation();
     cpOpen(t.dataset.cp);

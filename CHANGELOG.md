@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.95.54 – 2026-12-31
+
+- **Schach960**: Unter „Spielen“ gibt es eine neue Kachel. Die Reihe „Gegner“ heißt dort jetzt „Spiele“. In Schach960 stehen die Figuren der Grundreihe jedes Mal anders. Die App lost aus, oder du gibst eine Nummer von 0 bis 959 ein.
+- Das geht gegen den Computer und zu zweit am Brett. Dein Trainer sagt vor dem ersten Zug, welche Figur schlecht steht und wohin der König am schnellsten kommt.
+- Zum Rochieren tippst du erst den König an, dann den Turm. Danach stehen beide wie immer.
+- Partien mit eigener Startstellung, auch solche mit Vorgabe, wertet jetzt immer dein Gerät aus. Vorher konnten dabei falsche Fehler herauskommen.
+- Nach der Partie kannst du sie auswerten wie jede andere. „Noch einmal“ spielt dieselbe Aufstellung, „Neu auslosen“ eine andere. Elo, Reise und Eröffnungen bleiben davon unberührt.
+
 ## 1.95.53 – 2026-12-31
 
 - **Der Plan schon während der Partie**: Steht in einer Partie gegen den Computer eine der zwölf Bauernstrukturen fest, sagt dein Trainer einmal in einem Satz, worauf es jetzt ankommt. Er nennt keinen Zug. In Partien gegen Menschen und in Prüfungen bleibt er still.

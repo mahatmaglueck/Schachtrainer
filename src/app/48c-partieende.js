@@ -101,6 +101,12 @@ function geSteps(g) {
     ic: 'neustart',
     go: () => (step ? hjDuel(step) : spStart(e.c, ngFarbe(), CK.tc, g.__odds || (g.__learn ? 'learn' : undefined))),
   };
+  // Schach960: „Noch einmal“ spielt dieselbe Aufstellung, dies hier eine andere.
+  const los = neunVon(g.__odds) !== null && {
+    t: T('neun.neu'),
+    ic: 'wuerfel',
+    go: () => spStart(e.c, ngFarbe(), CK.tc, neunLos()),
+  };
   if (e.exam) return { gold: null, more: look ? [look] : [] };
   if (g.__story && done)
     return { gold: { t: T('ge.story'), go: () => hjStory(g.__story) }, more: [rule, look].filter(Boolean) };
@@ -121,6 +127,7 @@ function geSteps(g) {
       : null;
   if (rule && from) out.push(from);
   if (look) out.push(again);
+  if (los) out.push(los);
   if (!rule && from) out.push(from);
   if (!e.won && !g.__start && e.c.id !== 'schatten')
     out.push({

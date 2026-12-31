@@ -68,6 +68,8 @@ function sammeln(){
   c.hi.forEach(t=>add(w,'talk',t,'hi.'+w))
   // Steht eine Bauernstruktur fest: ein Satz zum Aufmerken, dann der Plan
   add(w,'talk',T('bp.auf.'+w));for(const b of BS)for(const x of ['.own','.foe'])add(w,'talk',T('bp.'+b.k+x))
+  // Schach960: Auftakt, welche Figur schlecht steht, wohin der König kann
+  add(w,'talk',T('neun.auf.'+w));for(const x of ['f.n','f.q','f.b','f.r','k.kurz','k.lang','k.beide'])add(w,'talk',T('neun.'+x))
  }
  // Partieanalyse: dieselben Sätze bei jedem Trainer, Fridolin siezt
  {const mine=trainingCoach

@@ -25,7 +25,7 @@ class Tasks {
 	public const QUESTIONS = 30;
 	private const PLIES = 600;
 	public const TEXT = 1000;
-	public const FEN = '#^[rnbqkpRNBQKP1-8/]{15,90} [wb] [KQkq-]{1,4} [a-h1-8-]{1,2} \d{1,3} \d{1,4}$#D';
+	public const FEN = '#^[rnbqkpRNBQKP1-8/]{15,90} [wb] [KQA-Hkqa-h-]{1,4} [a-h1-8-]{1,2} \d{1,3} \d{1,4}$#D';
 	public const MOVE = '[a-h][1-8][a-h][1-8][qrbn]?';
 
 	public function __construct(private IDBConnection $db, private Groups $groups) {

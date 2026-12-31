@@ -1,6 +1,6 @@
 # Spiele, Übungen und Partien: Brett und Trainer
 
-Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 31. Dezember 2026, Version 1.95.53.
+Was es in der App zu spielen und zu üben gibt, und wie weit das elektronische Brett und der Trainer dort schon dabei sind. Stand 31. Dezember 2026, Version 1.95.54.
 
 **Ziel** (René, 30.12.2026): Der Trainer ist auf jeder Ebene dabei und prüft so früh wie möglich, ob etwas verstanden ist.
 
@@ -106,7 +106,7 @@ Naschereien, Fahnen, Ziele und freie Felder gibt es auf einem echten Brett nicht
 2. **Allein am Brett** gehen seit 1.95.48 alle Übungen und Minispiele, außer dem Endspiel gegen die Uhr ([Karte 305](https://github.com/mahatmaglueck/Schachtrainer/issues/305)). Vor jeder Aufgabe wird aufgebaut. Am Brett kommt deshalb die Aufgabe zuerst, für die am wenigsten umzustellen ist. Lernkarten behalten ihre Reihenfolge, weil sie sich nach dem Wiederholen richtet.
 3. **Minispiele** geben seit 1.95.49 eine Rückmeldung zum Zug ([Karte 306](https://github.com/mahatmaglueck/Schachtrainer/issues/306)). Zu zweit an einem Gerät gehen die 16 Spiele gegen eine Figur seit 1.95.50. An zwei Geräten gehen sie seit 1.95.51. Den Modus Brett haben seit 1.95.52 alle Minispiele, bei denen das echte Brett genügt.
    Ohne Prüfung durch den Trainer bleiben nur das Endspiel gegen die Uhr, weil es auf Zeit läuft, und „Gemeinsam lösen“, weil dort der Dozent auflöst.
-4. In Partien gegen den Computer sagt der Trainer seit 1.95.53 einmal, worauf es bei der Bauernstruktur ankommt ([Karte 309](https://github.com/mahatmaglueck/Schachtrainer/issues/309)). Das gilt in beiden Modi.
+4. In Partien gegen den Computer sagt der Trainer seit 1.95.54 einmal, worauf es bei der Bauernstruktur ankommt ([Karte 309](https://github.com/mahatmaglueck/Schachtrainer/issues/309)). Das gilt in beiden Modi.
 5. In Partien gegen Menschen bleibt der Trainer still, bis sie vorbei sind. Das ist Absicht und fair für beide.
 
 ## Pflege

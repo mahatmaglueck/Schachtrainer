@@ -2351,6 +2351,30 @@ gustav: [warmly] Il riccio aspetta. La spinta arriva quando tutti i pezzi sono p
 [gustav-kbef200aa]
 gustav: [warmly] Contro il riccio serve pazienza. Un attacco frettoloso gli apre il centro.
 
+[gustav-k821895b1]
+gustav: [warmly] Ascolta, qui nessun libro aiuta.
+
+[gustav-k0769a22a]
+gustav: [warmly] Il cavallo nell’angolo ha presto bisogno di una casa migliore.
+
+[gustav-kdddffd32]
+gustav: [warmly] La donna nell’angolo ha bisogno di una diagonale libera.
+
+[gustav-k9ed1bc4a]
+gustav: [warmly] L’alfiere nell’angolo ha bisogno di una diagonale libera.
+
+[gustav-k6abe62a8]
+gustav: [warmly] Prima escono cavalli e alfieri.
+
+[gustav-k8de1ede8]
+gustav: [warmly] L’arrocco corto è il più rapido.
+
+[gustav-kba19c994]
+gustav: [warmly] L’arrocco lungo è il più rapido.
+
+[gustav-k989027b8]
+gustav: [warmly] L’arrocco va bene da entrambi i lati.
+
 [erna-kebf1d9a9]
 erna: [warmly] Che cosa ha cambiato l’ultima mossa?
 
@@ -2641,6 +2665,30 @@ erna: [warmly] Il riccio aspetta. La spinta arriva quando tutti i pezzi sono pro
 [erna-k6822ccb4]
 erna: [warmly] Contro il riccio serve pazienza. Un attacco frettoloso gli apre il centro.
 
+[erna-ka324ec87]
+erna: [warmly] Ma guarda, che confusione!
+
+[erna-k9f02d474]
+erna: [warmly] Il cavallo nell’angolo ha presto bisogno di una casa migliore.
+
+[erna-ke250b3e0]
+erna: [warmly] La donna nell’angolo ha bisogno di una diagonale libera.
+
+[erna-ke33ad0ac]
+erna: [warmly] L’alfiere nell’angolo ha bisogno di una diagonale libera.
+
+[erna-k542602de]
+erna: [warmly] Prima escono cavalli e alfieri.
+
+[erna-kd0a07016]
+erna: [warmly] L’arrocco corto è il più rapido.
+
+[erna-ka353ada6]
+erna: [warmly] L’arrocco lungo è il più rapido.
+
+[erna-k55725b9a]
+erna: [warmly] L’arrocco va bene da entrambi i lati.
+
 [theo-k41184963]
 theo: [calmly] Che cosa ha cambiato l’ultima mossa?
 
@@ -2927,6 +2975,30 @@ theo: [calmly] Il riccio aspetta. La spinta arriva quando tutti i pezzi sono pro
 
 [theo-k3f3ffa22]
 theo: [calmly] Contro il riccio serve pazienza. Un attacco frettoloso gli apre il centro.
+
+[theo-kd5992a7a]
+theo: [calmly] Tutto è altrove, che bello!
+
+[theo-k6c553e32]
+theo: [calmly] Il cavallo nell’angolo ha presto bisogno di una casa migliore.
+
+[theo-k11f4dcea]
+theo: [calmly] La donna nell’angolo ha bisogno di una diagonale libera.
+
+[theo-kce67f272]
+theo: [calmly] L’alfiere nell’angolo ha bisogno di una diagonale libera.
+
+[theo-k17a275f0]
+theo: [calmly] Prima escono cavalli e alfieri.
+
+[theo-kea8927e0]
+theo: [calmly] L’arrocco corto è il più rapido.
+
+[theo-k39eefcfc]
+theo: [calmly] L’arrocco lungo è il più rapido.
+
+[theo-k1a26ec00]
+theo: [calmly] L’arrocco va bene da entrambi i lati.
 
 [fridolin-k53bd9054]
 fridolin: [dryly] Che cosa ha cambiato l’ultima mossa?
@@ -3227,6 +3299,30 @@ fridolin: [dryly] Il riccio aspetta. La spinta arriva quando tutti i pezzi sono 
 [fridolin-k45bd8d9d]
 fridolin: [dryly] Contro il riccio serve pazienza. Un attacco frettoloso gli apre il centro.
 
+[fridolin-k61120060]
+fridolin: [dryly] Guardi bene, per favore.
+
+[fridolin-k05845981]
+fridolin: [dryly] Il cavallo nell’angolo ha presto bisogno di una casa migliore.
+
+[fridolin-k018fde05]
+fridolin: [dryly] La donna nell’angolo ha bisogno di una diagonale libera.
+
+[fridolin-k153f478b]
+fridolin: [dryly] L’alfiere nell’angolo ha bisogno di una diagonale libera.
+
+[fridolin-k8b489c39]
+fridolin: [dryly] Prima escono cavalli e alfieri.
+
+[fridolin-kb222d7ab]
+fridolin: [dryly] L’arrocco corto è il più rapido.
+
+[fridolin-k246fc1a7]
+fridolin: [dryly] L’arrocco lungo è il più rapido.
+
+[fridolin-ked066aa1]
+fridolin: [dryly] L’arrocco va bene da entrambi i lati.
+
 [irina-k24f8670c]
 irina: [coolly] Che cosa ha cambiato l’ultima mossa?
 
@@ -3519,6 +3615,30 @@ irina: [coolly] Il riccio aspetta. La spinta arriva quando tutti i pezzi sono pr
 
 [irina-kd3920875]
 irina: [coolly] Contro il riccio serve pazienza. Un attacco frettoloso gli apre il centro.
+
+[irina-k2bcf6dd9]
+irina: [coolly] Prima guarda, poi muovi.
+
+[irina-k58aa5529]
+irina: [coolly] Il cavallo nell’angolo ha presto bisogno di una casa migliore.
+
+[irina-k794d9a7d]
+irina: [coolly] La donna nell’angolo ha bisogno di una diagonale libera.
+
+[irina-ka0ca7af3]
+irina: [coolly] L’alfiere nell’angolo ha bisogno di una diagonale libera.
+
+[irina-k5f5a52c1]
+irina: [coolly] Prima escono cavalli e alfieri.
+
+[irina-k1fab8043]
+irina: [coolly] L’arrocco corto è il più rapido.
+
+[irina-k5d8e058f]
+irina: [coolly] L’arrocco lungo è il più rapido.
+
+[irina-k265ba109]
+irina: [coolly] L’arrocco va bene da entrambi i lati.
 
 [gustav-k9125e9bd]
 gustav: [warmly] Nessuna posizione da allenare. Puoi rivedere la partita mossa per mossa.

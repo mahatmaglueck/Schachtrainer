@@ -323,18 +323,25 @@ function extCard() {
   else if (mode == 'endg') endCard();
 }
 // Bei einer Umwandlung fragt das Brett nach der Figur (bdPromo) und tippt danach mit ihr noch einmal auf dasselbe Feld.
+// Schach960: Bei der Rochade tippt man den König und dann seinen Turm an. Das Feld, auf dem der König landet, geht auch.
+const zugAuf = (g, von, n) => {
+    const L = g.moves({ square: von, verbose: true }),
+      M = L.filter(m => m.to == n);
+    return M.length ? M : L.filter(m => m.frc?.[0] == n);
+  },
+  zugTurm = (g, von, n) => !!von && g.frc() && zugAuf(g, von, n).some(m => m.frc);
 function extSel(n, g = extG()) {
   bdPromoEnd();
   const pro = BD.pro;
   BD.pro = null;
   const p = g.get(n);
-  if (p && p.color == g.turn()) {
+  if (p && p.color == g.turn() && !zugTurm(g, sel, n)) {
     sel = sel == n ? null : n;
     draw();
     return null;
   }
   if (!sel) return null;
-  const mv = g.moves({ square: sel, verbose: true }).find(m => m.to == n && (!pro || m.promotion === pro));
+  const mv = zugAuf(g, sel, n).find(m => !pro || m.promotion === pro);
   if (!mv) {
     sel = null;
     draw();

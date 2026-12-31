@@ -66,7 +66,7 @@ function parseGamePgn(txt) {
   if ((t.match(/\[Event\s/g) || []).length > 1)
     return 'Das PGN enthält mehrere Partien. Bitte nur eine Partie einfügen.';
   const vm = t.match(/\[Variant\s+"([^"]*)"\]/);
-  if (vm && !/^(standard|from position)$/i.test(vm[1]))
+  if (vm && !/^(standard|from position|(chess|schach|fischerandom|fischer random).?(960)?)$/i.test(vm[1]))
     return `Variante „${vm[1]}“ wird nicht unterstützt – nur normales Schach.`;
   const res = (cleanPgn(t.replace(/\[[^\]]*\]/g, ' ')).match(/(^|\s)(1-0|0-1|1\/2-1\/2)(?=\s|$)/g) || []).length;
   if (res > 1) return 'Das PGN enthält mehrere Partien. Bitte nur eine Partie einfügen.';
@@ -208,6 +208,12 @@ function sfInit() {
     }
   });
 }
+// In Schach960 heißt die Rochade „König auf Turm“ (vendor/chess.js). Das muss der Rechner vor der Stellung wissen.
+function sfFen(fen) {
+  const frc = new Chess(fen).frc();
+  if (frc !== !!SF.frc) SF.w.postMessage('setoption name UCI_Chess960 value ' + (SF.frc = frc));
+  SF.w.postMessage('position fen ' + fen);
+}
 function parseInfo(l) {
   const sc = l.match(/score (cp|mate) (-?\d+)/),
     pv = l.match(/ pv (.+)$/),
@@ -271,7 +277,7 @@ function evalPos(fen, ms, tief = 16) {
             res(e);
           }
         };
-        SF.w.postMessage('position fen ' + fen);
+        sfFen(fen);
         SF.w.postMessage(`go depth ${tief} movetime ${ms}`);
       });
     }
