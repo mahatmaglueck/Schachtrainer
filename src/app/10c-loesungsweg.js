@@ -113,6 +113,9 @@ function tippText(n) {
     a = new Chess(fen),
     m = want && mvUci(a, want);
   if (!m) return T('goal.think');
+  // Hat die Aufgabe einen Namen und kennt ihn der Trainer, fragt er danach (58g-namen.js).
+  const thema = n === 1 && TC.step === 1 && nmFrage(nmAufgabe());
+  if (thema) return thema;
   const z = tippZiel();
   // Matt in einem Zug: Dann darf der Trainer es auch so sagen.
   if (n === 1) return goalAsk(z === 'mate' && a.in_checkmate() ? 'mate1' : z, fen);
@@ -271,7 +274,8 @@ function wegBilanz(L) {
 }
 /* Alle Schritte einer Lösung. x: eigener Fehler mit mine, reply und t, sonst null. alt: Zugfolge nach der zweiten Antwort des Gegners.
    Ein Schritt ist {fen, us, x, k}: Ausgangsstellung, gespielte Züge, Text und bei der Hauptfolge die Nummer des Zuges. */
-function wegBauen(fen, line, x, alt) {
+// nm: das Thema dieser Zugfolge, x.ng: womit der Gegner den gespielten Zug bestraft (58g-namen.js)
+function wegBauen(fen, line, x, alt, nm) {
   const L = wegLauf(fen, line, !x && !!line.ganz);
   if (!L.n) return null;
   const us = L.ms.map(uciOf),
@@ -299,6 +303,8 @@ function wegBauen(fen, line, x, alt) {
         text.push(T('weg.reply', { r: de(r.san) }));
         dazu = [x.reply];
       }
+      const ng = x.ng ?? x.why?.ng;
+      if (ng && nmDa(ng)) text.push(T('nm.ng', { n: T('nm.n.' + ng) }));
       steps.push({ fen, us: [x.mine, ...dazu], x: text, art: 'problem' });
     }
   }
@@ -345,7 +351,14 @@ function wegBauen(fen, line, x, alt) {
   // Hat der Zug aus der Partie etwas verschenkt, zählt für das nächste Mal der Blick auf den Gegner.
   const verschenkt = x?.mine && x.t !== 'mate' && ['improve', 'think'].includes(ziel) && !!replyExplain(fen, x.mine),
     merk = tief ? 'tief' : verschenkt ? 'defend' : ziel;
-  steps.push({ fen, us: us.slice(0, L.n), x: [T('merk.t'), T('merk.' + merk)], art: 'merk' });
+  // Ein Muster mit Namen merkt man sich besser als den allgemeinen Rat.
+  const name = nmSagt(nm);
+  steps.push({
+    fen,
+    us: us.slice(0, L.n),
+    x: nm && nmDa(nm) ? [name] : [T('merk.t'), T('merk.' + merk), ...(name ? [name] : [])],
+    art: 'merk',
+  });
   return { steps, i: 0, line: us.slice(0, L.n), L, ziel, merk };
 }
 const wegText = s => s.x.map(esc).join(' ');
@@ -377,7 +390,7 @@ function wegNeu(an, from) {
   else line.ganz = true;
   const bau = alt => {
     try {
-      return wegBauen(TC.startFen, line, x, alt);
+      return wegBauen(TC.startFen, line, x, alt, nmAufgabe());
     } catch (e) {
       stErr(e);
       return null;
@@ -610,8 +623,10 @@ function zWegBau(k, alt) {
     fen = GV.fens[k],
     me = fen.split(' ')[1];
   try {
+    const vor = ixnVor(GV.fens, GV.uci, k),
+      nm = L => ixBelegt(fen, L, vor);
     // Ein starker Zug ist kein Fehler: Es gibt nichts Besseres und keine Strafe.
-    if (szStark(k)) return wegBauen(fen, lbFolge(k), null, alt);
+    if (szStark(k)) return wegBauen(fen, lbFolge(k), null, alt, nm(lbFolge(k)));
     return wegBauen(
       fen,
       a.pv?.[0] === a.best ? a.pv : [a.best],
@@ -620,8 +635,10 @@ function zWegBau(k, alt) {
         reply: nach?.best,
         opp: GV.headers[me === 'w' ? 'Black' : 'White'],
         t: zArt(k),
+        ng: ixBelegt(GV.fens[k + 1], ixnLinie(nach), ixnVor(GV.fens, GV.uci, k + 1)),
       },
       alt,
+      nm(ixnLinie(a)),
     );
   } catch (e) {
     stErr(e);

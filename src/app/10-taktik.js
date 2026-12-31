@@ -1303,8 +1303,12 @@ function tacStep() {
     if (i >= N && !TC.ln) {
       // Den letzten Zug zeigen schon Zugleiste und Zugkette. So ist die Erklärung zu sehen, ohne aufzuklappen.
       x = TC.msg + (/#/.test(m.san) ? ` <span data-still>${esc(T('tac.st.mate'))}</span>` : '');
-      const motif = TC.own ? '' : tacMotif(TC.p);
-      if (motif) x += ` <strong>${esc(T('motif.t', { m: T('theme.' + motif) }))}</strong> ${esc(T('motif.' + motif))}`;
+      const motif = TC.own ? '' : tacMotif(TC.p),
+        nm = TC.own ? '' : nmAufgabe();
+      if (nm && nmDa(nm)) x += ' ' + esc(nmSagt(nm));
+      else if (motif)
+        x += ` <strong>${esc(T('motif.t', { m: T('theme.' + motif) }))}</strong> ${esc(T('motif.' + motif))}`;
+      if (nm && !nmDa(nm) && nmSagt(nm)) x += ' ' + esc(nmSagt(nm));
       if (m.san.endsWith('#')) x += ' ' + esc(mateExplanation(TC.g.fen()));
       x += TC.nach || '';
     }
