@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '1dc1e90f55') return;
+if (bau === '7b0816eadf') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=fce1145121', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=2692e6b719', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -31926,6 +31926,7 @@ o: 'Symmetrie-Variante',
 skill: 45,
 },
 ].sort((a, b) => a.lv - b.lv);
+const BSW = [];
 const BS_HELD = 10;
 function bsFind(fen) {
 const own = new Set(),
@@ -32027,7 +32028,7 @@ return x.fen();
 }),
 ]);
 }
-const bsOf = k => BS.find(b => b.k === k);
+const bsOf = k => [...BS, ...BSW].find(b => b.k === k);
 const bsArt = k => ({ fen: bsOf(k).fen.replace(/[^p\d/]/gi, '1') + ' w - - 0 1' });
 function bsCount(g, won) {
 const s = bsHeld(g);
@@ -32060,13 +32061,14 @@ function bsPage(back = T('sub.openings')) {
 const w = hjPage(
 'bsW',
 esc(T('bs.t')),
-`<p class="hint">${esc(T('bs.why'))}</p>${[1, 2, 3]
+`<p class="hint">${esc(T('bs.why'))}</p>${[1, 2, 3, ...BSW.slice(0, 1).map(b => b.lv)]
 .map(
 lv =>
-`<h3 class="bsLv">${esc(T('bs.l' + lv))}</h3><ul class="miList bsList">${BS.filter(b => b.lv === lv)
+`<h3 class="bsLv">${esc(T('bs.l' + lv))}</h3><ul class="miList bsList">${[...BS, ...BSW]
+.filter(b => b.lv === lv)
 .map(
 b =>
-`<li>${tdArt(bsArt(b.k))}<div><h3>${esc(T('bs.' + b.k))}</h3><small>${esc(T('bs.from', { o: trRaw(b.o || REP[b.rep].line.name) }))}</small>${bsMine(b.k) ? `<small>${esc(bsMine(b.k))}</small>` : ''}</div><button type="button" class="btn" data-bs="${b.k}" aria-label="${esc(T('bs.plan') + ': ' + T('bs.' + b.k))}">${esc(T('bs.plan'))}</button></li>`,
+`<li>${tdArt(bsArt(b.k))}<div><h3>${esc(T('bs.' + b.k))}</h3>${b.s ? '' : `<small>${esc(T('bs.from', { o: trRaw(b.o || REP[b.rep].line.name) }))}</small>`}${bsMine(b.k) ? `<small>${esc(bsMine(b.k))}</small>` : ''}</div><button type="button" class="btn" data-bs="${b.k}" aria-label="${esc(T('bs.plan') + ': ' + T('bs.' + b.k))}">${esc(T('bs.plan'))}</button></li>`,
 )
 .join('')}</ul>`,
 )
@@ -32095,6 +32097,7 @@ pgClear();
 TR.back = { td: 'bauern', y: 0 };
 hat ? ixUeben(k) : trainingLaunch({ go: () => lpFree(b.skill, true) });
 };
+if (b.s) return;
 lwRead(k);
 const r = await bsLoad(k),
 el = w.querySelector('#bsGm');

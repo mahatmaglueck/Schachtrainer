@@ -2276,6 +2276,81 @@ gustav: [warmly] Écoute, ça aurait mieux sonné.
 zeigt: Je crois que je jouerais #. Mais je n’en suis jamais tout à fait sûr.
 gustav: [warmly] Je crois que je jouerais ce coup. Mais je n’en suis jamais tout à fait sûr.
 
+[gustav-k2fc65b0c]
+gustav: [warmly] Écoute, les pions nous racontent quelque chose !
+
+[gustav-k63fe1b8d]
+gustav: [warmly] D’abord placer toutes les pièces calmement, puis pousser au centre.
+
+[gustav-kab4ba06c]
+gustav: [warmly] Une contre-poussée au centre dérange ici toute construction tranquille.
+
+[gustav-k1544b613]
+gustav: [warmly] Une colonne est ouverte. Qui y place d’abord une tour commande.
+
+[gustav-k2894b62a]
+gustav: [warmly] Sur la colonne ouverte, il faut aussi une tour à soi.
+
+[gustav-kb0160578]
+gustav: [warmly] La chaîne montre où attaquer : à l’aile roi.
+
+[gustav-k716b4b4a]
+gustav: [warmly] Une chaîne de pions s’attaque tout au bout, à sa base.
+
+[gustav-kcf966a81]
+gustav: [warmly] Le pion isolé au centre demande des pièces actives et peu d’échanges.
+
+[gustav-k0a70446a]
+gustav: [warmly] Devant le pion isolé, il faut un cavalier. Échanger aide aussi.
+
+[gustav-kdf8f4c9d]
+gustav: [warmly] Le centre est fermé. Maintenant, c’est l’aile dame qui compte, il y a plus de place.
+
+[gustav-kf9b96848]
+gustav: [warmly] Le centre est fermé. Maintenant, une poussée à l’aile roi vaut la peine.
+
+[gustav-kbcb3024f]
+gustav: [warmly] Deux pions de l’aile dame en attaquent trois. Il reste une faiblesse.
+
+[gustav-kecd509ff]
+gustav: [warmly] Le contre-jeu se trouve sur la colonne semi-ouverte et près du roi.
+
+[gustav-k007806a8]
+gustav: [warmly] Derrière le mur se prépare l’attaque contre le roi.
+
+[gustav-k84397da2]
+gustav: [warmly] Le mur a un trou au centre. Un cavalier y a sa place.
+
+[gustav-k3175cb30]
+gustav: [warmly] Plus d’espace : garder les pièces et ouvrir le centre au bon moment.
+
+[gustav-k1fd5e4d8]
+gustav: [warmly] À l’étroit, on échange des pièces, puis on attaque le centre.
+
+[gustav-kbbfae4cb]
+gustav: [warmly] Au centre, il y a une case d’où aucun pion ne chasse un cavalier.
+
+[gustav-ka154bec7]
+gustav: [warmly] La case faible ne disparaît que si le pion derrière peut avancer.
+
+[gustav-k8b734ecc]
+gustav: [warmly] Deux pions côte à côte sont forts tant que les tours sont derrière.
+
+[gustav-k432c0a7b]
+gustav: [warmly] Deux pions sans voisins demandent beaucoup de protection. Les tours font pression.
+
+[gustav-k523aa261]
+gustav: [warmly] L’étau tient tant qu’aucun pion adverse ne peut avancer.
+
+[gustav-k97fabe4d]
+gustav: [warmly] Pour sortir de l’étau, il faut échanger, surtout les cavaliers.
+
+[gustav-k7080f527]
+gustav: [warmly] Le hérisson attend. La poussée vient quand toutes les pièces sont prêtes.
+
+[gustav-k87a32bd0]
+gustav: [warmly] Contre le hérisson, il faut de la patience. Une attaque hâtive lui ouvre le centre.
+
 [erna-kc6c21f9e]
 erna: [warmly] Qu’a changé le dernier coup ?
 
@@ -2491,6 +2566,81 @@ erna: [warmly] Tu vois, mon petit cœur, c’était plus douillet ainsi.
 zeigt: Essaie donc #, mon petit.
 erna: [warmly] Essaie donc ce coup, mon petit.
 
+[erna-kf79d1f12]
+erna: [warmly] Regarde, mon petit cœur, ce que font les pions.
+
+[erna-k1b5cb7a7]
+erna: [warmly] D’abord placer toutes les pièces calmement, puis pousser au centre.
+
+[erna-kbc5ee8ba]
+erna: [warmly] Une contre-poussée au centre dérange ici toute construction tranquille.
+
+[erna-kad5065b9]
+erna: [warmly] Une colonne est ouverte. Qui y place d’abord une tour commande.
+
+[erna-k4ecaf2c0]
+erna: [warmly] Sur la colonne ouverte, il faut aussi une tour à soi.
+
+[erna-k43246672]
+erna: [warmly] La chaîne montre où attaquer : à l’aile roi.
+
+[erna-k55e52fc0]
+erna: [warmly] Une chaîne de pions s’attaque tout au bout, à sa base.
+
+[erna-kd3500813]
+erna: [warmly] Le pion isolé au centre demande des pièces actives et peu d’échanges.
+
+[erna-kb7189678]
+erna: [warmly] Devant le pion isolé, il faut un cavalier. Échanger aide aussi.
+
+[erna-k1bcb341f]
+erna: [warmly] Le centre est fermé. Maintenant, c’est l’aile dame qui compte, il y a plus de place.
+
+[erna-k5dc6791e]
+erna: [warmly] Le centre est fermé. Maintenant, une poussée à l’aile roi vaut la peine.
+
+[erna-k4ccec3a9]
+erna: [warmly] Deux pions de l’aile dame en attaquent trois. Il reste une faiblesse.
+
+[erna-kec475445]
+erna: [warmly] Le contre-jeu se trouve sur la colonne semi-ouverte et près du roi.
+
+[erna-k42c52a3e]
+erna: [warmly] Derrière le mur se prépare l’attaque contre le roi.
+
+[erna-k2009a260]
+erna: [warmly] Le mur a un trou au centre. Un cavalier y a sa place.
+
+[erna-k8d93052e]
+erna: [warmly] Plus d’espace : garder les pièces et ouvrir le centre au bon moment.
+
+[erna-kbc626152]
+erna: [warmly] À l’étroit, on échange des pièces, puis on attaque le centre.
+
+[erna-k4f2cab51]
+erna: [warmly] Au centre, il y a une case d’où aucun pion ne chasse un cavalier.
+
+[erna-k96ad1045]
+erna: [warmly] La case faible ne disparaît que si le pion derrière peut avancer.
+
+[erna-k9082604e]
+erna: [warmly] Deux pions côte à côte sont forts tant que les tours sont derrière.
+
+[erna-ka88312ed]
+erna: [warmly] Deux pions sans voisins demandent beaucoup de protection. Les tours font pression.
+
+[erna-k94d84acb]
+erna: [warmly] L’étau tient tant qu’aucun pion adverse ne peut avancer.
+
+[erna-k34e0cee3]
+erna: [warmly] Pour sortir de l’étau, il faut échanger, surtout les cavaliers.
+
+[erna-kc7cac515]
+erna: [warmly] Le hérisson attend. La poussée vient quand toutes les pièces sont prêtes.
+
+[erna-k828c9f86]
+erna: [warmly] Contre le hérisson, il faut de la patience. Une attaque hâtive lui ouvre le centre.
+
 [theo-kde0243fc]
 theo: [calmly] Qu’a changé le dernier coup ?
 
@@ -2702,6 +2852,81 @@ theo: [calmly] Regarde, ça aurait marché.
 [theo-k600f8554]
 zeigt: Regarde #.
 theo: [calmly] Regarde ce coup.
+
+[theo-kcdad3ecc]
+theo: [calmly] Regarde un peu les pions !
+
+[theo-k6f501f65]
+theo: [calmly] D’abord placer toutes les pièces calmement, puis pousser au centre.
+
+[theo-kcbda1cf4]
+theo: [calmly] Une contre-poussée au centre dérange ici toute construction tranquille.
+
+[theo-k3de5b51b]
+theo: [calmly] Une colonne est ouverte. Qui y place d’abord une tour commande.
+
+[theo-k6910eb42]
+theo: [calmly] Sur la colonne ouverte, il faut aussi une tour à soi.
+
+[theo-k30ed8070]
+theo: [calmly] La chaîne montre où attaquer : à l’aile roi.
+
+[theo-k2984eb62]
+theo: [calmly] Une chaîne de pions s’attaque tout au bout, à sa base.
+
+[theo-kddd9f4c9]
+theo: [calmly] Le pion isolé au centre demande des pièces actives et peu d’échanges.
+
+[theo-ka0883f12]
+theo: [calmly] Devant le pion isolé, il faut un cavalier. Échanger aide aussi.
+
+[theo-k4b0f3475]
+theo: [calmly] Le centre est fermé. Maintenant, c’est l’aile dame qui compte, il y a plus de place.
+
+[theo-k0d886b90]
+theo: [calmly] Le centre est fermé. Maintenant, une poussée à l’aile roi vaut la peine.
+
+[theo-k517989f7]
+theo: [calmly] Deux pions de l’aile dame en attaquent trois. Il reste une faiblesse.
+
+[theo-k92c1d557]
+theo: [calmly] Le contre-jeu se trouve sur la colonne semi-ouverte et près du roi.
+
+[theo-k9ad67e80]
+theo: [calmly] Derrière le mur se prépare l’attaque contre le roi.
+
+[theo-k644a88ca]
+theo: [calmly] Le mur a un trou au centre. Un cavalier y a sa place.
+
+[theo-kf5d8c368]
+theo: [calmly] Plus d’espace : garder les pièces et ouvrir le centre au bon moment.
+
+[theo-k168ec700]
+theo: [calmly] À l’étroit, on échange des pièces, puis on attaque le centre.
+
+[theo-k73f391f3]
+theo: [calmly] Au centre, il y a une case d’où aucun pion ne chasse un cavalier.
+
+[theo-k6c6ccf7f]
+theo: [calmly] La case faible ne disparaît que si le pion derrière peut avancer.
+
+[theo-kaa7f74c4]
+theo: [calmly] Deux pions côte à côte sont forts tant que les tours sont derrière.
+
+[theo-k777068b3]
+theo: [calmly] Deux pions sans voisins demandent beaucoup de protection. Les tours font pression.
+
+[theo-kd1fa83a9]
+theo: [calmly] L’étau tient tant qu’aucun pion adverse ne peut avancer.
+
+[theo-ke70d0a15]
+theo: [calmly] Pour sortir de l’étau, il faut échanger, surtout les cavaliers.
+
+[theo-k19cfd46f]
+theo: [calmly] Le hérisson attend. La poussée vient quand toutes les pièces sont prêtes.
+
+[theo-k05206cf8]
+theo: [calmly] Contre le hérisson, il faut de la patience. Une attaque hâtive lui ouvre le centre.
 
 [fridolin-k1dd685f7]
 fridolin: [dryly] Qu’a changé le dernier coup ?
@@ -2927,6 +3152,81 @@ fridolin: [dryly] J’aurais joué autre chose, et pour cause.
 zeigt: Bon, un indice : #. Pas plus.
 fridolin: [dryly] Bon, un indice. Pas davantage.
 
+[fridolin-k97b04349]
+fridolin: [dryly] Observez les pions, je vous prie.
+
+[fridolin-kce0480aa]
+fridolin: [dryly] D’abord placer toutes les pièces calmement, puis pousser au centre.
+
+[fridolin-k7f7d41a9]
+fridolin: [dryly] Une contre-poussée au centre dérange ici toute construction tranquille.
+
+[fridolin-k979e1516]
+fridolin: [dryly] Une colonne est ouverte. Qui y place d’abord une tour commande.
+
+[fridolin-k610a5401]
+fridolin: [dryly] Sur la colonne ouverte, il faut aussi une tour à soi.
+
+[fridolin-kd4ff245d]
+fridolin: [dryly] La chaîne montre où attaquer : à l’aile roi.
+
+[fridolin-k32b99b11]
+fridolin: [dryly] Une chaîne de pions s’attaque tout au bout, à sa base.
+
+[fridolin-k5df1c1be]
+fridolin: [dryly] Le pion isolé au centre demande des pièces actives et peu d’échanges.
+
+[fridolin-k530041fb]
+fridolin: [dryly] Devant le pion isolé, il faut un cavalier. Échanger aide aussi.
+
+[fridolin-k178c438c]
+fridolin: [dryly] Le centre est fermé. Maintenant, c’est l’aile dame qui compte, il y a plus de place.
+
+[fridolin-ked67b3b1]
+fridolin: [dryly] Le centre est fermé. Maintenant, une poussée à l’aile roi vaut la peine.
+
+[fridolin-ka1041166]
+fridolin: [dryly] Deux pions de l’aile dame en attaquent trois. Il reste une faiblesse.
+
+[fridolin-k4510a198]
+fridolin: [dryly] Le contre-jeu se trouve sur la colonne semi-ouverte et près du roi.
+
+[fridolin-k48f0dfed]
+fridolin: [dryly] Derrière le mur se prépare l’attaque contre le roi.
+
+[fridolin-k1d7f18cf]
+fridolin: [dryly] Le mur a un trou au centre. Un cavalier y a sa place.
+
+[fridolin-k383b6791]
+fridolin: [dryly] Plus d’espace : garder les pièces et ouvrir le centre au bon moment.
+
+[fridolin-kf0c6a121]
+fridolin: [dryly] À l’étroit, on échange des pièces, puis on attaque le centre.
+
+[fridolin-kf9af4f84]
+fridolin: [dryly] Au centre, il y a une case d’où aucun pion ne chasse un cavalier.
+
+[fridolin-ka7c8c6fa]
+fridolin: [dryly] La case faible ne disparaît que si le pion derrière peut avancer.
+
+[fridolin-k10c29019]
+fridolin: [dryly] Deux pions côte à côte sont forts tant que les tours sont derrière.
+
+[fridolin-kfe0d584c]
+fridolin: [dryly] Deux pions sans voisins demandent beaucoup de protection. Les tours font pression.
+
+[fridolin-kaf17b0a0]
+fridolin: [dryly] L’étau tient tant qu’aucun pion adverse ne peut avancer.
+
+[fridolin-k361a7970]
+fridolin: [dryly] Pour sortir de l’étau, il faut échanger, surtout les cavaliers.
+
+[fridolin-kce4f6b1a]
+fridolin: [dryly] Le hérisson attend. La poussée vient quand toutes les pièces sont prêtes.
+
+[fridolin-k1911bdd5]
+fridolin: [dryly] Contre le hérisson, il faut de la patience. Une attaque hâtive lui ouvre le centre.
+
 [irina-kb9619b5f]
 irina: [coolly] Qu’a changé le dernier coup ?
 
@@ -3144,6 +3444,81 @@ irina: [coolly] Solide. Maintenant, l’analyse.
 [irina-k20637396]
 zeigt: Ceci était plus fort : #.
 irina: [coolly] Ceci était plus fort.
+
+[irina-kfa689c47]
+irina: [coolly] Observe les pions.
+
+[irina-k7c49cfe2]
+irina: [coolly] D’abord placer toutes les pièces calmement, puis pousser au centre.
+
+[irina-k8819ee31]
+irina: [coolly] Une contre-poussée au centre dérange ici toute construction tranquille.
+
+[irina-k3eda65de]
+irina: [coolly] Une colonne est ouverte. Qui y place d’abord une tour commande.
+
+[irina-kb1f204b9]
+irina: [coolly] Sur la colonne ouverte, il faut aussi une tour à soi.
+
+[irina-k54b21e55]
+irina: [coolly] La chaîne montre où attaquer : à l’aile roi.
+
+[irina-ka2633809]
+irina: [coolly] Une chaîne de pions s’attaque tout au bout, à sa base.
+
+[irina-k952b3006]
+irina: [coolly] Le pion isolé au centre demande des pièces actives et peu d’échanges.
+
+[irina-k47f02683]
+irina: [coolly] Devant le pion isolé, il faut un cavalier. Échanger aide aussi.
+
+[irina-kbfb1a124]
+irina: [coolly] Le centre est fermé. Maintenant, c’est l’aile dame qui compte, il y a plus de place.
+
+[irina-k40a8bc59]
+irina: [coolly] Le centre est fermé. Maintenant, une poussée à l’aile roi vaut la peine.
+
+[irina-keba554ee]
+irina: [coolly] Deux pions de l’aile dame en attaquent trois. Il reste une faiblesse.
+
+[irina-k3db066f0]
+irina: [coolly] Le contre-jeu se trouve sur la colonne semi-ouverte et près du roi.
+
+[irina-k475150a5]
+irina: [coolly] Derrière le mur se prépare l’attaque contre le roi.
+
+[irina-ke70dbcf7]
+irina: [coolly] Le mur a un trou au centre. Un cavalier y a sa place.
+
+[irina-k03568fe9]
+irina: [coolly] Plus d’espace : garder les pièces et ouvrir le centre au bon moment.
+
+[irina-k47366fa9]
+irina: [coolly] À l’étroit, on échange des pièces, puis on attaque le centre.
+
+[irina-kc765e1ec]
+irina: [coolly] Au centre, il y a une case d’où aucun pion ne chasse un cavalier.
+
+[irina-keac80f72]
+irina: [coolly] La case faible ne disparaît que si le pion derrière peut avancer.
+
+[irina-ke03e2c31]
+irina: [coolly] Deux pions côte à côte sont forts tant que les tours sont derrière.
+
+[irina-k758d4f64]
+irina: [coolly] Deux pions sans voisins demandent beaucoup de protection. Les tours font pression.
+
+[irina-k0835f488]
+irina: [coolly] L’étau tient tant qu’aucun pion adverse ne peut avancer.
+
+[irina-k9c485638]
+irina: [coolly] Pour sortir de l’étau, il faut échanger, surtout les cavaliers.
+
+[irina-kef0ea742]
+irina: [coolly] Le hérisson attend. La poussée vient quand toutes les pièces sont prêtes.
+
+[irina-k19bbf5dd]
+irina: [coolly] Contre le hérisson, il faut de la patience. Une attaque hâtive lui ouvre le centre.
 
 [gustav-k6a827822]
 gustav: [warmly] Aucune position à travailler. Tu peux rejouer la partie coup par coup.

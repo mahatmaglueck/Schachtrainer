@@ -116,6 +116,7 @@ async function vbTalk(g) {
       coachOn() &&
       !CO.wait &&
       !CO.chat &&
+      g.__bp !== own.length &&
       g.history().length <= own.length + 1 &&
       !g.game_over() &&
       !PG.over &&

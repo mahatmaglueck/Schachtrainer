@@ -2276,6 +2276,81 @@ gustav: [warmly] Listen, this would have sounded nicer.
 zeigt: I think I would play #. But I’m never quite sure.
 gustav: [warmly] I think I would play this move. But I am never quite sure.
 
+[gustav-k01fcdadc]
+gustav: [warmly] Listen, the pawns are telling us something!
+
+[gustav-kd6092dc2]
+gustav: [warmly] First arrange all the pieces calmly, then push in the centre.
+
+[gustav-k9f424088]
+gustav: [warmly] A counter-thrust in the centre disturbs any quiet build-up here.
+
+[gustav-k50aecb04]
+gustav: [warmly] One file is completely open. Whoever puts a rook there first is in charge.
+
+[gustav-k6ad1112e]
+gustav: [warmly] A rook of one’s own belongs on the open file too.
+
+[gustav-kd339df60]
+gustav: [warmly] The chain points to where the attack belongs: the kingside.
+
+[gustav-k52b30b7b]
+gustav: [warmly] A pawn chain is attacked at the very back, at its base.
+
+[gustav-k4f380de4]
+gustav: [warmly] The lone pawn in the centre needs active pieces and few exchanges.
+
+[gustav-kd5c0a7d1]
+gustav: [warmly] A knight belongs in front of the lone pawn. Exchanging helps too.
+
+[gustav-k9c2c124a]
+gustav: [warmly] The centre is closed. Now the queenside matters, there is more space there.
+
+[gustav-kc844e4ac]
+gustav: [warmly] The centre is closed. Now a push on the kingside pays off.
+
+[gustav-kb9d20fb0]
+gustav: [warmly] Two queenside pawns attack three. A weakness is left behind.
+
+[gustav-k6f50fe18]
+gustav: [warmly] The counterplay lies on the half-open file and near the king.
+
+[gustav-k0fdbf09e]
+gustav: [warmly] Behind the wall, the attack on the king gathers.
+
+[gustav-k6de6739c]
+gustav: [warmly] The wall has a hole in the centre. A knight belongs there.
+
+[gustav-k66861510]
+gustav: [warmly] More space means: keep the pieces and open the centre at the right moment.
+
+[gustav-keedf044b]
+gustav: [warmly] With little space, exchange pieces first and then attack the centre.
+
+[gustav-k2a27fca8]
+gustav: [warmly] There is a square in the centre from which no pawn can chase a knight away.
+
+[gustav-k1005107f]
+gustav: [warmly] The weak square only disappears when the pawn behind it can advance.
+
+[gustav-k5aad9285]
+gustav: [warmly] Two pawns side by side are strong as long as the rooks stand behind them.
+
+[gustav-k70e212b0]
+gustav: [warmly] Two pawns without neighbours need a lot of protection. Rooks add pressure.
+
+[gustav-kbf98cdf3]
+gustav: [warmly] The bind holds as long as no pawn on the other side can break through.
+
+[gustav-k84db567b]
+gustav: [warmly] Exchanging helps out of a cramped position, ideally the knights.
+
+[gustav-kd9e02acd]
+gustav: [warmly] The hedgehog waits. The push only comes once all the pieces are in place.
+
+[gustav-k1580b356]
+gustav: [warmly] Patience helps against the hedgehog. A hasty attack opens the centre for it.
+
 [erna-k572fb8ed]
 erna: [warmly] What did the last move change?
 
@@ -2491,6 +2566,81 @@ erna: [warmly] Look, dear, this would have been cosier.
 zeigt: Why not try #, dear?
 erna: [warmly] Why not try this move, dear?
 
+[erna-kf4d51b28]
+erna: [warmly] Look, dear, at what the pawns are doing.
+
+[erna-kc2f4f6f0]
+erna: [warmly] First arrange all the pieces calmly, then push in the centre.
+
+[erna-k115f3c56]
+erna: [warmly] A counter-thrust in the centre disturbs any quiet build-up here.
+
+[erna-k1211d04a]
+erna: [warmly] One file is completely open. Whoever puts a rook there first is in charge.
+
+[erna-kaa323728]
+erna: [warmly] A rook of one’s own belongs on the open file too.
+
+[erna-k61650cfe]
+erna: [warmly] The chain points to where the attack belongs: the kingside.
+
+[erna-kf1942c15]
+erna: [warmly] A pawn chain is attacked at the very back, at its base.
+
+[erna-kea932fa2]
+erna: [warmly] The lone pawn in the centre needs active pieces and few exchanges.
+
+[erna-k4638f61f]
+erna: [warmly] A knight belongs in front of the lone pawn. Exchanging helps too.
+
+[erna-kb5ad64e8]
+erna: [warmly] The centre is closed. Now the queenside matters, there is more space there.
+
+[erna-kc7eccdce]
+erna: [warmly] The centre is closed. Now a push on the kingside pays off.
+
+[erna-ke7ac3362]
+erna: [warmly] Two queenside pawns attack three. A weakness is left behind.
+
+[erna-k5cc7e392]
+erna: [warmly] The counterplay lies on the half-open file and near the king.
+
+[erna-k002bc40c]
+erna: [warmly] Behind the wall, the attack on the king gathers.
+
+[erna-k3920a14a]
+erna: [warmly] The wall has a hole in the centre. A knight belongs there.
+
+[erna-k53d78f82]
+erna: [warmly] More space means: keep the pieces and open the centre at the right moment.
+
+[erna-k26fadc75]
+erna: [warmly] With little space, exchange pieces first and then attack the centre.
+
+[erna-k23cdbbc2]
+erna: [warmly] There is a square in the centre from which no pawn can chase a knight away.
+
+[erna-k755fa879]
+erna: [warmly] The weak square only disappears when the pawn behind it can advance.
+
+[erna-ke6fbdff3]
+erna: [warmly] Two pawns side by side are strong as long as the rooks stand behind them.
+
+[erna-kac653592]
+erna: [warmly] Two pawns without neighbours need a lot of protection. Rooks add pressure.
+
+[erna-kffacdfed]
+erna: [warmly] The bind holds as long as no pawn on the other side can break through.
+
+[erna-k1017a101]
+erna: [warmly] Exchanging helps out of a cramped position, ideally the knights.
+
+[erna-k1fe59aa3]
+erna: [warmly] The hedgehog waits. The push only comes once all the pieces are in place.
+
+[erna-k5c92ecb8]
+erna: [warmly] Patience helps against the hedgehog. A hasty attack opens the centre for it.
+
 [theo-kf690df5f]
 theo: [calmly] What did the last move change?
 
@@ -2702,6 +2852,81 @@ theo: [calmly] Look, this would have worked.
 [theo-k804a2007]
 zeigt: Have a look at #.
 theo: [calmly] Look at this move.
+
+[theo-kb9278bf6]
+theo: [calmly] Take a look at the pawns!
+
+[theo-k7681cd7a]
+theo: [calmly] First arrange all the pieces calmly, then push in the centre.
+
+[theo-kb637a4f0]
+theo: [calmly] A counter-thrust in the centre disturbs any quiet build-up here.
+
+[theo-k3cf0f64c]
+theo: [calmly] One file is completely open. Whoever puts a rook there first is in charge.
+
+[theo-k41d89b56]
+theo: [calmly] A rook of one’s own belongs on the open file too.
+
+[theo-k42af39f8]
+theo: [calmly] The chain points to where the attack belongs: the kingside.
+
+[theo-k819756a3]
+theo: [calmly] A pawn chain is attacked at the very back, at its base.
+
+[theo-kdb45478c]
+theo: [calmly] The lone pawn in the centre needs active pieces and few exchanges.
+
+[theo-k22fa8639]
+theo: [calmly] A knight belongs in front of the lone pawn. Exchanging helps too.
+
+[theo-kb29bb2e2]
+theo: [calmly] The centre is closed. Now the queenside matters, there is more space there.
+
+[theo-k17524554]
+theo: [calmly] The centre is closed. Now a push on the kingside pays off.
+
+[theo-kf49a34d8]
+theo: [calmly] Two queenside pawns attack three. A weakness is left behind.
+
+[theo-kc7484220]
+theo: [calmly] The counterplay lies on the half-open file and near the king.
+
+[theo-k3b615586]
+theo: [calmly] Behind the wall, the attack on the king gathers.
+
+[theo-k10d62684]
+theo: [calmly] The wall has a hole in the centre. A knight belongs there.
+
+[theo-kf27511f8]
+theo: [calmly] More space means: keep the pieces and open the centre at the right moment.
+
+[theo-k7cb59423]
+theo: [calmly] With little space, exchange pieces first and then attack the centre.
+
+[theo-k737a8730]
+theo: [calmly] There is a square in the centre from which no pawn can chase a knight away.
+
+[theo-k08480037]
+theo: [calmly] The weak square only disappears when the pawn behind it can advance.
+
+[theo-k38b510dd]
+theo: [calmly] Two pawns side by side are strong as long as the rooks stand behind them.
+
+[theo-kd4fc48a8]
+theo: [calmly] Two pawns without neighbours need a lot of protection. Rooks add pressure.
+
+[theo-kec2275ab]
+theo: [calmly] The bind holds as long as no pawn on the other side can break through.
+
+[theo-k777f9713]
+theo: [calmly] Exchanging helps out of a cramped position, ideally the knights.
+
+[theo-kece1e3b5]
+theo: [calmly] The hedgehog waits. The push only comes once all the pieces are in place.
+
+[theo-k1160e65e]
+theo: [calmly] Patience helps against the hedgehog. A hasty attack opens the centre for it.
 
 [fridolin-k827c4a54]
 fridolin: [dryly] What did the last move change?
@@ -2927,6 +3152,81 @@ fridolin: [dryly] I would have played something else, and with good reason.
 zeigt: All right, one hint: #. That’s all you get.
 fridolin: [dryly] Very well, one hint. No more than that.
 
+[fridolin-kf307e6e9]
+fridolin: [dryly] Kindly observe the pawns.
+
+[fridolin-k3e086823]
+fridolin: [dryly] First arrange all the pieces calmly, then push in the centre.
+
+[fridolin-k47404a3b]
+fridolin: [dryly] A counter-thrust in the centre disturbs any quiet build-up here.
+
+[fridolin-kc4a40e4b]
+fridolin: [dryly] One file is completely open. Whoever puts a rook there first is in charge.
+
+[fridolin-k1eac619b]
+fridolin: [dryly] A rook of one’s own belongs on the open file too.
+
+[fridolin-k779f2fd9]
+fridolin: [dryly] The chain points to where the attack belongs: the kingside.
+
+[fridolin-k202aa9e2]
+fridolin: [dryly] A pawn chain is attacked at the very back, at its base.
+
+[fridolin-k8f58fc0b]
+fridolin: [dryly] The lone pawn in the centre needs active pieces and few exchanges.
+
+[fridolin-k87df78b4]
+fridolin: [dryly] A knight belongs in front of the lone pawn. Exchanging helps too.
+
+[fridolin-kafcadd93]
+fridolin: [dryly] The centre is closed. Now the queenside matters, there is more space there.
+
+[fridolin-kaa6a5b5b]
+fridolin: [dryly] The centre is closed. Now a push on the kingside pays off.
+
+[fridolin-k58fa8f7f]
+fridolin: [dryly] Two queenside pawns attack three. A weakness is left behind.
+
+[fridolin-k500219ed]
+fridolin: [dryly] The counterplay lies on the half-open file and near the king.
+
+[fridolin-k2289ef85]
+fridolin: [dryly] Behind the wall, the attack on the king gathers.
+
+[fridolin-kc6d8c5af]
+fridolin: [dryly] The wall has a hole in the centre. A knight belongs there.
+
+[fridolin-ke02cf9ff]
+fridolin: [dryly] More space means: keep the pieces and open the centre at the right moment.
+
+[fridolin-k6af32604]
+fridolin: [dryly] With little space, exchange pieces first and then attack the centre.
+
+[fridolin-k4cb8a929]
+fridolin: [dryly] There is a square in the centre from which no pawn can chase a knight away.
+
+[fridolin-k0397fb68]
+fridolin: [dryly] The weak square only disappears when the pawn behind it can advance.
+
+[fridolin-k7c482c64]
+fridolin: [dryly] Two pawns side by side are strong as long as the rooks stand behind them.
+
+[fridolin-kf90759db]
+fridolin: [dryly] Two pawns without neighbours need a lot of protection. Rooks add pressure.
+
+[fridolin-kbc82b8e0]
+fridolin: [dryly] The bind holds as long as no pawn on the other side can break through.
+
+[fridolin-kd61e1a00]
+fridolin: [dryly] Exchanging helps out of a cramped position, ideally the knights.
+
+[fridolin-kc773804c]
+fridolin: [dryly] The hedgehog waits. The push only comes once all the pieces are in place.
+
+[fridolin-kcdf983e5]
+fridolin: [dryly] Patience helps against the hedgehog. A hasty attack opens the centre for it.
+
 [irina-k638cf9bc]
 irina: [coolly] What did the last move change?
 
@@ -3144,6 +3444,81 @@ irina: [coolly] Solid. Now the analysis.
 [irina-k5aef27b0]
 zeigt: This was stronger: #.
 irina: [coolly] This was stronger.
+
+[irina-kf64c449b]
+irina: [coolly] Watch the pawns.
+
+[irina-kf14264fb]
+irina: [coolly] First arrange all the pieces calmly, then push in the centre.
+
+[irina-k4c6f5f43]
+irina: [coolly] A counter-thrust in the centre disturbs any quiet build-up here.
+
+[irina-kfd21e8f3]
+irina: [coolly] One file is completely open. Whoever puts a rook there first is in charge.
+
+[irina-kb3059503]
+irina: [coolly] A rook of one’s own belongs on the open file too.
+
+[irina-k87e24031]
+irina: [coolly] The chain points to where the attack belongs: the kingside.
+
+[irina-kd6dafc2a]
+irina: [coolly] A pawn chain is attacked at the very back, at its base.
+
+[irina-k683b61d3]
+irina: [coolly] The lone pawn in the centre needs active pieces and few exchanges.
+
+[irina-k7e07e6dc]
+irina: [coolly] A knight belongs in front of the lone pawn. Exchanging helps too.
+
+[irina-kcf7ea9cb]
+irina: [coolly] The centre is closed. Now the queenside matters, there is more space there.
+
+[irina-k36862f03]
+irina: [coolly] The centre is closed. Now a push on the kingside pays off.
+
+[irina-k41224b27]
+irina: [coolly] Two queenside pawns attack three. A weakness is left behind.
+
+[irina-k11038395]
+irina: [coolly] The counterplay lies on the half-open file and near the king.
+
+[irina-k5ef79cad]
+irina: [coolly] Behind the wall, the attack on the king gathers.
+
+[irina-k8e30a6f7]
+irina: [coolly] The wall has a hole in the centre. A knight belongs there.
+
+[irina-kcbccd707]
+irina: [coolly] More space means: keep the pieces and open the centre at the right moment.
+
+[irina-kb7e7f57c]
+irina: [coolly] With little space, exchange pieces first and then attack the centre.
+
+[irina-kb616e971]
+irina: [coolly] There is a square in the centre from which no pawn can chase a knight away.
+
+[irina-k282a0480]
+irina: [coolly] The weak square only disappears when the pawn behind it can advance.
+
+[irina-k28530c7c]
+irina: [coolly] Two pawns side by side are strong as long as the rooks stand behind them.
+
+[irina-k115391d3]
+irina: [coolly] Two pawns without neighbours need a lot of protection. Rooks add pressure.
+
+[irina-k8bd00a18]
+irina: [coolly] The bind holds as long as no pawn on the other side can break through.
+
+[irina-k6a6e5db8]
+irina: [coolly] Exchanging helps out of a cramped position, ideally the knights.
+
+[irina-k5c1f11b4]
+irina: [coolly] The hedgehog waits. The push only comes once all the pieces are in place.
+
+[irina-k3c26178d]
+irina: [coolly] Patience helps against the hedgehog. A hasty attack opens the centre for it.
 
 [gustav-k105c8ee9]
 gustav: [warmly] No suitable practice position. You can replay the game move by move.

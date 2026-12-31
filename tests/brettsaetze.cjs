@@ -66,6 +66,8 @@ function sammeln(){
   for(const k of ['pa.krit','pa.nochmal','pa.nix','pa.start','pa.lern','pa.ende'])for(const x of ['','.2'])if(T(k+'.'+w+x)!==k+'.'+w+x)add(w,'talk',T(k+'.'+w+x))
   {const k='pa.besser.'+w;add(w,'talk',t0(k),'@'+k+'='+T(k).split(':')[0]+'.')}
   c.hi.forEach(t=>add(w,'talk',t,'hi.'+w))
+  // Steht eine Bauernstruktur fest: ein Satz zum Aufmerken, dann der Plan
+  add(w,'talk',T('bp.auf.'+w));for(const b of BS)for(const x of ['.own','.foe'])add(w,'talk',T('bp.'+b.k+x))
  }
  // Partieanalyse: dieselben Sätze bei jedem Trainer, Fridolin siezt
  {const mine=trainingCoach

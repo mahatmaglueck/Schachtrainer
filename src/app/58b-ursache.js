@@ -61,6 +61,8 @@ function uwUmstand(v, i, vor) {
     const lauf = wegLauf(v.fens[i + 1], nach.pv?.[0] === nach.best ? nach.pv : [nach.best]),
       z = w.matt || w.sofort ? 1 : w.tausch ? 0 : ixTiefe(lauf);
     if (z) e.z = z;
+    const ws = ixVerlust(lauf, v.my);
+    if (ws) e.ws = ws;
     if (!w.sofort) w.tief = lauf.mate || lauf.net >= 2;
   }
   return { e, w };

@@ -2276,6 +2276,81 @@ gustav: [warmly] 听，这步的声音更好听。
 zeigt: 我可能会走 #。不过我从来不太确定。
 gustav: [warmly] 我想我会走这步。不过我从来不敢肯定。
 
+[gustav-k9dc193fc]
+gustav: [warmly] 听，兵在跟我们说话呢！
+
+[gustav-ka7dc5411]
+gustav: [warmly] 先从容布置好所有棋子，再在中心突破。
+
+[gustav-k4babdf8a]
+gustav: [warmly] 在中心反击，能打乱对方从容的布阵。
+
+[gustav-k266dbafc]
+gustav: [warmly] 有一条线完全开放。谁先把车放上去，谁就掌握主动。
+
+[gustav-k97af64cc]
+gustav: [warmly] 开放线上也该有自己的车。
+
+[gustav-kacc866d7]
+gustav: [warmly] 兵链指明了进攻方向：王翼。
+
+[gustav-kefc1bb1a]
+gustav: [warmly] 攻击兵链，要从最后面的根部下手。
+
+[gustav-kf58febd4]
+gustav: [warmly] 中心的孤兵需要活跃的棋子，少兑子。
+
+[gustav-k1143072a]
+gustav: [warmly] 孤兵前面该放一匹马。兑子也有帮助。
+
+[gustav-k1686ec79]
+gustav: [warmly] 中心已经封闭。现在要看后翼，那里空间更大。
+
+[gustav-k2dbe643e]
+gustav: [warmly] 中心已经封闭。现在适合在王翼挺进。
+
+[gustav-kb18fe7d6]
+gustav: [warmly] 后翼两个兵进攻三个兵，留下一个弱点。
+
+[gustav-k74ddb668]
+gustav: [warmly] 反击的机会在半开放线上和对方王附近。
+
+[gustav-k58017e14]
+gustav: [warmly] 在石墙后面，集结对王的进攻。
+
+[gustav-k3bae3442]
+gustav: [warmly] 石墙中间有个洞，该放一匹马进去。
+
+[gustav-k7b0368dc]
+gustav: [warmly] 空间更大，就要保留棋子，在适当时机打开中心。
+
+[gustav-k133be919]
+gustav: [warmly] 空间狭小时，先兑子，再攻击中心。
+
+[gustav-ka9b2be72]
+gustav: [warmly] 中心有一个格子，没有兵能赶走那里的马。
+
+[gustav-kdc3c900b]
+gustav: [warmly] 只有后面的兵能挺进，弱格才会消失。
+
+[gustav-k800ab6ef]
+gustav: [warmly] 两个并排的兵很强，只要车在后面支持。
+
+[gustav-ka8351399]
+gustav: [warmly] 两个没有邻兵的兵需要很多保护。用车来施压。
+
+[gustav-ke38bd6be]
+gustav: [warmly] 只要对方没有兵能突破，这把钳子就牢固。
+
+[gustav-kd7d216a0]
+gustav: [warmly] 想摆脱拥挤，就要兑子，最好兑马。
+
+[gustav-k08fa0db0]
+gustav: [warmly] 刺猬在等待。所有棋子就位后再挺进。
+
+[gustav-k76cb3202]
+gustav: [warmly] 对付刺猬要有耐心。急着进攻，只会替它打开中心。
+
 [erna-k90a87a74]
 erna: [warmly] 上一步棋改变了什么？
 
@@ -2491,6 +2566,81 @@ erna: [warmly] 孩子你看，这样走更安稳。
 zeigt: 试试 # 吧，孩子。
 erna: [warmly] 试试这步棋吧，孩子。
 
+[erna-kfc874c95]
+erna: [warmly] 孩子，看看那些兵在做什么。
+
+[erna-k73ed26d7]
+erna: [warmly] 先从容布置好所有棋子，再在中心突破。
+
+[erna-k57ecb23c]
+erna: [warmly] 在中心反击，能打乱对方从容的布阵。
+
+[erna-k0be0119a]
+erna: [warmly] 有一条线完全开放。谁先把车放上去，谁就掌握主动。
+
+[erna-keb63e22e]
+erna: [warmly] 开放线上也该有自己的车。
+
+[erna-kb0f380e5]
+erna: [warmly] 兵链指明了进攻方向：王翼。
+
+[erna-ka8e40fc8]
+erna: [warmly] 攻击兵链，要从最后面的根部下手。
+
+[erna-ka7445462]
+erna: [warmly] 中心的孤兵需要活跃的棋子，少兑子。
+
+[erna-k5808e2bc]
+erna: [warmly] 孤兵前面该放一匹马。兑子也有帮助。
+
+[erna-kb4108f03]
+erna: [warmly] 中心已经封闭。现在要看后翼，那里空间更大。
+
+[erna-k3d5e9ea8]
+erna: [warmly] 中心已经封闭。现在适合在王翼挺进。
+
+[erna-kf09bf7a8]
+erna: [warmly] 后翼两个兵进攻三个兵，留下一个弱点。
+
+[erna-k9b2d280a]
+erna: [warmly] 反击的机会在半开放线上和对方王附近。
+
+[erna-k346b4b2a]
+erna: [warmly] 在石墙后面，集结对王的进攻。
+
+[erna-kba029a24]
+erna: [warmly] 石墙中间有个洞，该放一匹马进去。
+
+[erna-kd8852f86]
+erna: [warmly] 空间更大，就要保留棋子，在适当时机打开中心。
+
+[erna-k92765ebf]
+erna: [warmly] 空间狭小时，先兑子，再攻击中心。
+
+[erna-kb430ea1c]
+erna: [warmly] 中心有一个格子，没有兵能赶走那里的马。
+
+[erna-ke7235325]
+erna: [warmly] 只有后面的兵能挺进，弱格才会消失。
+
+[erna-k4b542f51]
+erna: [warmly] 两个并排的兵很强，只要车在后面支持。
+
+[erna-k0213809f]
+erna: [warmly] 两个没有邻兵的兵需要很多保护。用车来施压。
+
+[erna-ke7603cd8]
+erna: [warmly] 只要对方没有兵能突破，这把钳子就牢固。
+
+[erna-kc7899046]
+erna: [warmly] 想摆脱拥挤，就要兑子，最好兑马。
+
+[erna-kdcfa6cf6]
+erna: [warmly] 刺猬在等待。所有棋子就位后再挺进。
+
+[erna-k5f722180]
+erna: [warmly] 对付刺猬要有耐心。急着进攻，只会替它打开中心。
+
 [theo-k096aa2a6]
 theo: [calmly] 上一步棋改变了什么？
 
@@ -2702,6 +2852,81 @@ theo: [calmly] 你看，这样走就行。
 [theo-k143a3509]
 zeigt: 看看 #。
 theo: [calmly] 看看这步棋。
+
+[theo-k6db110a9]
+theo: [calmly] 看看这些兵！
+
+[theo-kc8022549]
+theo: [calmly] 先从容布置好所有棋子，再在中心突破。
+
+[theo-k8610cb32]
+theo: [calmly] 在中心反击，能打乱对方从容的布阵。
+
+[theo-kc0435c04]
+theo: [calmly] 有一条线完全开放。谁先把车放上去，谁就掌握主动。
+
+[theo-k1aa84694]
+theo: [calmly] 开放线上也该有自己的车。
+
+[theo-k0cd2269f]
+theo: [calmly] 兵链指明了进攻方向：王翼。
+
+[theo-k5485c492]
+theo: [calmly] 攻击兵链，要从最后面的根部下手。
+
+[theo-k6e5a516c]
+theo: [calmly] 中心的孤兵需要活跃的棋子，少兑子。
+
+[theo-k9d01c242]
+theo: [calmly] 孤兵前面该放一匹马。兑子也有帮助。
+
+[theo-ka22bbb01]
+theo: [calmly] 中心已经封闭。现在要看后翼，那里空间更大。
+
+[theo-kee5d4ef6]
+theo: [calmly] 中心已经封闭。现在适合在王翼挺进。
+
+[theo-k2bd5dc7e]
+theo: [calmly] 后翼两个兵进攻三个兵，留下一个弱点。
+
+[theo-kf44e8440]
+theo: [calmly] 反击的机会在半开放线上和对方王附近。
+
+[theo-kcb83390c]
+theo: [calmly] 在石墙后面，集结对王的进攻。
+
+[theo-ke157464a]
+theo: [calmly] 石墙中间有个洞，该放一匹马进去。
+
+[theo-k010a8ec4]
+theo: [calmly] 空间更大，就要保留棋子，在适当时机打开中心。
+
+[theo-k1e60a811]
+theo: [calmly] 空间狭小时，先兑子，再攻击中心。
+
+[theo-k2bce895a]
+theo: [calmly] 中心有一个格子，没有兵能赶走那里的马。
+
+[theo-k903e5d83]
+theo: [calmly] 只有后面的兵能挺进，弱格才会消失。
+
+[theo-k0c1adf37]
+theo: [calmly] 两个并排的兵很强，只要车在后面支持。
+
+[theo-k3881f421]
+theo: [calmly] 两个没有邻兵的兵需要很多保护。用车来施压。
+
+[theo-k27b42fe6]
+theo: [calmly] 只要对方没有兵能突破，这把钳子就牢固。
+
+[theo-k6db35438]
+theo: [calmly] 想摆脱拥挤，就要兑子，最好兑马。
+
+[theo-kb80e9dc8]
+theo: [calmly] 刺猬在等待。所有棋子就位后再挺进。
+
+[theo-k7697435a]
+theo: [calmly] 对付刺猬要有耐心。急着进攻，只会替它打开中心。
 
 [fridolin-k2d4522ad]
 fridolin: [dryly] 上一步棋改变了什么？
@@ -2927,6 +3152,81 @@ fridolin: [dryly] 换作是我，会走别的，而且有理由。
 zeigt: 好吧，一个提示：#。不会再多了。
 fridolin: [dryly] 好吧，给您一个提示。仅此而已。
 
+[fridolin-ke82da8fb]
+fridolin: [dryly] 请留意这些兵。
+
+[fridolin-k80d104da]
+fridolin: [dryly] 先从容布置好所有棋子，再在中心突破。
+
+[fridolin-k1193fa13]
+fridolin: [dryly] 在中心反击，能打乱对方从容的布阵。
+
+[fridolin-ke84736bb]
+fridolin: [dryly] 有一条线完全开放。谁先把车放上去，谁就掌握主动。
+
+[fridolin-k71b66f67]
+fridolin: [dryly] 开放线上也该有自己的车。
+
+[fridolin-k89c9b81e]
+fridolin: [dryly] 兵链指明了进攻方向：王翼。
+
+[fridolin-k199e6319]
+fridolin: [dryly] 攻击兵链，要从最后面的根部下手。
+
+[fridolin-k98b4b7e1]
+fridolin: [dryly] 中心的孤兵需要活跃的棋子，少兑子。
+
+[fridolin-k22046f57]
+fridolin: [dryly] 孤兵前面该放一匹马。兑子也有帮助。
+
+[fridolin-kfe4676c0]
+fridolin: [dryly] 中心已经封闭。现在要看后翼，那里空间更大。
+
+[fridolin-k1a9be2db]
+fridolin: [dryly] 中心已经封闭。现在适合在王翼挺进。
+
+[fridolin-ke616bbbd]
+fridolin: [dryly] 后翼两个兵进攻三个兵，留下一个弱点。
+
+[fridolin-k0b365933]
+fridolin: [dryly] 反击的机会在半开放线上和对方王附近。
+
+[fridolin-ka7d10247]
+fridolin: [dryly] 在石墙后面，集结对王的进攻。
+
+[fridolin-k393069a5]
+fridolin: [dryly] 石墙中间有个洞，该放一匹马进去。
+
+[fridolin-k58889f9b]
+fridolin: [dryly] 空间更大，就要保留棋子，在适当时机打开中心。
+
+[fridolin-kc137d2d6]
+fridolin: [dryly] 空间狭小时，先兑子，再攻击中心。
+
+[fridolin-kd7fb4757]
+fridolin: [dryly] 中心有一个格子，没有兵能赶走那里的马。
+
+[fridolin-k79e18a4a]
+fridolin: [dryly] 只有后面的兵能挺进，弱格才会消失。
+
+[fridolin-kc2b79570]
+fridolin: [dryly] 两个并排的兵很强，只要车在后面支持。
+
+[fridolin-keaa68358]
+fridolin: [dryly] 两个没有邻兵的兵需要很多保护。用车来施压。
+
+[fridolin-k1fe39877]
+fridolin: [dryly] 只要对方没有兵能突破，这把钳子就牢固。
+
+[fridolin-k1fbcf2af]
+fridolin: [dryly] 想摆脱拥挤，就要兑子，最好兑马。
+
+[fridolin-ka011ef5d]
+fridolin: [dryly] 刺猬在等待。所有棋子就位后再挺进。
+
+[fridolin-kd16fe067]
+fridolin: [dryly] 对付刺猬要有耐心。急着进攻，只会替它打开中心。
+
 [irina-ka2eb31f5]
 irina: [coolly] 上一步棋改变了什么？
 
@@ -3144,6 +3444,81 @@ irina: [coolly] 稳健。现在复盘。
 [irina-kdb8bc3b9]
 zeigt: 这步更强：#。
 irina: [coolly] 这步更强。
+
+[irina-kda772784]
+irina: [coolly] 注意兵。
+
+[irina-kb717a7b2]
+irina: [coolly] 先从容布置好所有棋子，再在中心突破。
+
+[irina-ke1c37dfb]
+irina: [coolly] 在中心反击，能打乱对方从容的布阵。
+
+[irina-k6020dda3]
+irina: [coolly] 有一条线完全开放。谁先把车放上去，谁就掌握主动。
+
+[irina-k833d244f]
+irina: [coolly] 开放线上也该有自己的车。
+
+[irina-k4651f6c6]
+irina: [coolly] 兵链指明了进攻方向：王翼。
+
+[irina-kad676ad1]
+irina: [coolly] 攻击兵链，要从最后面的根部下手。
+
+[irina-kae0f9f99]
+irina: [coolly] 中心的孤兵需要活跃的棋子，少兑子。
+
+[irina-k28004b0f]
+irina: [coolly] 孤兵前面该放一匹马。兑子也有帮助。
+
+[irina-k71435a68]
+irina: [coolly] 中心已经封闭。现在要看后翼，那里空间更大。
+
+[irina-k0f25e833]
+irina: [coolly] 中心已经封闭。现在适合在王翼挺进。
+
+[irina-kdaeeed65]
+irina: [coolly] 后翼两个兵进攻三个兵，留下一个弱点。
+
+[irina-k7837294b]
+irina: [coolly] 反击的机会在半开放线上和对方王附近。
+
+[irina-kcaa3a5df]
+irina: [coolly] 在石墙后面，集结对王的进攻。
+
+[irina-k1d69250d]
+irina: [coolly] 石墙中间有个洞，该放一匹马进去。
+
+[irina-k3f09f323]
+irina: [coolly] 空间更大，就要保留棋子，在适当时机打开中心。
+
+[irina-kc7513bce]
+irina: [coolly] 空间狭小时，先兑子，再攻击中心。
+
+[irina-k3ec3989f]
+irina: [coolly] 中心有一个格子，没有兵能赶走那里的马。
+
+[irina-k2ed4bde2]
+irina: [coolly] 只有后面的兵能挺进，弱格才会消失。
+
+[irina-k87c48ab8]
+irina: [coolly] 两个并排的兵很强，只要车在后面支持。
+
+[irina-k4176ece0]
+irina: [coolly] 两个没有邻兵的兵需要很多保护。用车来施压。
+
+[irina-ke8bf0d1f]
+irina: [coolly] 只要对方没有兵能突破，这把钳子就牢固。
+
+[irina-kbef34087]
+irina: [coolly] 想摆脱拥挤，就要兑子，最好兑马。
+
+[irina-kc0886c55]
+irina: [coolly] 刺猬在等待。所有棋子就位后再挺进。
+
+[irina-k8c24223f]
+irina: [coolly] 对付刺猬要有耐心。急着进攻，只会替它打开中心。
 
 [gustav-ka319b802]
 gustav: [warmly] 没有合适的练习局面。你可以逐步回顾对局。

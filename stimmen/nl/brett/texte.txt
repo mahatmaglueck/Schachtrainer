@@ -2276,6 +2276,81 @@ gustav: [warmly] Luister, dit had mooier geklonken.
 zeigt: Ik geloof dat ik # zou spelen. Maar helemaal zeker ben ik nooit.
 gustav: [warmly] Ik geloof dat ik deze zet zou spelen. Maar helemaal zeker ben ik nooit.
 
+[gustav-k1489475d]
+gustav: [warmly] Hoor eens, de pionnen vertellen ons iets!
+
+[gustav-kbe3b212b]
+gustav: [warmly] Eerst rustig alle stukken opstellen, dan in het centrum doorstoten.
+
+[gustav-k5a8e8ffb]
+gustav: [warmly] Een tegenstoot in het centrum verstoort hier elke rustige opbouw.
+
+[gustav-k03544d07]
+gustav: [warmly] Eén lijn is helemaal open. Wie daar het eerst een toren heeft, is de baas.
+
+[gustav-kde32ba89]
+gustav: [warmly] Op de open lijn hoort ook een eigen toren.
+
+[gustav-k4b31ae62]
+gustav: [warmly] De keten wijst waar de aanval hoort: op de koningsvleugel.
+
+[gustav-k1ccabe4b]
+gustav: [warmly] Een pionnenketen val je helemaal achteraan aan, bij de voet.
+
+[gustav-k918796fb]
+gustav: [warmly] De losse pion in het centrum vraagt om actieve stukken en weinig ruil.
+
+[gustav-k08d564f3]
+gustav: [warmly] Voor de losse pion hoort een paard. Ruilen helpt ook.
+
+[gustav-ke885e5f4]
+gustav: [warmly] Het centrum zit dicht. Nu telt de damevleugel, daar is meer ruimte.
+
+[gustav-k193a5db5]
+gustav: [warmly] Het centrum zit dicht. Nu loont een opmars op de koningsvleugel.
+
+[gustav-k0be915f1]
+gustav: [warmly] Twee pionnen op de damevleugel vallen er drie aan. Er blijft een zwakte over.
+
+[gustav-k6ef466fa]
+gustav: [warmly] Het tegenspel ligt op de halfopen lijn en bij de koning.
+
+[gustav-kfb33faa2]
+gustav: [warmly] Achter de muur verzamelt zich de aanval op de koning.
+
+[gustav-ka3faaa3d]
+gustav: [warmly] De muur heeft een gat in het centrum. Daar hoort een paard.
+
+[gustav-k522ae08b]
+gustav: [warmly] Meer ruimte betekent: stukken houden en op het juiste moment het centrum openen.
+
+[gustav-k4c1228a6]
+gustav: [warmly] Wie krap staat, ruilt stukken en valt dan het centrum aan.
+
+[gustav-kf1a9f06c]
+gustav: [warmly] In het centrum is een veld waar geen pion een paard kan verjagen.
+
+[gustav-kebe77c1d]
+gustav: [warmly] Het zwakke veld verdwijnt pas als de pion erachter kan oprukken.
+
+[gustav-k4b863c8a]
+gustav: [warmly] Twee pionnen naast elkaar zijn sterk zolang de torens erachter staan.
+
+[gustav-k273dd4e0]
+gustav: [warmly] Twee pionnen zonder buren vragen veel dekking. Torens zetten druk.
+
+[gustav-kf7b739c1]
+gustav: [warmly] De tang houdt zolang aan de andere kant geen pion kan doorstoten.
+
+[gustav-k6d707be4]
+gustav: [warmly] Uit de knel helpt ruilen, het liefst de paarden.
+
+[gustav-k5d617336]
+gustav: [warmly] De egel wacht af. De opmars komt pas als alle stukken klaarstaan.
+
+[gustav-k43df2aae]
+gustav: [warmly] Tegen de egel helpt geduld. Wie overhaast aanvalt, opent het centrum voor hem.
+
 [erna-k344a7ca3]
 erna: [warmly] Wat heeft de laatste zet veranderd?
 
@@ -2491,6 +2566,81 @@ erna: [warmly] Kijk, schat, zo was het gezelliger geweest.
 zeigt: Probeer # eens, kind.
 erna: [warmly] Probeer deze zet eens, kind.
 
+[erna-ke3ac23c2]
+erna: [warmly] Kijk eens, schat, wat de pionnen daar doen.
+
+[erna-k9f38ad7d]
+erna: [warmly] Eerst rustig alle stukken opstellen, dan in het centrum doorstoten.
+
+[erna-k5c3d3705]
+erna: [warmly] Een tegenstoot in het centrum verstoort hier elke rustige opbouw.
+
+[erna-k6da995b5]
+erna: [warmly] Eén lijn is helemaal open. Wie daar het eerst een toren heeft, is de baas.
+
+[erna-kaeadbd47]
+erna: [warmly] Op de open lijn hoort ook een eigen toren.
+
+[erna-kf1dea5f4]
+erna: [warmly] De keten wijst waar de aanval hoort: op de koningsvleugel.
+
+[erna-kf7ee1689]
+erna: [warmly] Een pionnenketen val je helemaal achteraan aan, bij de voet.
+
+[erna-k822d2f1d]
+erna: [warmly] De losse pion in het centrum vraagt om actieve stukken en weinig ruil.
+
+[erna-kcff2b909]
+erna: [warmly] Voor de losse pion hoort een paard. Ruilen helpt ook.
+
+[erna-k005ef076]
+erna: [warmly] Het centrum zit dicht. Nu telt de damevleugel, daar is meer ruimte.
+
+[erna-k17e6d1cb]
+erna: [warmly] Het centrum zit dicht. Nu loont een opmars op de koningsvleugel.
+
+[erna-k88e53c23]
+erna: [warmly] Twee pionnen op de damevleugel vallen er drie aan. Er blijft een zwakte over.
+
+[erna-k9a3b6a0c]
+erna: [warmly] Het tegenspel ligt op de halfopen lijn en bij de koning.
+
+[erna-kc41c2970]
+erna: [warmly] Achter de muur verzamelt zich de aanval op de koning.
+
+[erna-k28a03ae7]
+erna: [warmly] De muur heeft een gat in het centrum. Daar hoort een paard.
+
+[erna-ka0cc1c8d]
+erna: [warmly] Meer ruimte betekent: stukken houden en op het juiste moment het centrum openen.
+
+[erna-kbdd01930]
+erna: [warmly] Wie krap staat, ruilt stukken en valt dan het centrum aan.
+
+[erna-k6b23125a]
+erna: [warmly] In het centrum is een veld waar geen pion een paard kan verjagen.
+
+[erna-k8f204d2f]
+erna: [warmly] Het zwakke veld verdwijnt pas als de pion erachter kan oprukken.
+
+[erna-k445a3d10]
+erna: [warmly] Twee pionnen naast elkaar zijn sterk zolang de torens erachter staan.
+
+[erna-k4f1c27ca]
+erna: [warmly] Twee pionnen zonder buren vragen veel dekking. Torens zetten druk.
+
+[erna-ka6548847]
+erna: [warmly] De tang houdt zolang aan de andere kant geen pion kan doorstoten.
+
+[erna-k5b522b96]
+erna: [warmly] Uit de knel helpt ruilen, het liefst de paarden.
+
+[erna-k60c27294]
+erna: [warmly] De egel wacht af. De opmars komt pas als alle stukken klaarstaan.
+
+[erna-k03650ec4]
+erna: [warmly] Tegen de egel helpt geduld. Wie overhaast aanvalt, opent het centrum voor hem.
+
 [theo-k8db5d5a5]
 theo: [calmly] Wat heeft de laatste zet veranderd?
 
@@ -2702,6 +2852,81 @@ theo: [calmly] Kijk, zo had het gekund.
 [theo-k38f8de2e]
 zeigt: Kijk eens naar #.
 theo: [calmly] Bekijk deze zet.
+
+[theo-k893bc2ba]
+theo: [calmly] Kijk eens naar de pionnen!
+
+[theo-kb9b9f773]
+theo: [calmly] Eerst rustig alle stukken opstellen, dan in het centrum doorstoten.
+
+[theo-k55f73253]
+theo: [calmly] Een tegenstoot in het centrum verstoort hier elke rustige opbouw.
+
+[theo-k64208bff]
+theo: [calmly] Eén lijn is helemaal open. Wie daar het eerst een toren heeft, is de baas.
+
+[theo-kf0dfeb91]
+theo: [calmly] Op de open lijn hoort ook een eigen toren.
+
+[theo-k1e4d54ca]
+theo: [calmly] De keten wijst waar de aanval hoort: op de koningsvleugel.
+
+[theo-kffb90e83]
+theo: [calmly] Een pionnenketen val je helemaal achteraan aan, bij de voet.
+
+[theo-ke0e76583]
+theo: [calmly] De losse pion in het centrum vraagt om actieve stukken en weinig ruil.
+
+[theo-kaab3544b]
+theo: [calmly] Voor de losse pion hoort een paard. Ruilen helpt ook.
+
+[theo-kb9306bcc]
+theo: [calmly] Het centrum zit dicht. Nu telt de damevleugel, daar is meer ruimte.
+
+[theo-k05c66f1d]
+theo: [calmly] Het centrum zit dicht. Nu loont een opmars op de koningsvleugel.
+
+[theo-k7caf26a9]
+theo: [calmly] Twee pionnen op de damevleugel vallen er drie aan. Er blijft een zwakte over.
+
+[theo-k8efa6642]
+theo: [calmly] Het tegenspel ligt op de halfopen lijn en bij de koning.
+
+[theo-k4116927a]
+theo: [calmly] Achter de muur verzamelt zich de aanval op de koning.
+
+[theo-ke3a3fca5]
+theo: [calmly] De muur heeft een gat in het centrum. Daar hoort een paard.
+
+[theo-kf7576b23]
+theo: [calmly] Meer ruimte betekent: stukken houden en op het juiste moment het centrum openen.
+
+[theo-k3ba2eb9e]
+theo: [calmly] Wie krap staat, ruilt stukken en valt dan het centrum aan.
+
+[theo-k3cf7b1f4]
+theo: [calmly] In het centrum is een veld waar geen pion een paard kan verjagen.
+
+[theo-k77183c35]
+theo: [calmly] Het zwakke veld verdwijnt pas als de pion erachter kan oprukken.
+
+[theo-k50c59a72]
+theo: [calmly] Twee pionnen naast elkaar zijn sterk zolang de torens erachter staan.
+
+[theo-kde7d7f18]
+theo: [calmly] Twee pionnen zonder buren vragen veel dekking. Torens zetten druk.
+
+[theo-k6b22e969]
+theo: [calmly] De tang houdt zolang aan de andere kant geen pion kan doorstoten.
+
+[theo-k97868a8c]
+theo: [calmly] Uit de knel helpt ruilen, het liefst de paarden.
+
+[theo-kc0752cbe]
+theo: [calmly] De egel wacht af. De opmars komt pas als alle stukken klaarstaan.
+
+[theo-k86fcffe6]
+theo: [calmly] Tegen de egel helpt geduld. Wie overhaast aanvalt, opent het centrum voor hem.
 
 [fridolin-k45385340]
 fridolin: [dryly] Wat heeft de laatste zet veranderd?
@@ -2927,6 +3152,81 @@ fridolin: [dryly] Ik had iets anders gespeeld, en met reden.
 zeigt: Goed dan, één hint: #. Meer niet.
 fridolin: [dryly] Vooruit, één hint. Meer niet.
 
+[fridolin-k02085558]
+fridolin: [dryly] Let u op de pionnen, alstublieft.
+
+[fridolin-k9fc91446]
+fridolin: [dryly] Eerst rustig alle stukken opstellen, dan in het centrum doorstoten.
+
+[fridolin-kab85617a]
+fridolin: [dryly] Een tegenstoot in het centrum verstoort hier elke rustige opbouw.
+
+[fridolin-k93ccf23e]
+fridolin: [dryly] Eén lijn is helemaal open. Wie daar het eerst een toren heeft, is de baas.
+
+[fridolin-k87ffbdda]
+fridolin: [dryly] Op de open lijn hoort ook een eigen toren.
+
+[fridolin-kcb776751]
+fridolin: [dryly] De keten wijst waar de aanval hoort: op de koningsvleugel.
+
+[fridolin-k77c1eec0]
+fridolin: [dryly] Een pionnenketen val je helemaal achteraan aan, bij de voet.
+
+[fridolin-k3cf1ca50]
+fridolin: [dryly] De losse pion in het centrum vraagt om actieve stukken en weinig ruil.
+
+[fridolin-k8c387f8a]
+fridolin: [dryly] Voor de losse pion hoort een paard. Ruilen helpt ook.
+
+[fridolin-k674f648d]
+fridolin: [dryly] Het centrum zit dicht. Nu telt de damevleugel, daar is meer ruimte.
+
+[fridolin-kfdc6e9be]
+fridolin: [dryly] Het centrum zit dicht. Nu loont een opmars op de koningsvleugel.
+
+[fridolin-kafa6aeb0]
+fridolin: [dryly] Twee pionnen op de damevleugel vallen er drie aan. Er blijft een zwakte over.
+
+[fridolin-k77c8b195]
+fridolin: [dryly] Het tegenspel ligt op de halfopen lijn en bij de koning.
+
+[fridolin-k0e4fa723]
+fridolin: [dryly] Achter de muur verzamelt zich de aanval op de koning.
+
+[fridolin-k725a9bf0]
+fridolin: [dryly] De muur heeft een gat in het centrum. Daar hoort een paard.
+
+[fridolin-k5e225ff4]
+fridolin: [dryly] Meer ruimte betekent: stukken houden en op het juiste moment het centrum openen.
+
+[fridolin-kfc279ad1]
+fridolin: [dryly] Wie krap staat, ruilt stukken en valt dan het centrum aan.
+
+[fridolin-kab940a8d]
+fridolin: [dryly] In het centrum is een veld waar geen pion een paard kan verjagen.
+
+[fridolin-kfeda9d42]
+fridolin: [dryly] Het zwakke veld verdwijnt pas als de pion erachter kan oprukken.
+
+[fridolin-k7776ec93]
+fridolin: [dryly] Twee pionnen naast elkaar zijn sterk zolang de torens erachter staan.
+
+[fridolin-k102865bb]
+fridolin: [dryly] Twee pionnen zonder buren vragen veel dekking. Torens zetten druk.
+
+[fridolin-k8d8a2728]
+fridolin: [dryly] De tang houdt zolang aan de andere kant geen pion kan doorstoten.
+
+[fridolin-k3ec5ba4f]
+fridolin: [dryly] Uit de knel helpt ruilen, het liefst de paarden.
+
+[fridolin-k106c6ddb]
+fridolin: [dryly] De egel wacht af. De opmars komt pas als alle stukken klaarstaan.
+
+[fridolin-k6aced25d]
+fridolin: [dryly] Tegen de egel helpt geduld. Wie overhaast aanvalt, opent het centrum voor hem.
+
 [irina-ke6d3f738]
 irina: [coolly] Wat heeft de laatste zet veranderd?
 
@@ -3144,6 +3444,81 @@ irina: [coolly] Degelijk. En nu de analyse.
 [irina-k2c9fc71d]
 zeigt: Dit was sterker: #.
 irina: [coolly] Dit was sterker.
+
+[irina-k317ccd4e]
+irina: [coolly] Let op de pionnen.
+
+[irina-kca9a726e]
+irina: [coolly] Eerst rustig alle stukken opstellen, dan in het centrum doorstoten.
+
+[irina-k7c434d32]
+irina: [coolly] Een tegenstoot in het centrum verstoort hier elke rustige opbouw.
+
+[irina-ke9b02ab6]
+irina: [coolly] Eén lijn is helemaal open. Wie daar het eerst een toren heeft, is de baas.
+
+[irina-k873cfae2]
+irina: [coolly] Op de open lijn hoort ook een eigen toren.
+
+[irina-k618afc19]
+irina: [coolly] De keten wijst waar de aanval hoort: op de koningsvleugel.
+
+[irina-k3604e338]
+irina: [coolly] Een pionnenketen val je helemaal achteraan aan, bij de voet.
+
+[irina-k19982818]
+irina: [coolly] De losse pion in het centrum vraagt om actieve stukken en weinig ruil.
+
+[irina-k88331f42]
+irina: [coolly] Voor de losse pion hoort een paard. Ruilen helpt ook.
+
+[irina-k35b2b525]
+irina: [coolly] Het centrum zit dicht. Nu telt de damevleugel, daar is meer ruimte.
+
+[irina-ke2df5386]
+irina: [coolly] Het centrum zit dicht. Nu loont een opmars op de koningsvleugel.
+
+[irina-ke1814c08]
+irina: [coolly] Twee pionnen op de damevleugel vallen er drie aan. Er blijft een zwakte over.
+
+[irina-kc96c575d]
+irina: [coolly] Het tegenspel ligt op de halfopen lijn en bij de koning.
+
+[irina-k5f6449bb]
+irina: [coolly] Achter de muur verzamelt zich de aanval op de koning.
+
+[irina-k5ff8dbb8]
+irina: [coolly] De muur heeft een gat in het centrum. Daar hoort een paard.
+
+[irina-k9bcaf74c]
+irina: [coolly] Meer ruimte betekent: stukken houden en op het juiste moment het centrum openen.
+
+[irina-k8fb767a9]
+irina: [coolly] Wie krap staat, ruilt stukken en valt dan het centrum aan.
+
+[irina-kf29547b5]
+irina: [coolly] In het centrum is een veld waar geen pion een paard kan verjagen.
+
+[irina-k7e9ae13a]
+irina: [coolly] Het zwakke veld verdwijnt pas als de pion erachter kan oprukken.
+
+[irina-k3c7a5e1b]
+irina: [coolly] Twee pionnen naast elkaar zijn sterk zolang de torens erachter staan.
+
+[irina-k262ab4b3]
+irina: [coolly] Twee pionnen zonder buren vragen veel dekking. Torens zetten druk.
+
+[irina-k09497210]
+irina: [coolly] De tang houdt zolang aan de andere kant geen pion kan doorstoten.
+
+[irina-k680d3377]
+irina: [coolly] Uit de knel helpt ruilen, het liefst de paarden.
+
+[irina-k7cf56203]
+irina: [coolly] De egel wacht af. De opmars komt pas als alle stukken klaarstaan.
+
+[irina-kcffbc7d5]
+irina: [coolly] Tegen de egel helpt geduld. Wie overhaast aanvalt, opent het centrum voor hem.
 
 [gustav-kcdbeff30]
 gustav: [warmly] Geen geschikte oefenstelling. Je kunt de partij zet voor zet naspelen.

@@ -2155,6 +2155,81 @@ gustav: [warmly] Horch mal, das hätte schöner geklungen.
 zeigt: Ich glaube, ich würde # spielen. Ganz sicher bin ich mir aber nie.
 gustav: [warmly] Ich glaube, ich würde diesen Zug spielen. Ganz sicher bin ich mir aber nie.
 
+[gustav-ke1efd8e7]
+gustav: [warmly] Horch, die Bauern erzählen uns was!
+
+[gustav-k0d3f85e8]
+gustav: [warmly] Erst alle Figuren in Ruhe ordnen, dann in der Mitte vorstoßen.
+
+[gustav-k5fab8e2a]
+gustav: [warmly] Ein Gegenstoß in der Mitte stört hier jeden ruhigen Aufbau.
+
+[gustav-kb74677bc]
+gustav: [warmly] Eine Linie ist ganz offen. Wer dort zuerst einen Turm hat, bestimmt.
+
+[gustav-k6ecc7548]
+gustav: [warmly] Auf die offene Linie gehört auch ein eigener Turm.
+
+[gustav-k9ae7a327]
+gustav: [warmly] Die Kette zeigt, wo der Angriff hingehört: zum Königsflügel.
+
+[gustav-k0ba5a0fb]
+gustav: [warmly] Eine Bauernkette greift man ganz hinten an, an ihrem Fuß.
+
+[gustav-kde38a3c4]
+gustav: [warmly] Der einzelne Bauer in der Mitte braucht aktive Figuren und wenig Tausch.
+
+[gustav-kc74fead8]
+gustav: [warmly] Vor den einzelnen Bauern gehört ein Springer. Tauschen hilft auch.
+
+[gustav-k94c587e4]
+gustav: [warmly] Die Mitte ist zu. Jetzt zählt der Damenflügel, dort ist mehr Platz.
+
+[gustav-k52caaf89]
+gustav: [warmly] Die Mitte ist zu. Jetzt lohnt sich ein Vorstoß am Königsflügel.
+
+[gustav-kb4592211]
+gustav: [warmly] Zwei Bauern am Damenflügel greifen drei an. Zurück bleibt eine Schwäche.
+
+[gustav-k3713726d]
+gustav: [warmly] Das Gegenspiel liegt auf der halboffenen Linie und beim König.
+
+[gustav-k1ce41921]
+gustav: [warmly] Hinter der Mauer sammelt sich der Angriff auf den König.
+
+[gustav-k9e65e474]
+gustav: [warmly] Die Mauer hat ein Loch in der Mitte. Da gehört ein Springer hinein.
+
+[gustav-k2f7fc124]
+gustav: [warmly] Mehr Raum heißt: Figuren behalten und die Mitte im rechten Moment öffnen.
+
+[gustav-kc8af46c4]
+gustav: [warmly] Wer eng steht, tauscht Figuren und greift dann die Mitte an.
+
+[gustav-ke320001a]
+gustav: [warmly] In der Mitte ist ein Feld frei, von dem kein Bauer einen Springer vertreibt.
+
+[gustav-k1f31090f]
+gustav: [warmly] Das schwache Feld verschwindet erst, wenn der Bauer dahinter vorstoßen kann.
+
+[gustav-ka1dfd39c]
+gustav: [warmly] Zwei Bauern nebeneinander sind stark, solange die Türme dahinter stehen.
+
+[gustav-k3ef01cf3]
+gustav: [warmly] Zwei Bauern ohne Nachbarn brauchen viel Deckung. Türme machen Druck.
+
+[gustav-k1bfc315b]
+gustav: [warmly] Die Zange hält, solange auf der Gegenseite kein Bauer vorstoßen kann.
+
+[gustav-k850df78b]
+gustav: [warmly] Aus der Enge hilft Tauschen, am besten die Springer.
+
+[gustav-k6ff1ea78]
+gustav: [warmly] Der Igel wartet ab. Der Vorstoß kommt erst, wenn alle Figuren stehen.
+
+[gustav-k32091152]
+gustav: [warmly] Gegen den Igel hilft Geduld. Wer überstürzt angreift, öffnet ihm die Mitte.
+
 [erna-k100e2b7e]
 erna: [warmly] Was hat der letzte Zug verändert?
 
@@ -2370,6 +2445,81 @@ erna: [warmly] Sieh mal, Kind, so wäre es gemütlicher gewesen.
 zeigt: Probier doch mal #, Kind.
 erna: [warmly] Probier doch mal diesen Zug, Kind.
 
+[erna-k9f7acfe8]
+erna: [warmly] Guck mal, Kind, was die Bauern da machen.
+
+[erna-k7aa860a6]
+erna: [warmly] Erst alle Figuren in Ruhe ordnen, dann in der Mitte vorstoßen.
+
+[erna-k2cc564d0]
+erna: [warmly] Ein Gegenstoß in der Mitte stört hier jeden ruhigen Aufbau.
+
+[erna-k5df1cc52]
+erna: [warmly] Eine Linie ist ganz offen. Wer dort zuerst einen Turm hat, bestimmt.
+
+[erna-ka1da04de]
+erna: [warmly] Auf die offene Linie gehört auch ein eigener Turm.
+
+[erna-k972b2cc1]
+erna: [warmly] Die Kette zeigt, wo der Angriff hingehört: zum Königsflügel.
+
+[erna-k83a0f285]
+erna: [warmly] Eine Bauernkette greift man ganz hinten an, an ihrem Fuß.
+
+[erna-k0fe33a4a]
+erna: [warmly] Der einzelne Bauer in der Mitte braucht aktive Figuren und wenig Tausch.
+
+[erna-k2b5fd98a]
+erna: [warmly] Vor den einzelnen Bauern gehört ein Springer. Tauschen hilft auch.
+
+[erna-k168a9fe6]
+erna: [warmly] Die Mitte ist zu. Jetzt zählt der Damenflügel, dort ist mehr Platz.
+
+[erna-kbc564f4b]
+erna: [warmly] Die Mitte ist zu. Jetzt lohnt sich ein Vorstoß am Königsflügel.
+
+[erna-k44e0cbab]
+erna: [warmly] Zwei Bauern am Damenflügel greifen drei an. Zurück bleibt eine Schwäche.
+
+[erna-ka76755db]
+erna: [warmly] Das Gegenspiel liegt auf der halboffenen Linie und beim König.
+
+[erna-k47ed159f]
+erna: [warmly] Hinter der Mauer sammelt sich der Angriff auf den König.
+
+[erna-kc5b6b12a]
+erna: [warmly] Die Mauer hat ein Loch in der Mitte. Da gehört ein Springer hinein.
+
+[erna-k19ded8b6]
+erna: [warmly] Mehr Raum heißt: Figuren behalten und die Mitte im rechten Moment öffnen.
+
+[erna-k570f8636]
+erna: [warmly] Wer eng steht, tauscht Figuren und greift dann die Mitte an.
+
+[erna-kf86c69f0]
+erna: [warmly] In der Mitte ist ein Feld frei, von dem kein Bauer einen Springer vertreibt.
+
+[erna-ka6f4f2d1]
+erna: [warmly] Das schwache Feld verschwindet erst, wenn der Bauer dahinter vorstoßen kann.
+
+[erna-k1b4257fa]
+erna: [warmly] Zwei Bauern nebeneinander sind stark, solange die Türme dahinter stehen.
+
+[erna-k043f0a15]
+erna: [warmly] Zwei Bauern ohne Nachbarn brauchen viel Deckung. Türme machen Druck.
+
+[erna-k45c2d70d]
+erna: [warmly] Die Zange hält, solange auf der Gegenseite kein Bauer vorstoßen kann.
+
+[erna-k891da855]
+erna: [warmly] Aus der Enge hilft Tauschen, am besten die Springer.
+
+[erna-k7ba8a47e]
+erna: [warmly] Der Igel wartet ab. Der Vorstoß kommt erst, wenn alle Figuren stehen.
+
+[erna-kf97e6dbc]
+erna: [warmly] Gegen den Igel hilft Geduld. Wer überstürzt angreift, öffnet ihm die Mitte.
+
 [theo-kc8aa38e8]
 theo: [calmly] Was hat der letzte Zug verändert?
 
@@ -2581,6 +2731,81 @@ theo: [calmly] Schau mal, so wäre es gegangen.
 [theo-k6b17d04c]
 zeigt: Schau dir # an.
 theo: [calmly] Schau dir diesen Zug an.
+
+[theo-k52592673]
+theo: [calmly] Schau dir mal die Bauern an!
+
+[theo-k8b3af9d0]
+theo: [calmly] Erst alle Figuren in Ruhe ordnen, dann in der Mitte vorstoßen.
+
+[theo-k23aaba62]
+theo: [calmly] Ein Gegenstoß in der Mitte stört hier jeden ruhigen Aufbau.
+
+[theo-k2b011d54]
+theo: [calmly] Eine Linie ist ganz offen. Wer dort zuerst einen Turm hat, bestimmt.
+
+[theo-k9b86a420]
+theo: [calmly] Auf die offene Linie gehört auch ein eigener Turm.
+
+[theo-k02f0cbaf]
+theo: [calmly] Die Kette zeigt, wo der Angriff hingehört: zum Königsflügel.
+
+[theo-kb5e27043]
+theo: [calmly] Eine Bauernkette greift man ganz hinten an, an ihrem Fuß.
+
+[theo-k96b6ee8c]
+theo: [calmly] Der einzelne Bauer in der Mitte braucht aktive Figuren und wenig Tausch.
+
+[theo-k35e44860]
+theo: [calmly] Vor den einzelnen Bauern gehört ein Springer. Tauschen hilft auch.
+
+[theo-k2c19c22c]
+theo: [calmly] Die Mitte ist zu. Jetzt zählt der Damenflügel, dort ist mehr Platz.
+
+[theo-k2b381f31]
+theo: [calmly] Die Mitte ist zu. Jetzt lohnt sich ein Vorstoß am Königsflügel.
+
+[theo-k9ee3fd99]
+theo: [calmly] Zwei Bauern am Damenflügel greifen drei an. Zurück bleibt eine Schwäche.
+
+[theo-kd0582065]
+theo: [calmly] Das Gegenspiel liegt auf der halboffenen Linie und beim König.
+
+[theo-k9d2f3d29]
+theo: [calmly] Hinter der Mauer sammelt sich der Angriff auf den König.
+
+[theo-k3be4a68c]
+theo: [calmly] Die Mauer hat ein Loch in der Mitte. Da gehört ein Springer hinein.
+
+[theo-k2b656c9c]
+theo: [calmly] Mehr Raum heißt: Figuren behalten und die Mitte im rechten Moment öffnen.
+
+[theo-kd2f3d9ac]
+theo: [calmly] Wer eng steht, tauscht Figuren und greift dann die Mitte an.
+
+[theo-k067662c2]
+theo: [calmly] In der Mitte ist ein Feld frei, von dem kein Bauer einen Springer vertreibt.
+
+[theo-k903910d7]
+theo: [calmly] Das schwache Feld verschwindet erst, wenn der Bauer dahinter vorstoßen kann.
+
+[theo-k3c927ac4]
+theo: [calmly] Zwei Bauern nebeneinander sind stark, solange die Türme dahinter stehen.
+
+[theo-kafece34b]
+theo: [calmly] Zwei Bauern ohne Nachbarn brauchen viel Deckung. Türme machen Druck.
+
+[theo-kbccd12c3]
+theo: [calmly] Die Zange hält, solange auf der Gegenseite kein Bauer vorstoßen kann.
+
+[theo-kbd33fcd3]
+theo: [calmly] Aus der Enge hilft Tauschen, am besten die Springer.
+
+[theo-k35ba1eb0]
+theo: [calmly] Der Igel wartet ab. Der Vorstoß kommt erst, wenn alle Figuren stehen.
+
+[theo-k6917837a]
+theo: [calmly] Gegen den Igel hilft Geduld. Wer überstürzt angreift, öffnet ihm die Mitte.
 
 [fridolin-kf188749b]
 fridolin: [dryly] Was hat der letzte Zug verändert?
@@ -2806,6 +3031,81 @@ fridolin: [dryly] Ich hätte etwas anderes gespielt, und zwar mit Grund.
 zeigt: Na gut, ein Hinweis: #. Mehr gibt es nicht.
 fridolin: [dryly] Na gut, ein Hinweis. Mehr gibt es nicht.
 
+[fridolin-k126d5cfc]
+fridolin: [dryly] Beachten Sie bitte die Bauern.
+
+[fridolin-k31467b5d]
+fridolin: [dryly] Erst alle Figuren in Ruhe ordnen, dann in der Mitte vorstoßen.
+
+[fridolin-k8c5bb3bf]
+fridolin: [dryly] Ein Gegenstoß in der Mitte stört hier jeden ruhigen Aufbau.
+
+[fridolin-k17a6759f]
+fridolin: [dryly] Eine Linie ist ganz offen. Wer dort zuerst einen Turm hat, bestimmt.
+
+[fridolin-ka30f8771]
+fridolin: [dryly] Auf die offene Linie gehört auch ein eigener Turm.
+
+[fridolin-kb3e35aaa]
+fridolin: [dryly] Die Kette zeigt, wo der Angriff hingehört: zum Königsflügel.
+
+[fridolin-k46c1bf68]
+fridolin: [dryly] Eine Bauernkette greift man ganz hinten an, an ihrem Fuß.
+
+[fridolin-kf5c256d3]
+fridolin: [dryly] Der einzelne Bauer in der Mitte braucht aktive Figuren und wenig Tausch.
+
+[fridolin-k8eab67d5]
+fridolin: [dryly] Vor den einzelnen Bauern gehört ein Springer. Tauschen hilft auch.
+
+[fridolin-kb5cf915d]
+fridolin: [dryly] Die Mitte ist zu. Jetzt zählt der Damenflügel, dort ist mehr Platz.
+
+[fridolin-k5f8e81b6]
+fridolin: [dryly] Die Mitte ist zu. Jetzt lohnt sich ein Vorstoß am Königsflügel.
+
+[fridolin-kf47a47b0]
+fridolin: [dryly] Zwei Bauern am Damenflügel greifen drei an. Zurück bleibt eine Schwäche.
+
+[fridolin-k4d7937c8]
+fridolin: [dryly] Das Gegenspiel liegt auf der halboffenen Linie und beim König.
+
+[fridolin-kab9e06a4]
+fridolin: [dryly] Hinter der Mauer sammelt sich der Angriff auf den König.
+
+[fridolin-kf388b87b]
+fridolin: [dryly] Die Mauer hat ein Loch in der Mitte. Da gehört ein Springer hinein.
+
+[fridolin-k47168ee5]
+fridolin: [dryly] Mehr Raum heißt: Figuren behalten und die Mitte im rechten Moment öffnen.
+
+[fridolin-kabb4e51b]
+fridolin: [dryly] Wer eng steht, tauscht Figuren und greift dann die Mitte an.
+
+[fridolin-k9dc17b65]
+fridolin: [dryly] In der Mitte ist ein Feld frei, von dem kein Bauer einen Springer vertreibt.
+
+[fridolin-k1e63387a]
+fridolin: [dryly] Das schwache Feld verschwindet erst, wenn der Bauer dahinter vorstoßen kann.
+
+[fridolin-k35c5a945]
+fridolin: [dryly] Zwei Bauern nebeneinander sind stark, solange die Türme dahinter stehen.
+
+[fridolin-kfd3949c6]
+fridolin: [dryly] Zwei Bauern ohne Nachbarn brauchen viel Deckung. Türme machen Druck.
+
+[fridolin-k9fe9339a]
+fridolin: [dryly] Die Zange hält, solange auf der Gegenseite kein Bauer vorstoßen kann.
+
+[fridolin-k136b4870]
+fridolin: [dryly] Aus der Enge hilft Tauschen, am besten die Springer.
+
+[fridolin-k5825a1af]
+fridolin: [dryly] Der Igel wartet ab. Der Vorstoß kommt erst, wenn alle Figuren stehen.
+
+[fridolin-kf93651dd]
+fridolin: [dryly] Gegen den Igel hilft Geduld. Wer überstürzt angreift, öffnet ihm die Mitte.
+
 [irina-k900a3393]
 irina: [coolly] Was hat der letzte Zug verändert?
 
@@ -3023,6 +3323,81 @@ irina: [coolly] Solide. Und jetzt die Analyse.
 [irina-ka28ef275]
 zeigt: Das hier war stärker: #.
 irina: [coolly] Das hier war stärker.
+
+[irina-k8503d412]
+irina: [coolly] Achte auf die Bauern.
+
+[irina-k6fbbca25]
+irina: [coolly] Erst alle Figuren in Ruhe ordnen, dann in der Mitte vorstoßen.
+
+[irina-kf26db6b7]
+irina: [coolly] Ein Gegenstoß in der Mitte stört hier jeden ruhigen Aufbau.
+
+[irina-ke3b00597]
+irina: [coolly] Eine Linie ist ganz offen. Wer dort zuerst einen Turm hat, bestimmt.
+
+[irina-k2b13bd09]
+irina: [coolly] Auf die offene Linie gehört auch ein eigener Turm.
+
+[irina-k3eadac32]
+irina: [coolly] Die Kette zeigt, wo der Angriff hingehört: zum Königsflügel.
+
+[irina-k46e6d210]
+irina: [coolly] Eine Bauernkette greift man ganz hinten an, an ihrem Fuß.
+
+[irina-k50d64c7b]
+irina: [coolly] Der einzelne Bauer in der Mitte braucht aktive Figuren und wenig Tausch.
+
+[irina-k775a7d1d]
+irina: [coolly] Vor den einzelnen Bauern gehört ein Springer. Tauschen hilft auch.
+
+[irina-k8c7cf9e5]
+irina: [coolly] Die Mitte ist zu. Jetzt zählt der Damenflügel, dort ist mehr Platz.
+
+[irina-kebe82afe]
+irina: [coolly] Die Mitte ist zu. Jetzt lohnt sich ein Vorstoß am Königsflügel.
+
+[irina-kca0424d8]
+irina: [coolly] Zwei Bauern am Damenflügel greifen drei an. Zurück bleibt eine Schwäche.
+
+[irina-k92ce81e0]
+irina: [coolly] Das Gegenspiel liegt auf der halboffenen Linie und beim König.
+
+[irina-k4ef9ea0c]
+irina: [coolly] Hinter der Mauer sammelt sich der Angriff auf den König.
+
+[irina-k298c41f3]
+irina: [coolly] Die Mauer hat ein Loch in der Mitte. Da gehört ein Springer hinein.
+
+[irina-kfbc608fd]
+irina: [coolly] Mehr Raum heißt: Figuren behalten und die Mitte im rechten Moment öffnen.
+
+[irina-kaf224783]
+irina: [coolly] Wer eng steht, tauscht Figuren und greift dann die Mitte an.
+
+[irina-ka294b0ed]
+irina: [coolly] In der Mitte ist ein Feld frei, von dem kein Bauer einen Springer vertreibt.
+
+[irina-k05ca0942]
+irina: [coolly] Das schwache Feld verschwindet erst, wenn der Bauer dahinter vorstoßen kann.
+
+[irina-k52e504ad]
+irina: [coolly] Zwei Bauern nebeneinander sind stark, solange die Türme dahinter stehen.
+
+[irina-k6ea1a5de]
+irina: [coolly] Zwei Bauern ohne Nachbarn brauchen viel Deckung. Türme machen Druck.
+
+[irina-k5e3477e2]
+irina: [coolly] Die Zange hält, solange auf der Gegenseite kein Bauer vorstoßen kann.
+
+[irina-k996e9038]
+irina: [coolly] Aus der Enge hilft Tauschen, am besten die Springer.
+
+[irina-k9ed5e087]
+irina: [coolly] Der Igel wartet ab. Der Vorstoß kommt erst, wenn alle Figuren stehen.
+
+[irina-k8bab9345]
+irina: [coolly] Gegen den Igel hilft Geduld. Wer überstürzt angreift, öffnet ihm die Mitte.
 
 [gustav-k8a9dc086]
 gustav: [warmly] Keine passende Übungsstellung. Du kannst die Partie Zug für Zug nachspielen.
