@@ -79,7 +79,7 @@ namespace {
 	check($an->waiting('anna') === [['id' => 1, 'sum' => true]] && $an->waiting('ben') === [], 'was fehlt');
 	// Bewertet, aber noch ohne Ursachen: die rechnet der Browser aus. Gespeichert wird nur, was dort vorgesehen ist.
 	$add(71, 'cleo', 'a', '{"blun":1}', '{"an":[]}', 200); $add(72, 'cleo', 'a', '{"blun":1}', '{"an":[]}', 100);
-	$add(73, 'cleo', 'a', '{"blun":1,"why":{"v":1,"ix":3,"e":[]}}', '{"an":[]}'); $add(74, 'cleo', 'a', '{"blun":1}'); $add(75, 'cleo', 'a', '{"err":1}', '{"an":[]}');
+	$add(73, 'cleo', 'a', '{"blun":1,"why":{"v":1,"ix":4,"e":[]}}', '{"an":[]}'); $add(74, 'cleo', 'a', '{"blun":1}'); $add(75, 'cleo', 'a', '{"err":1}', '{"an":[]}');
 	$add(76, 'cleo', 'a', '{"blun":1,"why":{"v":1,"e":[]}}', '{"an":[]}', 300); // Ursachen da, Merkmale fehlen
 	check($an->withoutWhy('cleo') === [72, 71, 76] && $an->withoutWhy('dora') === [], 'Ursachen fehlen');
 	// Stand des Index: Unlesbares, fremde Partien und solche zu zweit zählen nicht mit. Bewertete kommen zuerst, sehr alte auch.
