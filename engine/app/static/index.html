@@ -9041,13 +9041,14 @@ function mtRes(gesucht) {
   };
 }
 // Auch die Karte einer Person fordert so heraus.
-async function mtCreate(u, col) {
+// neun: Nummer der Aufstellung in Schach960 (46b-schach960.js)
+async function mtCreate(u, col, neun) {
   if (!col) {
     col = prSettings().col;
     ls.set('ot-ngcol', col);
   }
   try {
-    const d = await api('/api/matches', { method: 'POST', body: JSON.stringify({ opponent: u.id, color: col }) });
+    const d = await api('/api/matches', { method: 'POST', body: JSON.stringify({ opponent: u.id, color: col, neun }) });
     MT.q = '';
     MT.wen = null;
     MT.res = [];
@@ -9065,6 +9066,12 @@ function alertMsg(e) {
   MT.msg = String((e && e.message) || e);
   if (mode == 'match') draw();
 }
+// Das Brett nach n Zügen. Eine Partie Schach960 bringt ihre Startstellung mit.
+function mtBrett(d, n) {
+  const g = new Chess(d.start || undefined);
+  for (const u of d.uci.slice(0, n)) mvUci(g, u);
+  return g;
+}
 function mtSet(d) {
   const old = MT.d && MT.d.id == d.id ? MT.d.uci.length : -1;
   MT.d = d;
@@ -9072,8 +9079,7 @@ function mtSet(d) {
   if (old >= 0 && d.uci.length == old + 1 && MT.g.history().length == old) {
     mvUci(MT.g, d.uci[old]);
   } else if (old < 0 || d.uci.length != MT.g.history().length) {
-    MT.g = new Chess();
-    d.uci.forEach(u => mvUci(MT.g, u));
+    MT.g = mtBrett(d);
     if (old >= 0) prevKey = null;
   }
 }
@@ -9200,14 +9206,12 @@ async function mtZug(u) {
     try {
       const nd = await api('/api/matches/' + d.id);
       if (MT.id !== d.id || mode !== 'match') return;
-      MT.g = new Chess();
-      nd.uci.forEach(u => mvUci(MT.g, u));
+      MT.g = mtBrett(nd);
       MT.d = nd;
     } catch (x) {
       if (MT.id !== d.id || mode !== 'match') return;
       // Kein Netz: Der Zug steht wieder auf seinem Feld und lässt sich noch einmal ziehen. Kam er doch an, zeigt ihn die nächste Abfrage.
-      MT.g = new Chess();
-      d.uci.forEach(u => mvUci(MT.g, u));
+      MT.g = mtBrett(d);
       MT.d = d;
       MT.aus = true;
     }
@@ -9333,9 +9337,8 @@ function mtCard() {
   $('oside').textContent = T(d.my == 'w' ? 'mt.youw' : 'mt.youb');
   const last = d.uci.length
     ? (() => {
-        const g = new Chess();
-        d.uci.slice(0, -1).forEach(u => mvUci(g, u));
-        const n = d.uci.length - 1;
+        const n = d.uci.length - 1,
+          g = mtBrett(d, n);
         return `${Math.floor(n / 2) + 1}${n % 2 ? '…' : '.'} ${de(uciSan(g, d.uci[n]))}`;
       })()
     : '';
@@ -26773,7 +26776,7 @@ function tdWaiting(tasks) {
     const open = d.status === 'open';
     out.push({
       id: 'match-' + d.id,
-      art: { fen: tdFen('', d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
+      art: { fen: tdFen(d.start, d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
       rang: open ? 4 : 1,
       at: (d.updated || 0) * 1000,
       line: open ? T('today.new') : T('mt.yourturn'),
@@ -32348,7 +32351,7 @@ function spOpen() {
   const wartet = d => (d.status === 'active' ? !!d.myTurn : !!d.canJoin),
     karte = d => ({
       id: 'match-' + d.id,
-      art: { fen: tdFen('', d.uci || []), flip: d.my === 'b', last: d.uci?.at(-1) },
+      art: { fen: tdFen(d.start, d.uci || []), flip: d.my === 'b', last: d.uci?.at(-1) },
       t: d.oppName || T('mt.open.short'),
       r: [mtStatus(d), spWhen(d.updated || d.created)].filter(Boolean).join(' · '),
       k: mtStatus(d),
@@ -46685,11 +46688,13 @@ function mtPly() {
   return Math.min(vwOk() ? VW.k : MT.d.uci.length, MT.d.uci.length);
 }
 function mtReplay() {
-  const u = MT.d.uci;
-  if (MTool.moves !== u.join(' ')) {
-    MTool.replay = rnReplay({ moves: u });
+  const u = MT.d.uci,
+    fen = MT.d.start || '',
+    k = fen + u.join(' ');
+  if (MTool.moves !== k) {
+    MTool.replay = rnReplay({ moves: u, fen });
     MTool.replay.labels[0] = T('mx.start');
-    MTool.moves = u.join(' ');
+    MTool.moves = k;
   }
   return MTool.replay;
 }
@@ -46975,9 +46980,11 @@ function mtPGN(d, notes = {}, fen = '', comment = '') {
     Black: fen ? '?' : d.black,
     Result: result,
   };
-  if (fen) Object.assign(head, { SetUp: '1', FEN: fen });
+  // Schach960 beginnt woanders
+  if (!fen && d.start) head.Variant = 'Chess960';
+  if (fen || d.start) Object.assign(head, { SetUp: '1', FEN: fen || d.start });
   const moves = [],
-    g = new Chess();
+    g = new Chess((!fen && d.start) || undefined);
   if (!fen) {
     if (notes[0]) moves.push('{' + clean(notes[0]) + '}');
     d.uci.forEach((u, i) => {
@@ -53164,7 +53171,7 @@ function vgAfter(g) {
   }
 }
 /* ================= Schach960: ausgeloste Grundstellung (#296) =================
-   Eine Kachel unter „Spielen“ führt hierher, gegen den Computer und zu zweit am Brett. Eine der 960 Grundstellungen wird ausgelost, oder man gibt
+   Eine Kachel unter „Spielen“ führt hierher: gegen den Computer, zu zweit am Brett und gegen Freunde aus der eigenen Nextcloud. Eine der 960 Grundstellungen wird ausgelost, oder man gibt
    ihre Nummer ein (0–959, 518 ist die normale). Die Partie läuft wie eine Vorgabe-Partie (46-vorgabe.js): Sie hat eine eigene
    Startstellung, zählt weder für die Elo noch für die Reise und hat keinen Eröffnungsnamen. Die Rochade steht in vendor/chess.js. */
 // Die Figuren der Grundreihe zu einer Nummer, nach der üblichen Zählung
@@ -53222,31 +53229,82 @@ function neunSeite() {
       col: prSettings().col,
       tc: 'off',
       nr: '',
+      f: null, // der Freund aus der Nextcloud
     },
     seg = (k, name, L) =>
-      `<p class="ngl" id="neun-${k}">${esc(name)}</p><div class="seg ngseg" role="group" aria-labelledby="neun-${k}">${L.map(([v, t]) => `<button type="button" data-${k}="${v}">${esc(t)}</button>`).join('')}</div>`,
+      `<p class="ngl" id="neun-${k}">${esc(name)}</p><div class="seg ngseg${k === 'wer' && L.length > 2 ? ' zlStufen' : ''}" role="group" aria-labelledby="neun-${k}">${L.map(([v, t]) => `<button type="button" data-${k}="${v}">${esc(t)}</button>`).join('')}</div>`,
     p = hjPage(
       'neunset',
       esc(T('neun.t')),
       `<form class="zzForm">${seg('wer', T('kz.opp'), [
         ['bot', T('neun.bot')],
         ['duo', T('zz.t')],
-      ])}<button type="button" class="btn neunBot" data-neunc></button><label class="lgName">${esc(T('zz.wer'))}<input id="neunN" maxlength="40" autocomplete="off" value="${esc(ls.get('ot-duo-n', ''))}" placeholder="${esc(T('zz.gast'))}"></label>
+        ...(mtOK() ? [['nc', T('kz.nc')]] : []),
+      ])}<button type="button" class="btn neunBot" data-neunc></button><label class="lgName">${esc(T('zz.wer'))}<input id="neunN" maxlength="40" autocomplete="off" value="${esc(ls.get('ot-duo-n', ''))}" placeholder="${esc(T('zz.gast'))}"></label><div id="neunF"><label class="lgName">${esc(T('gg.wer'))}<input type="search" id="neunQ" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false"></label><div class="mtres" id="neunL"></div><p class="hint" id="neunM" role="status"></p></div>
   ${seg(
     'col',
     stT(['Deine Farbe', 'Your colour']),
     ['w', 'b', 'r'].map(k => [k, spColTx(k)]),
   )}
-  <p class="ngl" id="neunTH">${esc(T('ng.time'))}</p><div class="chips lgTc" role="group" aria-labelledby="neunTH">${PR_ZEIT.map(t => `<button type="button" class="chip" data-tc="${t}">${esc(spTcTx(t))}</button>`).join('')}</div>
+  <div id="neunZeit"><p class="ngl" id="neunTH">${esc(T('ng.time'))}</p><div class="chips lgTc" role="group" aria-labelledby="neunTH">${PR_ZEIT.map(t => `<button type="button" class="chip" data-tc="${t}">${esc(spTcTx(t))}</button>`).join('')}</div></div>
   <label class="lgName">${esc(T('neun.wahl'))}<input id="neunNr" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="${esc(T('neun.los'))}"></label>
   <button class="btn pri">${esc(T('ng.go'))}</button></form>`,
     ),
     bot = p.querySelector('[data-neunc]');
+  // Freunde aus der eigenen Nextcloud: zuerst die, gegen die schon gespielt wurde, beim Tippen alle, die passen.
+  let lauf = 0,
+    tm = null;
+  const leute = (L, wort = '') => {
+      w.L = L;
+      $('neunL').innerHTML = L.map((x, i) =>
+        spKarteHTML(
+          `data-nf="${i}" aria-pressed="${x.id === w.f?.id}"`,
+          hmFace(x.id),
+          esc(x.name),
+          '',
+          x.id === w.f?.id ? ' on' : '',
+        ),
+      ).join('');
+      $('neunM').textContent = wort;
+    },
+    bekannt = () =>
+      leute(
+        spPeople()
+          .filter(x => x.src === 'nc' && x.id && x.id !== '*')
+          .sort((a, b) => b.at - a.at)
+          .slice(0, 4),
+      ),
+    suche = async () => {
+      const q = $('neunQ')?.value.trim(),
+        n = ++lauf;
+      if (q === undefined) return;
+      if (q.length < 2) return bekannt();
+      let L = [],
+        wort = '';
+      try {
+        L = (await api('/api/players?q=' + encodeURIComponent(q))).filter(x => x.id !== window.__NC?.uid);
+        if (!L.length) wort = T(ggFremd(q) ? 'gg.fremd' : 'mt.nobody');
+      } catch (e) {
+        stErr(e);
+        wort = T('rn.fail');
+      }
+      // Eine ältere Antwort überschreibt die neuere Suche nicht.
+      if (n === lauf && $('neunQ')) leute(L, wort);
+    };
+  $('neunQ').oninput = () => {
+    w.f = null;
+    malen();
+    clearTimeout(tm);
+    tm = setTimeout(suche, 300);
+  };
   const malen = () => {
+    $('neunF').classList.toggle('hide', w.wer !== 'nc');
+    // Unter Freunden zieht jeder, wann er mag.
+    $('neunZeit').classList.toggle('hide', w.wer === 'nc');
     bot.classList.toggle('hide', w.wer !== 'bot');
     $('neunN').parentElement.classList.toggle('hide', w.wer !== 'duo');
     bot.innerHTML = w.c ? spAv(w.c) + `<span>${esc(w.c.n)}</span>` : esc(T('kz.opp'));
-    p.querySelector('.btn.pri').disabled = w.wer === 'bot' && !w.c;
+    p.querySelector('.btn.pri').disabled = (w.wer === 'bot' && !w.c) || (w.wer === 'nc' && !w.f);
     for (const k of ['wer', 'col', 'tc'])
       p.querySelectorAll(`[data-${k}]`).forEach(b => {
         b.classList.toggle('on', b.dataset[k] === w[k]);
@@ -53268,17 +53326,36 @@ function neunSeite() {
     const b = e.target.closest('button[type=button]');
     if (!b) return;
     if (b === bot) return spSetup('', 'neun');
+    if (b.dataset.nf) {
+      w.f = w.L[b.dataset.nf];
+      leute(w.L);
+      $('neunL').querySelector(`[data-nf="${b.dataset.nf}"]`).focus({ preventScroll: true });
+      return malen();
+    }
     Object.assign(w, { ...b.dataset });
     malen();
+    if (b.dataset.wer === 'nc' && !w.L) {
+      suche();
+      mtList().then(() => !w.f && suche());
+    }
   };
-  p.querySelector('form').onsubmit = e => {
+  p.querySelector('form').onsubmit = async e => {
     e.preventDefault();
+    const gold = p.querySelector('.btn.pri');
+    if (gold.disabled) return;
     const k = neunLos(w.nr),
       los = f => () => {
         p.__close(true);
         f();
       };
     if (w.wer === 'bot') return spGuard(los(() => spStart(w.c, w.col, w.tc, k)));
+    if (w.wer === 'nc') {
+      // Kommt die Einladung nicht an, bleibt die Seite mit allem stehen.
+      gold.disabled = true;
+      await mtCreate(w.f, w.col, neunVon(k));
+      if ($('neunset') === p) malen();
+      return;
+    }
     const n = $('neunN').value.trim(),
       ich = w.col === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : w.col;
     ls.set('ot-duo-n', n);
@@ -53330,6 +53407,20 @@ const neunSatz = n => {
     const r = s0.apply(this, arguments),
       n = neunVon(practice);
     if (n !== null && mode === 'play' && game?.__odds === practice && coachOn()) coSay(neunSatz(n), '');
+    return r;
+  };
+}
+/* ---------- Partie gegen Freunde ---------- */
+// Die Karte am Brett nennt die Spielart und vor der ersten eigenen Rochade, wie sie geht. Der Trainer bleibt still wie in jeder Partie gegen Menschen.
+{
+  const c0 = mtCard;
+  mtCard = function () {
+    const r = c0.apply(this, arguments),
+      d = MT.d;
+    if (!d?.start) return r;
+    $('oside').textContent += ' · ' + T('neun.t');
+    if (!MT.msg && (d.status === 'open' || (d.status === 'active' && d.uci.length < 2)))
+      $('otext').insertAdjacentHTML('beforeend', `<p>${esc(neunText(neunNr(d.start)))} · ${esc(T('neun.roch'))}</p>`);
     return r;
   };
 }
@@ -54212,7 +54303,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.95.55', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.95.56', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -54223,7 +54314,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.95.55';
+    const draft = fen + '\n' + move + '\n1.95.56';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),

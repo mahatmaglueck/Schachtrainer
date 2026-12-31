@@ -603,7 +603,7 @@ function tdWaiting(tasks) {
     const open = d.status === 'open';
     out.push({
       id: 'match-' + d.id,
-      art: { fen: tdFen('', d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
+      art: { fen: tdFen(d.start, d.uci), flip: d.my === 'b', last: d.uci.at(-1) },
       rang: open ? 4 : 1,
       at: (d.updated || 0) * 1000,
       line: open ? T('today.new') : T('mt.yourturn'),

@@ -13,7 +13,7 @@ namespace OCA\Schachtrainer\Service {
 namespace {
 	use OCA\Schachtrainer\Service\{Analyser, Engine, Humanness, Stockfish};
 	require __DIR__ . '/db-stubs.php';
-	foreach (['Matches', 'Stockfish', 'Humanness'] as $f) { require __DIR__ . "/../lib/Service/$f.php"; }
+	foreach (['MatchRules', 'Matches', 'Stockfish', 'Humanness'] as $f) { require __DIR__ . "/../lib/Service/$f.php"; }
 	function check(bool $ok, string $what): void { if (!$ok) { fwrite(STDERR, "FAIL: $what\n"); exit(1); } }
 
 	// 1 · Dieselbe Partie, dieselben Zahlen wie in der Engine (tests/human_test.py).
@@ -42,10 +42,10 @@ namespace {
 	// 3 · Offene Partien prüfen. Partien gegen Freunde zuerst, Botpartien für beide Seiten, eingefügte PGN nie.
 	$db = new OCP\IDBConnection(); $pdo = $db->pdo; $log = new Psr\Log\LoggerInterface(); $an = new Analyser(); $en = new Engine();
 	$pdo->exec('CREATE TABLE st_human (id INTEGER PRIMARY KEY, user_id TEXT, who TEXT, src TEXT, ref INTEGER, played INTEGER, n INTEGER, hit INTEGER, rn INTEGER, rhit INTEGER)');
-	$pdo->exec('CREATE TABLE st_matches (id INTEGER, white TEXT, black TEXT, uci TEXT, status TEXT, updated INTEGER)');
+	$pdo->exec('CREATE TABLE st_matches (id INTEGER, white TEXT, black TEXT, uci TEXT, status TEXT, updated INTEGER, neun INTEGER DEFAULT 518)');
 	$pdo->exec('CREATE TABLE st_games (id INTEGER, user_id TEXT, source TEXT, white TEXT, black TEXT, my_color TEXT, uci TEXT, played_at INTEGER)');
 	$long = implode(' ', array_slice($uci, 0, 40));
-	$pdo->exec("INSERT INTO st_matches VALUES (1,'anna','ben','$long','done',10), (2,'anna','ben','$long','active',11), (3,'anna','?','$long','done',12)");
+	$pdo->exec("INSERT INTO st_matches VALUES (1,'anna','ben','$long','done',10,518), (2,'anna','ben','$long','active',11,518), (3,'anna','?','$long','done',12,518), (4,'anna','ben','$long','done',13,335)"); // 4: Schach960 zählt nicht
 	$pdo->exec("INSERT INTO st_games VALUES (1,'anna','trainer','anna','Lotte (≈1050)','w','$long',20), (2,'anna','lichess','fremd','anna','b','$long',21),
 		(3,'anna','pgn','anna','fremd','w','$long',22), (4,'anna','trainer','MeisterX-Bot (≈2105)','anna','b','e2e4 e7e5',23), (5,'anna','trainer','anna','x','w',NULL,24), (6,'anna','duo','anna','Mila','w','$long',25)");
 	$h = new Humanness($db, $log, $an, $en);
@@ -67,7 +67,7 @@ namespace {
 	$s = $h->shown(['mensch', 'engine', 'neu', 'nurbots', 'fehlt', 'mensch']); ksort($s);
 	check($s === ['engine' => 0, 'mensch' => 100, 'nurbots' => 100], 'Zahl für alle ' . json_encode($s));
 	check($h->shown([]) === [], 'niemand da');
-	$pdo->exec("INSERT INTO st_matches VALUES (7,'mensch','engine','','active',50), (8,'?','mensch','','done',51), (9,'mensch','*','','open',52), (10,'neu','engine','','active',53)");
+	$pdo->exec("INSERT INTO st_matches (id, white, black, uci, status, updated) VALUES (7,'mensch','engine','','active',50), (8,'?','mensch','','done',51), (9,'mensch','*','','open',52), (10,'neu','engine','','active',53)");
 	$o = json_decode((string)json_encode($h->own('mensch')), true);
 	check($o['need'] === 6 && $o['me']['now'] === 100 && $o['bots']['lotte']['now'] === 100 && $o['bots']['profi']['now'] === 0, json_encode($o));
 	ksort($o['people']); check($o['people'] === ['engine' => 0, 'mensch' => 100], 'Mitspieler ' . json_encode($o['people']));

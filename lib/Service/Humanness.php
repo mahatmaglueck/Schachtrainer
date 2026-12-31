@@ -247,6 +247,7 @@ class Humanness {
 		$q->select('m.id', 'm.white', 'm.black', 'm.uci', 'm.updated')->from('st_matches', 'm')
 			->leftJoin('m', 'st_human', 'h', $q->expr()->andX($q->expr()->eq('h.ref', 'm.id'), $q->expr()->eq('h.src', $q->createNamedParameter('m'))))
 			->where($q->expr()->isNull('h.id'))->andWhere($q->expr()->eq('m.status', $q->createNamedParameter('done')))
+			->andWhere($q->expr()->eq('m.neun', $q->createNamedParameter(MatchRules::NORMAL, IQueryBuilder::PARAM_INT)))
 			->andWhere($q->expr()->isNotNull('m.uci'))->orderBy('m.updated', 'DESC')->setMaxResults(100);
 		foreach ($q->executeQuery()->fetchAll() as $m) {
 			$sides = [];

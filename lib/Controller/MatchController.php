@@ -6,6 +6,7 @@ namespace OCA\Schachtrainer\Controller;
 
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Matches;
+use OCA\Schachtrainer\Service\MatchRules;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -69,8 +70,12 @@ class MatchController extends Controller {
 		if ($opp !== '' && !in_array($opp, array_column($this->find((string)($b['opponent'] ?? '')), 'id'), true)) {
 			return $this->err(400, 'Unbekannter Gegner');
 		}
+		$neun = $b['neun'] ?? MatchRules::NORMAL;
+		if (!is_int($neun) || $neun < 0 || $neun > 959) {
+			return $this->err(400, 'Ungültige Aufstellung');
+		}
 		try {
-			return new JSONResponse($this->matches->create($this->uid, $opp, (string)($b['color'] ?? '')));
+			return new JSONResponse($this->matches->create($this->uid, $opp, (string)($b['color'] ?? ''), $neun));
 		} catch (\Throwable $e) {
 			return $this->err(400, $e->getMessage());
 		}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.56 – 2026-12-31
+
+- **Schach960 gegen Freunde**: Auf der Seite hinter der Kachel „Schach960“ kannst du jetzt auch jemanden aus deiner Nextcloud einladen. Jeder zieht an seinem eigenen Gerät, wann es passt.
+- Gegen wen du schon gespielt hast, steht gleich da. Alle anderen findest du über den Namen oder die Adresse.
+- Die Karte neben dem Brett sagt dir am Anfang, wie du rochierst. Notizen, Verlauf, Zuschauen und die Datei der Partie kennen die Aufstellung.
+
 ## 1.95.55 – 2026-12-31
 
 - **Aufgaben drucken**: Im Dozenten-Bereich hat jede Aufgabe jetzt „Drucken“. Daraus wird ein Arbeitsblatt in A4 mit Feldern für Name und Datum, das du als PDF speicherst oder teilst. Das geht auch, bevor du die Aufgabe jemandem gibst.

@@ -8,11 +8,13 @@ function mtPly() {
   return Math.min(vwOk() ? VW.k : MT.d.uci.length, MT.d.uci.length);
 }
 function mtReplay() {
-  const u = MT.d.uci;
-  if (MTool.moves !== u.join(' ')) {
-    MTool.replay = rnReplay({ moves: u });
+  const u = MT.d.uci,
+    fen = MT.d.start || '',
+    k = fen + u.join(' ');
+  if (MTool.moves !== k) {
+    MTool.replay = rnReplay({ moves: u, fen });
     MTool.replay.labels[0] = T('mx.start');
-    MTool.moves = u.join(' ');
+    MTool.moves = k;
   }
   return MTool.replay;
 }
@@ -298,9 +300,11 @@ function mtPGN(d, notes = {}, fen = '', comment = '') {
     Black: fen ? '?' : d.black,
     Result: result,
   };
-  if (fen) Object.assign(head, { SetUp: '1', FEN: fen });
+  // Schach960 beginnt woanders
+  if (!fen && d.start) head.Variant = 'Chess960';
+  if (fen || d.start) Object.assign(head, { SetUp: '1', FEN: fen || d.start });
   const moves = [],
-    g = new Chess();
+    g = new Chess((!fen && d.start) || undefined);
   if (!fen) {
     if (notes[0]) moves.push('{' + clean(notes[0]) + '}');
     d.uci.forEach((u, i) => {
