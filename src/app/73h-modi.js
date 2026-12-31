@@ -185,7 +185,7 @@ function moHtml(art) {
       mode === 'duo'
         ? zzStand() + klRest()
         : mode === 'mini' && art === 'g'
-          ? $('otext').querySelector('.obst')?.textContent || ''
+          ? $('otext').querySelector('.obst:not(.gbSagt)')?.textContent || ''
           : mode === 'mini' || mode === 'learn' || game.turn() === side
             ? stT(['Du bist am Zug', 'Your move'])
             : T('ed.warte'),
@@ -222,6 +222,11 @@ function moHtml(art) {
       .join('<br><br>');
   else if (art === 'g' && !F && !X && !klein && mode === 'duo' && hintSq && !ZZ.lern?.wort)
     klein = esc(T('lesson.square', { sq: hintSq }));
+  // Auch die Frage nach dem gemeinsamen Brett steht sonst nur in der Karte unter dem Brett.
+  if (art === 'g' && mode === 'mini' && gbKarteDa() && gbSagt()) {
+    klein = [klein, esc(gbSagt())].filter(Boolean).join('<br><br>');
+    if (gbFragt()) tasten = gbKnoepfe();
+  }
   // Im Gespräch fehlt die Karte unter dem Brett. Der Stand und die gewürfelte Figur gehören dazu.
   const punkte = art === 'g' && mode === 'mini' ? $('otext').querySelector('.naScore')?.textContent : '',
     wurf = art === 'g' && mode === 'mini' && MGS.die ? mgDie(MGS.die) : '';

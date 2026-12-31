@@ -3,7 +3,8 @@
 ## 1.95.59 – 2026-12-31
 
 - **Ein Brett für zwei**: Sitzt ihr zusammen an einem elektronischen Brett, zieht ihr jetzt auch in Partien gegen Freunde, im Turnier und in Minispielen beide direkt dort. Es reicht, wenn ein Gerät mit dem Brett verbunden ist.
-- Die App fragt von selbst, ob ihr beide davorsitzt. Erst wenn beide zustimmen, zählen die Züge beider Farben. Jede Person kann es jederzeit wieder beenden.
+- Verbinden könnt ihr von beiden Geräten aus. Kann deines das Brett nicht selbst verbinden, etwa ein iPhone, tippst du unter „Mehr“ auf „Brett über … verbinden“, und die andere Person bekommt die Frage.
+- Die App fragt auch von selbst, ob ihr beide davorsitzt. Erst wenn beide zustimmen, zählen die Züge beider Farben. Jede Person kann es jederzeit wieder beenden.
 - Behoben: „Falle stellen“ begann immer wieder mit dem Schäfermatt, wenn eine Runde nicht zu Ende gespielt wurde. Jetzt kommt jedes Mal eine andere Falle.
 
 ## 1.95.58 – 2026-12-31

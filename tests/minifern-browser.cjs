@@ -6,7 +6,7 @@ const {seed}=require('./browser-fixture.cjs'),{fake}=require('./brettgeraet-brow
 module.exports=async function minifern(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:99,elo:1050,eloN:14}})
  await Promise.all([0,1,2].map(k=>alle(browser,out,k)))
- await Promise.all([weg(browser,out,390,'light','de'),weg(browser,out,320,'light','ru'),stoerung(browser,out),amBrett(browser,out),einBrett(browser,out,390,'light','de'),einBrett(browser,out,320,'dark','ru')])
+ await Promise.all([weg(browser,out,390,'light','de'),weg(browser,out,320,'light','ru'),stoerung(browser,out),amBrett(browser,out),einBrett(browser,out,390,'light','de'),vonDrueben(browser,out,390,'light','de'),vonDrueben(browser,out,320,'light','ru'),einBrett(browser,out,320,'dark','ru')])
  console.log('PASS: Alle 16 Minispiele an zwei Geräten: gleiche Aufstellung und Würfe, Pause, Ausfall, fremde Züge, Seitentausch, Ende, E-Brett und ein Brett für beide')
 }
 // Wie Pairs.php: wer dran ist, welcher Durchgang, welche Nummer der Zug hat. Regeln prüft er nicht.
@@ -124,3 +124,12 @@ const einBrett=(browser,out,width,colorScheme,lang)=>paar(browser,{out,width,col
  // Ben kann weiter am eigenen Gerät ziehen und es jederzeit beenden. Danach zählt vom Brett wieder nur Adas Farbe.
  await b.evaluate(()=>mgPlay(MGS.g.moves({verbose:true}).find(m=>m.from==='h7')));await b.waitForFunction(()=>MGS.zwei.fern.L.length===4&&!MGS.zwei.fern.offen);await nach(a,4)
  await b.evaluate(()=>gbSetze(0));await b.waitForFunction(()=>!gbDa());await blick(a);await a.waitForFunction(()=>!gbDa());await a.evaluate(()=>B.stell(MGS.g.fen()));await a.waitForFunction(()=>EB.da);await zieh('a2',5);assert.equal(await a.evaluate(()=>mgMyTurn()),false);assert.equal(await a.evaluate(()=>gbSelbst()),false,'Nach dem Ende fragt niemand wieder von selbst')})
+// Anfangen kann auch das Gerät ohne Brett: Ben tippt auf „Brett über Ada verbinden“, bei Ada führt das Ja gleich zum Verbinden. Geht das Brett weg und kommt wieder, weiß es Bens Gerät.
+const vonDrueben=(browser,out,width,colorScheme,lang)=>paar(browser,{out,width,colorScheme,lang},'drueben',async([a,b],S,bild)=>{
+ const T=(p,k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),karte=p=>p.locator('#otext .gbKarte'),blick=p=>p.evaluate(()=>void __blick()),breit=p=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)
+ await b.evaluate(()=>{BG.unfaehig=true});S.r={id:9,status:'on',side:'w',line:'mini|bauern|4711',moves:[],run:1,rev:1};await b.evaluate(d=>zfAuf(d),S.sicht('ben'));await a.evaluate(d=>zfAuf(d),S.sicht('ada'))
+ await b.locator('#spKreise [data-krmehr]').click();await b.locator('#krMenue [data-km]',{hasText:await T(b,'zf.b.ueber',{n:'Ada'})}).waitFor();assert.equal(await breit(b),true);await bild(b,'drueben-menue');await b.locator('#krMenue [data-km]',{hasText:await T(b,'zf.b.ueber',{n:'Ada'})}).click()
+ await b.waitForFunction(()=>gbStand()[0]===1);assert.ok((await karte(b).innerText()).includes(await T(b,'zf.b.warte',{n:'Ada'})));await blick(a);await karte(a).locator('[data-gb=brettja]').waitFor();assert.ok((await karte(a).innerText()).includes(await T(a,'zf.b.bitte',{n:'Ben'})));assert.equal(await breit(a),true);await bild(a,'drueben-bitte')
+ await karte(a).locator('[data-gb=brettja]').click();await a.waitForFunction(()=>BG.zustand==='an'&&gbMeldet());assert.deepEqual(S.r.tisch,[2,1]);await blick(b);await b.waitForFunction(()=>gbDa());assert.ok((await karte(b).innerText()).includes(await T(b,'zf.b.da',{n:'Ada'})));await bild(b,'drueben-dabei')
+ await a.evaluate(()=>BG.trennen());await a.waitForFunction(()=>gbStand()[0]===1);assert.deepEqual(S.r.tisch,[1,1]);await blick(b);await b.waitForFunction(()=>gbOhne());assert.ok((await karte(b).innerText()).includes(await T(b,'zf.b.ohne')));assert.equal(await a.evaluate(()=>gbMeldet()),false)
+ await a.locator('#spKreise [data-krmehr]').click();await a.locator('#krMenue [data-km]',{hasText:await T(a,'bg.on')}).first().click();await a.waitForFunction(()=>gbMeldet());assert.deepEqual(S.r.tisch,[2,1],'Wieder verbunden, niemand muss noch einmal zustimmen')})
