@@ -10447,6 +10447,90 @@ gustav: The rook is well placed. Move it back and forth along the 6th rank until
 [gustav-ke45f6a8b]
 gustav: The pawn is on the 6th rank and no longer shelters its king. Take the rook far back and give checks from there.
 
+[gustav-k44ec07d3]
+gustav: Which pawn can still move at all without being captured?
+
+[gustav-k519a12f3]
+gustav: Stop the front pawn: put yours right in front of it. Or bring your king closer.
+
+[gustav-k47a02092]
+gustav: Your pawn now holds both of them. Your king has time: don’t let the other king past.
+
+[gustav-kc26cb968]
+gustav: Now only one pawn matters. Capture it, or put your king in front of it.
+
+[gustav-k8b5eadd8]
+gustav: What colour is the corner square where the pawn arrives? Can the bishop reach it?
+
+[gustav-kf1f8a605]
+gustav: Run to the corner where the pawn wants to promote. This bishop cannot chase you out of there.
+
+[gustav-kb423bda8]
+gustav: You made it in time. Stay in the corner and only move between it and the squares next to it.
+
+[gustav-k75b516bc]
+gustav: The pawn is right in front of you. Capture it if nothing protects it. Otherwise stay in the corner; at worst it is stalemate.
+
+[gustav-k635a6b83]
+gustav: Who arrives first? And which squares will your new queen reach from there?
+
+[gustav-k05293cae]
+gustav: First bring up your second pawn. Together they get through.
+
+[gustav-kac233ac6]
+gustav: Don’t capture, push. From the corner your new queen hits the square where the other pawn wants to promote.
+
+[gustav-k0092c6a7]
+gustav: Your pawn has a clear path. Run and don’t look back.
+
+[gustav-k4c2eded7]
+gustav: If one of your pawns is captured, which file does that open?
+
+[gustav-k3726a71d]
+gustav: Sacrifice the middle pawn. However it is captured, a path opens next to it.
+
+[gustav-kc588c1fa]
+gustav: See which side captured. On the other side, the next pawn goes forward now.
+
+[gustav-k24138d01]
+gustav: One pawn has a clear path. Go, the other king is too far away.
+
+[gustav-kd939213f]
+gustav: How many squares are between the kings, and whose turn is it?
+
+[gustav-k299253c6]
+gustav: Count the squares between the kings. After your move the number should be odd, on the same file or offset to the side.
+
+[gustav-k47732555]
+gustav: Face the other king with one square in between. It has to give way, and you go past on the free side.
+
+[gustav-kce85198d]
+gustav: You are past. Take the pawn, then bring your own home.
+
+[gustav-k890a021a]
+gustav: Where should the other king be when your pawn arrives? How many steps until then?
+
+[gustav-k33186c06]
+gustav: One step or two? When your pawn reaches the 6th rank, the other king should be in the corner.
+
+[gustav-k9b2d3fe6]
+gustav: Now the timing is right. Your king stays put, the pawn walks on step by step.
+
+[gustav-ke1722903]
+gustav: Your pawn has arrived. If the other side captures, recapture. Then your last pawn runs through.
+
+[gustav-ke8b5b60f]
+gustav: Where will the other king go next, and can you then take up the right position?
+
+[gustav-k6d0389cc]
+gustav: Don’t run towards the other king. Keep your distance, from the corner if need be, with an odd number of squares in between.
+
+[gustav-kd8402a85]
+gustav: Stand exactly opposite with one square in between. Then the white king cannot get at your pawn.
+
+[gustav-k6b381081]
+gustav: The pawns have been traded. Stay in front of the last white pawn and face the king again.
+
 [gustav-kf40b1bb6]
 zeigt: After # the win is gone.
 gustav: That throws the win away.
@@ -13201,6 +13285,90 @@ erna: The rook is well placed. Move it back and forth along the 6th rank until t
 
 [erna-k4ce9afa5]
 erna: The pawn is on the 6th rank and no longer shelters its king. Take the rook far back and give checks from there.
+
+[erna-k3234e145]
+erna: Which pawn can still move at all without being captured?
+
+[erna-kb8a33565]
+erna: Stop the front pawn: put yours right in front of it. Or bring your king closer.
+
+[erna-ka1a5e52c]
+erna: Your pawn now holds both of them. Your king has time: don’t let the other king past.
+
+[erna-k65c803b6]
+erna: Now only one pawn matters. Capture it, or put your king in front of it.
+
+[erna-kbb1713a2]
+erna: What colour is the corner square where the pawn arrives? Can the bishop reach it?
+
+[erna-k8034dd0f]
+erna: Run to the corner where the pawn wants to promote. This bishop cannot chase you out of there.
+
+[erna-ka9a11702]
+erna: You made it in time. Stay in the corner and only move between it and the squares next to it.
+
+[erna-k1506c7fa]
+erna: The pawn is right in front of you. Capture it if nothing protects it. Otherwise stay in the corner; at worst it is stalemate.
+
+[erna-k663f523d]
+erna: Who arrives first? And which squares will your new queen reach from there?
+
+[erna-k66681790]
+erna: First bring up your second pawn. Together they get through.
+
+[erna-k2b9e3fd0]
+erna: Don’t capture, push. From the corner your new queen hits the square where the other pawn wants to promote.
+
+[erna-k8a5c7899]
+erna: Your pawn has a clear path. Run and don’t look back.
+
+[erna-k3732f3d9]
+erna: If one of your pawns is captured, which file does that open?
+
+[erna-k2b69e513]
+erna: Sacrifice the middle pawn. However it is captured, a path opens next to it.
+
+[erna-kb7441fb8]
+erna: See which side captured. On the other side, the next pawn goes forward now.
+
+[erna-kc131c377]
+erna: One pawn has a clear path. Go, the other king is too far away.
+
+[erna-kaf16e8e1]
+erna: How many squares are between the kings, and whose turn is it?
+
+[erna-kb896246c]
+erna: Count the squares between the kings. After your move the number should be odd, on the same file or offset to the side.
+
+[erna-k83fe4443]
+erna: Face the other king with one square in between. It has to give way, and you go past on the free side.
+
+[erna-k098c8a7f]
+erna: You are past. Take the pawn, then bring your own home.
+
+[erna-k63ab9888]
+erna: Where should the other king be when your pawn arrives? How many steps until then?
+
+[erna-k2a313920]
+erna: One step or two? When your pawn reaches the 6th rank, the other king should be in the corner.
+
+[erna-kd03400fc]
+erna: Now the timing is right. Your king stays put, the pawn walks on step by step.
+
+[erna-k359b5339]
+erna: Your pawn has arrived. If the other side captures, recapture. Then your last pawn runs through.
+
+[erna-k275b2bb9]
+erna: Where will the other king go next, and can you then take up the right position?
+
+[erna-kc5e0d336]
+erna: Don’t run towards the other king. Keep your distance, from the corner if need be, with an odd number of squares in between.
+
+[erna-k453fd10b]
+erna: Stand exactly opposite with one square in between. Then the white king cannot get at your pawn.
+
+[erna-kb4a4383f]
+erna: The pawns have been traded. Stay in front of the last white pawn and face the king again.
 
 [erna-kdab5d644]
 zeigt: After # the win is gone.
@@ -15957,6 +16125,90 @@ theo: The rook is well placed. Move it back and forth along the 6th rank until t
 [theo-k349ff113]
 theo: The pawn is on the 6th rank and no longer shelters its king. Take the rook far back and give checks from there.
 
+[theo-k140c732b]
+theo: Which pawn can still move at all without being captured?
+
+[theo-kd8084dfb]
+theo: Stop the front pawn: put yours right in front of it. Or bring your king closer.
+
+[theo-k3d4516ea]
+theo: Your pawn now holds both of them. Your king has time: don’t let the other king past.
+
+[theo-kd9973090]
+theo: Now only one pawn matters. Capture it, or put your king in front of it.
+
+[theo-k61d4e8b0]
+theo: What colour is the corner square where the pawn arrives? Can the bishop reach it?
+
+[theo-k44dc0a5d]
+theo: Run to the corner where the pawn wants to promote. This bishop cannot chase you out of there.
+
+[theo-ke2acdc70]
+theo: You made it in time. Stay in the corner and only move between it and the squares next to it.
+
+[theo-k070125f4]
+theo: The pawn is right in front of you. Capture it if nothing protects it. Otherwise stay in the corner; at worst it is stalemate.
+
+[theo-kf454e7eb]
+theo: Who arrives first? And which squares will your new queen reach from there?
+
+[theo-k61f79c06]
+theo: First bring up your second pawn. Together they get through.
+
+[theo-kab8ea0ee]
+theo: Don’t capture, push. From the corner your new queen hits the square where the other pawn wants to promote.
+
+[theo-k60d826df]
+theo: Your pawn has a clear path. Run and don’t look back.
+
+[theo-kce09c07f]
+theo: If one of your pawns is captured, which file does that open?
+
+[theo-k387c6b35]
+theo: Sacrifice the middle pawn. However it is captured, a path opens next to it.
+
+[theo-k8d18a292]
+theo: See which side captured. On the other side, the next pawn goes forward now.
+
+[theo-kf19d9319]
+theo: One pawn has a clear path. Go, the other king is too far away.
+
+[theo-keecb01e7]
+theo: How many squares are between the kings, and whose turn is it?
+
+[theo-k702f810e]
+theo: Count the squares between the kings. After your move the number should be odd, on the same file or offset to the side.
+
+[theo-k2d31682d]
+theo: Face the other king with one square in between. It has to give way, and you go past on the free side.
+
+[theo-ka3ff80f5]
+theo: You are past. Take the pawn, then bring your own home.
+
+[theo-k061e0822]
+theo: Where should the other king be when your pawn arrives? How many steps until then?
+
+[theo-k92424ede]
+theo: One step or two? When your pawn reaches the 6th rank, the other king should be in the corner.
+
+[theo-kcf763c6e]
+theo: Now the timing is right. Your king stays put, the pawn walks on step by step.
+
+[theo-kdc4787eb]
+theo: Your pawn has arrived. If the other side captures, recapture. Then your last pawn runs through.
+
+[theo-kd7a6bfd7]
+theo: Where will the other king go next, and can you then take up the right position?
+
+[theo-k6709e904]
+theo: Don’t run towards the other king. Keep your distance, from the corner if need be, with an odd number of squares in between.
+
+[theo-k756c9e6d]
+theo: Stand exactly opposite with one square in between. Then the white king cannot get at your pawn.
+
+[theo-ke9cb3ae9]
+theo: The pawns have been traded. Stay in front of the last white pawn and face the king again.
+
 [theo-kb0b0cc9e]
 zeigt: After # the win is gone.
 theo: That throws the win away.
@@ -18712,6 +18964,90 @@ fridolin: The rook is well placed. Move it back and forth along the 6th rank unt
 [fridolin-k7e5a3e4a]
 fridolin: The pawn is on the 6th rank and no longer shelters its king. Take the rook far back and give checks from there.
 
+[fridolin-k1556ef34]
+fridolin: Which pawn can still move at all without being captured?
+
+[fridolin-kb39789ea]
+fridolin: Stop the front pawn: put yours right in front of it. Or bring your king closer.
+
+[fridolin-k046274d5]
+fridolin: Your pawn now holds both of them. Your king has time: don’t let the other king past.
+
+[fridolin-kd2e80545]
+fridolin: Now only one pawn matters. Capture it, or put your king in front of it.
+
+[fridolin-k0d0dcf4d]
+fridolin: What colour is the corner square where the pawn arrives? Can the bishop reach it?
+
+[fridolin-kd30ec460]
+fridolin: Run to the corner where the pawn wants to promote. This bishop cannot chase you out of there.
+
+[fridolin-kec542a4b]
+fridolin: You made it in time. Stay in the corner and only move between it and the squares next to it.
+
+[fridolin-k143fe445]
+fridolin: The pawn is right in front of you. Capture it if nothing protects it. Otherwise stay in the corner; at worst it is stalemate.
+
+[fridolin-kfd6f1b84]
+fridolin: Who arrives first? And which squares will your new queen reach from there?
+
+[fridolin-keaa7905b]
+fridolin: First bring up your second pawn. Together they get through.
+
+[fridolin-k2129bec1]
+fridolin: Don’t capture, push. From the corner your new queen hits the square where the other pawn wants to promote.
+
+[fridolin-k34760a5c]
+fridolin: Your pawn has a clear path. Run and don’t look back.
+
+[fridolin-k18d38894]
+fridolin: If one of your pawns is captured, which file does that open?
+
+[fridolin-k359bab5c]
+fridolin: Sacrifice the middle pawn. However it is captured, a path opens next to it.
+
+[fridolin-k92cf74c7]
+fridolin: See which side captured. On the other side, the next pawn goes forward now.
+
+[fridolin-kdc919eae]
+fridolin: One pawn has a clear path. Go, the other king is too far away.
+
+[fridolin-k9c50960e]
+fridolin: How many squares are between the kings, and whose turn is it?
+
+[fridolin-k44506e4d]
+fridolin: Count the squares between the kings. After your move the number should be odd, on the same file or offset to the side.
+
+[fridolin-kcb927a58]
+fridolin: Face the other king with one square in between. It has to give way, and you go past on the free side.
+
+[fridolin-kd1206322]
+fridolin: You are past. Take the pawn, then bring your own home.
+
+[fridolin-k0aa30627]
+fridolin: Where should the other king be when your pawn arrives? How many steps until then?
+
+[fridolin-k5943e917]
+fridolin: One step or two? When your pawn reaches the 6th rank, the other king should be in the corner.
+
+[fridolin-k6ba727bb]
+fridolin: Now the timing is right. Your king stays put, the pawn walks on step by step.
+
+[fridolin-k517fb192]
+fridolin: Your pawn has arrived. If the other side captures, recapture. Then your last pawn runs through.
+
+[fridolin-ka73a70fa]
+fridolin: Where will the other king go next, and can you then take up the right position?
+
+[fridolin-kb4db2441]
+fridolin: Don’t run towards the other king. Keep your distance, from the corner if need be, with an odd number of squares in between.
+
+[fridolin-ke18deb60]
+fridolin: Stand exactly opposite with one square in between. Then the white king cannot get at your pawn.
+
+[fridolin-kfe1c9d4c]
+fridolin: The pawns have been traded. Stay in front of the last white pawn and face the king again.
+
 [fridolin-k787449ed]
 zeigt: After # the win is gone.
 fridolin: That throws the win away.
@@ -21466,6 +21802,90 @@ irina: The rook is well placed. Move it back and forth along the 6th rank until 
 
 [irina-k638880f2]
 irina: The pawn is on the 6th rank and no longer shelters its king. Take the rook far back and give checks from there.
+
+[irina-kb669e9cc]
+irina: Which pawn can still move at all without being captured?
+
+[irina-kb5e9e192]
+irina: Stop the front pawn: put yours right in front of it. Or bring your king closer.
+
+[irina-kc85178cd]
+irina: Your pawn now holds both of them. Your king has time: don’t let the other king past.
+
+[irina-kb4a6acad]
+irina: Now only one pawn matters. Capture it, or put your king in front of it.
+
+[irina-kabf39da5]
+irina: What colour is the corner square where the pawn arrives? Can the bishop reach it?
+
+[irina-k878f8e38]
+irina: Run to the corner where the pawn wants to promote. This bishop cannot chase you out of there.
+
+[irina-k91b1d2f3]
+irina: You made it in time. Stay in the corner and only move between it and the squares next to it.
+
+[irina-k1701819d]
+irina: The pawn is right in front of you. Capture it if nothing protects it. Otherwise stay in the corner; at worst it is stalemate.
+
+[irina-k65913a2c]
+irina: Who arrives first? And which squares will your new queen reach from there?
+
+[irina-k63da18b3]
+irina: First bring up your second pawn. Together they get through.
+
+[irina-k3a5272a9]
+irina: Don’t capture, push. From the corner your new queen hits the square where the other pawn wants to promote.
+
+[irina-k29bdb894]
+irina: Your pawn has a clear path. Run and don’t look back.
+
+[irina-kd7b2915c]
+irina: If one of your pawns is captured, which file does that open?
+
+[irina-kd1e6b434]
+irina: Sacrifice the middle pawn. However it is captured, a path opens next to it.
+
+[irina-k287f605f]
+irina: See which side captured. On the other side, the next pawn goes forward now.
+
+[irina-k0c164ca6]
+irina: One pawn has a clear path. Go, the other king is too far away.
+
+[irina-k69116376]
+irina: How many squares are between the kings, and whose turn is it?
+
+[irina-k23e54b95]
+irina: Count the squares between the kings. After your move the number should be odd, on the same file or offset to the side.
+
+[irina-kaf5ffb10]
+irina: Face the other king with one square in between. It has to give way, and you go past on the free side.
+
+[irina-k5530d9ea]
+irina: You are past. Take the pawn, then bring your own home.
+
+[irina-k563a4a8f]
+irina: Where should the other king be when your pawn arrives? How many steps until then?
+
+[irina-k7202b62f]
+irina: One step or two? When your pawn reaches the 6th rank, the other king should be in the corner.
+
+[irina-k17c88d83]
+irina: Now the timing is right. Your king stays put, the pawn walks on step by step.
+
+[irina-k27f6dada]
+irina: Your pawn has arrived. If the other side captures, recapture. Then your last pawn runs through.
+
+[irina-kd2b20322]
+irina: Where will the other king go next, and can you then take up the right position?
+
+[irina-kf8b39159]
+irina: Don’t run towards the other king. Keep your distance, from the corner if need be, with an odd number of squares in between.
+
+[irina-k1461a008]
+irina: Stand exactly opposite with one square in between. Then the white king cannot get at your pawn.
+
+[irina-ka44e4ad4]
+irina: The pawns have been traded. Stay in front of the last white pawn and face the king again.
 
 [irina-kc179fbd5]
 zeigt: After # the win is gone.

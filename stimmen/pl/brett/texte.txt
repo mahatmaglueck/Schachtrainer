@@ -10447,6 +10447,90 @@ gustav: Wieża stoi dobrze. Chodź nią tam i z powrotem po 6. linii, aż pionek
 [gustav-k6c0db84c]
 gustav: Pionek stoi na 6. linii i nie osłania już króla przed szachami. Odejdź wieżą daleko do tyłu i stamtąd szachuj.
 
+[gustav-kec2aac49]
+gustav: Który pionek może jeszcze iść i nie zostać zbity?
+
+[gustav-k9439254b]
+gustav: Zatrzymaj przedniego pionka: postaw swojego tuż przed nim. Albo podejdź królem.
+
+[gustav-kcbc25f6d]
+gustav: Twój pionek trzyma teraz oba. Twój król ma czas: nie przepuść drugiego króla.
+
+[gustav-k12c83aa2]
+gustav: Teraz decyduje już jeden pionek. Zbij go albo stań przed nim królem.
+
+[gustav-ka9abb9e2]
+gustav: Jakiego koloru jest narożne pole, na które dojdzie pionek? Czy goniec je atakuje?
+
+[gustav-kb98fd68d]
+gustav: Biegnij do rogu, w którym pionek chce się przemienić. Stamtąd ten goniec cię nie wygoni.
+
+[gustav-k881b4d02]
+gustav: Król zdążył. Zostań w rogu i chodź tylko między nim a sąsiednimi polami.
+
+[gustav-kd97ad2be]
+gustav: Pionek stoi tuż przed tobą. Zbij go, jeśli nikt go nie broni. Inaczej zostań w rogu, w najgorszym razie będzie pat.
+
+[gustav-kb16881df]
+gustav: Kto dojdzie pierwszy? I jakie pola zaatakuje stamtąd twój nowy hetman?
+
+[gustav-kcc55a96c]
+gustav: Najpierw podciągnij drugiego pionka. We dwójkę przejdą.
+
+[gustav-k87eaa1a5]
+gustav: Nie bij, tylko idź naprzód. Z rogu twój nowy hetman zaatakuje pole, na którym chce się przemienić drugi pionek.
+
+[gustav-k1381ca06]
+gustav: Twój pionek ma wolną drogę. Biegnij i nie oglądaj się.
+
+[gustav-k7971be51]
+gustav: Jeśli zostanie zbity jeden z twoich pionków, która linia się otworzy?
+
+[gustav-ke8ab59c1]
+gustav: Poświęć środkowego pionka. Jakkolwiek zostanie zbity, obok otworzy się droga.
+
+[gustav-kd45db3b3]
+gustav: Zobacz, z której strony bito. Po drugiej stronie rusza teraz następny pionek.
+
+[gustav-kedf3f1b9]
+gustav: Jeden pionek ma wolną drogę. Ruszaj, drugi król jest za daleko.
+
+[gustav-k7e752dbc]
+gustav: Ile pól dzieli królów i czyj jest ruch?
+
+[gustav-kdcb397cb]
+gustav: Policz pola między królami. Po twoim ruchu liczba ma być nieparzysta, na tej samej linii lub z przesunięciem w bok.
+
+[gustav-k3371f638]
+gustav: Stań naprzeciw, z jednym polem między wami. Drugi król musi ustąpić, a ty przejdziesz wolną stroną.
+
+[gustav-kd32626b5]
+gustav: Droga wolna. Zabierz pionka, a potem doprowadź swojego do celu.
+
+[gustav-k323e49fd]
+gustav: Gdzie ma stać drugi król, gdy dojdzie twój pionek? Ile kroków do tego czasu?
+
+[gustav-kee23fecc]
+gustav: Jeden krok czy dwa? Gdy pionek dojdzie do 6. linii, drugi król ma stać akurat w rogu.
+
+[gustav-k71dee389]
+gustav: Teraz rytm się zgadza. Król stoi, a pionek idzie krok za krokiem.
+
+[gustav-k3b60a39d]
+gustav: Pionek jest na miejscu. Jeśli przeciwnik bije, odbij. Potem twój ostatni pionek przejdzie do końca.
+
+[gustav-k2945d1ed]
+gustav: Dokąd pójdzie teraz drugi król i czy zdołasz wtedy dobrze stanąć?
+
+[gustav-kaef10b11]
+gustav: Nie biegnij na drugiego króla. Trzymaj odległość, w razie potrzeby z rogu, tak by dzieliła was nieparzysta liczba pól.
+
+[gustav-k7c344976]
+gustav: Stań dokładnie naprzeciw, z jednym polem między wami. Wtedy biały król nie dobierze się do twojego pionka.
+
+[gustav-kfc5d7567]
+gustav: Pionki zostały wymienione. Zostań przed ostatnim białym pionkiem i znów stań naprzeciw króla.
+
 [gustav-k544caf81]
 zeigt: Po # wygrana przepada.
 gustav: W ten sposób wygrana przepada.
@@ -13204,6 +13288,90 @@ erna: Wieża stoi dobrze. Chodź nią tam i z powrotem po 6. linii, aż pionek r
 
 [erna-k2e4be4de]
 erna: Pionek stoi na 6. linii i nie osłania już króla przed szachami. Odejdź wieżą daleko do tyłu i stamtąd szachuj.
+
+[erna-k358bcc9b]
+erna: Który pionek może jeszcze iść i nie zostać zbity?
+
+[erna-k5e262b81]
+erna: Zatrzymaj przedniego pionka: postaw swojego tuż przed nim. Albo podejdź królem.
+
+[erna-k0cb0acb7]
+erna: Twój pionek trzyma teraz oba. Twój król ma czas: nie przepuść drugiego króla.
+
+[erna-ke4036d38]
+erna: Teraz decyduje już jeden pionek. Zbij go albo stań przed nim królem.
+
+[erna-kb9e99750]
+erna: Jakiego koloru jest narożne pole, na które dojdzie pionek? Czy goniec je atakuje?
+
+[erna-kb0a53c43]
+erna: Biegnij do rogu, w którym pionek chce się przemienić. Stamtąd ten goniec cię nie wygoni.
+
+[erna-kd8e1afe8]
+erna: Król zdążył. Zostań w rogu i chodź tylko między nim a sąsiednimi polami.
+
+[erna-k685cb1c0]
+erna: Pionek stoi tuż przed tobą. Zbij go, jeśli nikt go nie broni. Inaczej zostań w rogu, w najgorszym razie będzie pat.
+
+[erna-k46e863c5]
+erna: Kto dojdzie pierwszy? I jakie pola zaatakuje stamtąd twój nowy hetman?
+
+[erna-k77dabd1a]
+erna: Najpierw podciągnij drugiego pionka. We dwójkę przejdą.
+
+[erna-k92360e4f]
+erna: Nie bij, tylko idź naprzód. Z rogu twój nowy hetman zaatakuje pole, na którym chce się przemienić drugi pionek.
+
+[erna-kef36eb50]
+erna: Twój pionek ma wolną drogę. Biegnij i nie oglądaj się.
+
+[erna-k78a61bbb]
+erna: Jeśli zostanie zbity jeden z twoich pionków, która linia się otworzy?
+
+[erna-k256af1e7]
+erna: Poświęć środkowego pionka. Jakkolwiek zostanie zbity, obok otworzy się droga.
+
+[erna-kd7f6049d]
+erna: Zobacz, z której strony bito. Po drugiej stronie rusza teraz następny pionek.
+
+[erna-k442ef54f]
+erna: Jeden pionek ma wolną drogę. Ruszaj, drugi król jest za daleko.
+
+[erna-k2f7f0302]
+erna: Ile pól dzieli królów i czyj jest ruch?
+
+[erna-keee5c5f9]
+erna: Policz pola między królami. Po twoim ruchu liczba ma być nieparzysta, na tej samej linii lub z przesunięciem w bok.
+
+[erna-k479e442e]
+erna: Stań naprzeciw, z jednym polem między wami. Drugi król musi ustąpić, a ty przejdziesz wolną stroną.
+
+[erna-kd41919d7]
+erna: Droga wolna. Zabierz pionka, a potem doprowadź swojego do celu.
+
+[erna-ka289b19b]
+erna: Gdzie ma stać drugi król, gdy dojdzie twój pionek? Ile kroków do tego czasu?
+
+[erna-k9890f2be]
+erna: Jeden krok czy dwa? Gdy pionek dojdzie do 6. linii, drugi król ma stać akurat w rogu.
+
+[erna-k89d4d0cb]
+erna: Teraz rytm się zgadza. Król stoi, a pionek idzie krok za krokiem.
+
+[erna-k007e6ec3]
+erna: Pionek jest na miejscu. Jeśli przeciwnik bije, odbij. Potem twój ostatni pionek przejdzie do końca.
+
+[erna-k5d15edbf]
+erna: Dokąd pójdzie teraz drugi król i czy zdołasz wtedy dobrze stanąć?
+
+[erna-k1854faf3]
+erna: Nie biegnij na drugiego króla. Trzymaj odległość, w razie potrzeby z rogu, tak by dzieliła was nieparzysta liczba pól.
+
+[erna-k3593a25c]
+erna: Stań dokładnie naprzeciw, z jednym polem między wami. Wtedy biały król nie dobierze się do twojego pionka.
+
+[erna-k34187ae5]
+erna: Pionki zostały wymienione. Zostań przed ostatnim białym pionkiem i znów stań naprzeciw króla.
 
 [erna-ke6faec03]
 zeigt: Po # wygrana przepada.
@@ -15963,6 +16131,90 @@ theo: Wieża stoi dobrze. Chodź nią tam i z powrotem po 6. linii, aż pionek r
 [theo-k8e818df4]
 theo: Pionek stoi na 6. linii i nie osłania już króla przed szachami. Odejdź wieżą daleko do tyłu i stamtąd szachuj.
 
+[theo-k746add11]
+theo: Który pionek może jeszcze iść i nie zostać zbity?
+
+[theo-k1d3677d3]
+theo: Zatrzymaj przedniego pionka: postaw swojego tuż przed nim. Albo podejdź królem.
+
+[theo-k4839e615]
+theo: Twój pionek trzyma teraz oba. Twój król ma czas: nie przepuść drugiego króla.
+
+[theo-k00b69f4a]
+theo: Teraz decyduje już jeden pionek. Zbij go albo stań przed nim królem.
+
+[theo-k4659b88a]
+theo: Jakiego koloru jest narożne pole, na które dojdzie pionek? Czy goniec je atakuje?
+
+[theo-k173035c5]
+theo: Biegnij do rogu, w którym pionek chce się przemienić. Stamtąd ten goniec cię nie wygoni.
+
+[theo-kcd4acd8a]
+theo: Król zdążył. Zostań w rogu i chodź tylko między nim a sąsiednimi polami.
+
+[theo-kd3a9fa86]
+theo: Pionek stoi tuż przed tobą. Zbij go, jeśli nikt go nie broni. Inaczej zostań w rogu, w najgorszym razie będzie pat.
+
+[theo-k546f7c57]
+theo: Kto dojdzie pierwszy? I jakie pola zaatakuje stamtąd twój nowy hetman?
+
+[theo-k6ddc7224]
+theo: Najpierw podciągnij drugiego pionka. We dwójkę przejdą.
+
+[theo-k11644bfd]
+theo: Nie bij, tylko idź naprzód. Z rogu twój nowy hetman zaatakuje pole, na którym chce się przemienić drugi pionek.
+
+[theo-kb7e21c1e]
+theo: Twój pionek ma wolną drogę. Biegnij i nie oglądaj się.
+
+[theo-k29e99ad9]
+theo: Jeśli zostanie zbity jeden z twoich pionków, która linia się otworzy?
+
+[theo-kd660f899]
+theo: Poświęć środkowego pionka. Jakkolwiek zostanie zbity, obok otworzy się droga.
+
+[theo-kacda2cbb]
+theo: Zobacz, z której strony bito. Po drugiej stronie rusza teraz następny pionek.
+
+[theo-k97e64bc1]
+theo: Jeden pionek ma wolną drogę. Ruszaj, drugi król jest za daleko.
+
+[theo-k91138994]
+theo: Ile pól dzieli królów i czyj jest ruch?
+
+[theo-kdf084863]
+theo: Policz pola między królami. Po twoim ruchu liczba ma być nieparzysta, na tej samej linii lub z przesunięciem w bok.
+
+[theo-k3b149500]
+theo: Stań naprzeciw, z jednym polem między wami. Drugi król musi ustąpić, a ty przejdziesz wolną stroną.
+
+[theo-kd3e8202d]
+theo: Droga wolna. Zabierz pionka, a potem doprowadź swojego do celu.
+
+[theo-kf6c06565]
+theo: Gdzie ma stać drugi król, gdy dojdzie twój pionek? Ile kroków do tego czasu?
+
+[theo-k9e1f6474]
+theo: Jeden krok czy dwa? Gdy pionek dojdzie do 6. linii, drugi król ma stać akurat w rogu.
+
+[theo-kfc100a91]
+theo: Teraz rytm się zgadza. Król stoi, a pionek idzie krok za krokiem.
+
+[theo-k1f9769d5]
+theo: Pionek jest na miejscu. Jeśli przeciwnik bije, odbij. Potem twój ostatni pionek przejdzie do końca.
+
+[theo-kfdf0b2b5]
+theo: Dokąd pójdzie teraz drugi król i czy zdołasz wtedy dobrze stanąć?
+
+[theo-kcf51f7e9]
+theo: Nie biegnij na drugiego króla. Trzymaj odległość, w razie potrzeby z rogu, tak by dzieliła was nieparzysta liczba pól.
+
+[theo-k581c44fe]
+theo: Stań dokładnie naprzeciw, z jednym polem między wami. Wtedy biały król nie dobierze się do twojego pionka.
+
+[theo-k5c0fb65f]
+theo: Pionki zostały wymienione. Zostań przed ostatnim białym pionkiem i znów stań naprzeciw króla.
+
 [theo-k758a6909]
 zeigt: Po # wygrana przepada.
 theo: W ten sposób wygrana przepada.
@@ -18721,6 +18973,90 @@ fridolin: Wieża stoi dobrze. Chodź nią tam i z powrotem po 6. linii, aż pion
 [fridolin-k043525f7]
 fridolin: Pionek stoi na 6. linii i nie osłania już króla przed szachami. Odejdź wieżą daleko do tyłu i stamtąd szachuj.
 
+[fridolin-k4924940e]
+fridolin: Który pionek może jeszcze iść i nie zostać zbity?
+
+[fridolin-kf9b566ec]
+fridolin: Zatrzymaj przedniego pionka: postaw swojego tuż przed nim. Albo podejdź królem.
+
+[fridolin-k8261f244]
+fridolin: Twój pionek trzyma teraz oba. Twój król ma czas: nie przepuść drugiego króla.
+
+[fridolin-ke527facb]
+fridolin: Teraz decyduje już jeden pionek. Zbij go albo stań przed nim królem.
+
+[fridolin-k1d89c387]
+fridolin: Jakiego koloru jest narożne pole, na które dojdzie pionek? Czy goniec je atakuje?
+
+[fridolin-k77aa54f8]
+fridolin: Biegnij do rogu, w którym pionek chce się przemienić. Stamtąd ten goniec cię nie wygoni.
+
+[fridolin-k3c876b01]
+fridolin: Król zdążył. Zostań w rogu i chodź tylko między nim a sąsiednimi polami.
+
+[fridolin-k35c20d85]
+fridolin: Pionek stoi tuż przed tobą. Zbij go, jeśli nikt go nie broni. Inaczej zostań w rogu, w najgorszym razie będzie pat.
+
+[fridolin-kd4c02438]
+fridolin: Kto dojdzie pierwszy? I jakie pola zaatakuje stamtąd twój nowy hetman?
+
+[fridolin-k579b2b91]
+fridolin: Najpierw podciągnij drugiego pionka. We dwójkę przejdą.
+
+[fridolin-k8263a6ec]
+fridolin: Nie bij, tylko idź naprzód. Z rogu twój nowy hetman zaatakuje pole, na którym chce się przemienić drugi pionek.
+
+[fridolin-kf443fd73]
+fridolin: Twój pionek ma wolną drogę. Biegnij i nie oglądaj się.
+
+[fridolin-k2485b40c]
+fridolin: Jeśli zostanie zbity jeden z twoich pionków, która linia się otworzy?
+
+[fridolin-k7b8e1f32]
+fridolin: Poświęć środkowego pionka. Jakkolwiek zostanie zbity, obok otworzy się droga.
+
+[fridolin-kaed01286]
+fridolin: Zobacz, z której strony bito. Po drugiej stronie rusza teraz następny pionek.
+
+[fridolin-k0145ab6e]
+fridolin: Jeden pionek ma wolną drogę. Ruszaj, drugi król jest za daleko.
+
+[fridolin-kf99bfb47]
+fridolin: Ile pól dzieli królów i czyj jest ruch?
+
+[fridolin-k1d2f147a]
+fridolin: Policz pola między królami. Po twoim ruchu liczba ma być nieparzysta, na tej samej linii lub z przesunięciem w bok.
+
+[fridolin-k7984b9fb]
+fridolin: Stań naprzeciw, z jednym polem między wami. Drugi król musi ustąpić, a ty przejdziesz wolną stroną.
+
+[fridolin-ked647f96]
+fridolin: Droga wolna. Zabierz pionka, a potem doprowadź swojego do celu.
+
+[fridolin-kcddf98ce]
+fridolin: Gdzie ma stać drugi król, gdy dojdzie twój pionek? Ile kroków do tego czasu?
+
+[fridolin-k7d2658f1]
+fridolin: Jeden krok czy dwa? Gdy pionek dojdzie do 6. linii, drugi król ma stać akurat w rogu.
+
+[fridolin-k05f8a370]
+fridolin: Teraz rytm się zgadza. Król stoi, a pionek idzie krok za krokiem.
+
+[fridolin-k49251df6]
+fridolin: Pionek jest na miejscu. Jeśli przeciwnik bije, odbij. Potem twój ostatni pionek przejdzie do końca.
+
+[fridolin-k2a61af7c]
+fridolin: Dokąd pójdzie teraz drugi król i czy zdołasz wtedy dobrze stanąć?
+
+[fridolin-k79d5741a]
+fridolin: Nie biegnij na drugiego króla. Trzymaj odległość, w razie potrzeby z rogu, tak by dzieliła was nieparzysta liczba pól.
+
+[fridolin-k9c14e8d5]
+fridolin: Stań dokładnie naprzeciw, z jednym polem między wami. Wtedy biały król nie dobierze się do twojego pionka.
+
+[fridolin-k5e85c672]
+fridolin: Pionki zostały wymienione. Zostań przed ostatnim białym pionkiem i znów stań naprzeciw króla.
+
 [fridolin-k8e3eedc6]
 zeigt: Po # wygrana przepada.
 fridolin: W ten sposób wygrana przepada.
@@ -21478,6 +21814,90 @@ irina: Wieża stoi dobrze. Chodź nią tam i z powrotem po 6. linii, aż pionek 
 
 [irina-k0747039f]
 irina: Pionek stoi na 6. linii i nie osłania już króla przed szachami. Odejdź wieżą daleko do tyłu i stamtąd szachuj.
+
+[irina-k277df1d6]
+irina: Który pionek może jeszcze iść i nie zostać zbity?
+
+[irina-k7d24bad4]
+irina: Zatrzymaj przedniego pionka: postaw swojego tuż przed nim. Albo podejdź królem.
+
+[irina-k0d5d9dac]
+irina: Twój pionek trzyma teraz oba. Twój król ma czas: nie przepuść drugiego króla.
+
+[irina-k2a2a4d93]
+irina: Teraz decyduje już jeden pionek. Zbij go albo stań przed nim królem.
+
+[irina-k9b267b4f]
+irina: Jakiego koloru jest narożne pole, na które dojdzie pionek? Czy goniec je atakuje?
+
+[irina-k53655290]
+irina: Biegnij do rogu, w którym pionek chce się przemienić. Stamtąd ten goniec cię nie wygoni.
+
+[irina-k289b5889]
+irina: Król zdążył. Zostań w rogu i chodź tylko między nim a sąsiednimi polami.
+
+[irina-kba39fd8d]
+irina: Pionek stoi tuż przed tobą. Zbij go, jeśli nikt go nie broni. Inaczej zostań w rogu, w najgorszym razie będzie pat.
+
+[irina-k10e11330]
+irina: Kto dojdzie pierwszy? I jakie pola zaatakuje stamtąd twój nowy hetman?
+
+[irina-k9b841289]
+irina: Najpierw podciągnij drugiego pionka. We dwójkę przejdą.
+
+[irina-k10fc1704]
+irina: Nie bij, tylko idź naprzód. Z rogu twój nowy hetman zaatakuje pole, na którym chce się przemienić drugi pionek.
+
+[irina-ke7a4e0eb]
+irina: Twój pionek ma wolną drogę. Biegnij i nie oglądaj się.
+
+[irina-k54b632b4]
+irina: Jeśli zostanie zbity jeden z twoich pionków, która linia się otworzy?
+
+[irina-k80d9e00a]
+irina: Poświęć środkowego pionka. Jakkolwiek zostanie zbity, obok otworzy się droga.
+
+[irina-k398bdd6e]
+irina: Zobacz, z której strony bito. Po drugiej stronie rusza teraz następny pionek.
+
+[irina-k33249bf6]
+irina: Jeden pionek ma wolną drogę. Ruszaj, drugi król jest za daleko.
+
+[irina-k1a2cc0ff]
+irina: Ile pól dzieli królów i czyj jest ruch?
+
+[irina-k2f1f1152]
+irina: Policz pola między królami. Po twoim ruchu liczba ma być nieparzysta, na tej samej linii lub z przesunięciem w bok.
+
+[irina-kf69032a3]
+irina: Stań naprzeciw, z jednym polem między wami. Drugi król musi ustąpić, a ty przejdziesz wolną stroną.
+
+[irina-k765d252e]
+irina: Droga wolna. Zabierz pionka, a potem doprowadź swojego do celu.
+
+[irina-k21fb5f76]
+irina: Gdzie ma stać drugi król, gdy dojdzie twój pionek? Ile kroków do tego czasu?
+
+[irina-ka3360cd9]
+irina: Jeden krok czy dwa? Gdy pionek dojdzie do 6. linii, drugi król ma stać akurat w rogu.
+
+[irina-k23336318]
+irina: Teraz rytm się zgadza. Król stoi, a pionek idzie krok za krokiem.
+
+[irina-k7fb9668e]
+irina: Pionek jest na miejscu. Jeśli przeciwnik bije, odbij. Potem twój ostatni pionek przejdzie do końca.
+
+[irina-k8b9f8dc4]
+irina: Dokąd pójdzie teraz drugi król i czy zdołasz wtedy dobrze stanąć?
+
+[irina-k8c7cc972]
+irina: Nie biegnij na drugiego króla. Trzymaj odległość, w razie potrzeby z rogu, tak by dzieliła was nieparzysta liczba pól.
+
+[irina-k1cdf76fd]
+irina: Stań dokładnie naprzeciw, z jednym polem między wami. Wtedy biały król nie dobierze się do twojego pionka.
+
+[irina-k302e21ca]
+irina: Pionki zostały wymienione. Zostań przed ostatnim białym pionkiem i znów stań naprzeciw króla.
 
 [irina-kf2a5f56e]
 zeigt: Po # wygrana przepada.

@@ -15,7 +15,7 @@ use OCP\IDBConnection;
  */
 class Tasks {
 	/** Endspiele wie ENDG in src/app/13-endspiele.js */
-	public const ENDS = ['kqk', 'krk', 'krrk', 'kpk', 'kpkd', 'lucena', 'philidor'];
+	public const ENDS = ['kqk', 'krk', 'krrk', 'kpk', 'kpkd', 'lucena', 'philidor', 'zwei', 'ecke', 'lauf', 'bruch', 'fern', 'tempo', 'halt'];
 	/** Eröffnungen wie REP und Lernkarten wie data/skills.json, gezählt */
 	public const OPENINGS = 4;
 	public const SKILLS = 48;

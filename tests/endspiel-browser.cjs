@@ -9,7 +9,14 @@ const STEPS=[
  ['kpk','8/8/4k3/8/8/4P3/4K3/8 w',0],['kpk','8/8/4k3/8/4K3/8/4P3/8 w',1],['kpk','4k3/8/4K3/4P3/8/8/8/8 w',2],['kpk','4k3/8/4P3/4K3/8/8/8/8 w',2],
  ['kpkd','4k3/8/8/4P3/3K4/8/8/8 b',0],['kpkd','8/2k5/2P5/2K5/8/8/8/8 b',1],['kpkd','4k3/8/8/4K3/4P3/8/8/8 b',2],
  ['lucena','1K1k4/1P6/8/8/8/8/r7/2R5 w',0],['lucena','1K6/1P2k3/8/8/8/8/r7/3R4 w',1],['lucena','1K6/1P2k3/8/8/3R4/8/r7/8 w',2],['lucena','1K6/1P2k3/8/8/8/8/8/3R4 w',null],
- ['philidor','4k3/8/8/4PK2/8/8/r7/7R b',0],['philidor','4k3/8/r7/4PK2/8/8/8/7R b',1],['philidor','4k3/8/r3P3/5K2/8/8/8/7R b',2]]
+ ['philidor','4k3/8/8/4PK2/8/8/r7/7R b',0],['philidor','4k3/8/r7/4PK2/8/8/8/7R b',1],['philidor','4k3/8/r3P3/5K2/8/8/8/7R b',2],
+ ['zwei','8/p7/8/5k2/P7/5K2/1P6/8 b',0],['zwei','8/8/8/p4k2/P7/6K1/1P6/8 b',1],['zwei','8/8/8/5k2/pP6/6K1/8/8 b',2],
+ ['ecke','8/4k3/8/5K2/8/3B4/7P/8 b',0],['ecke','6k1/8/6K1/8/8/3B4/7P/8 b',1],['ecke','7k/7P/6K1/8/8/3B4/8/8 b',2],
+ ['lauf','8/p5kp/8/1P6/8/1K6/P7/8 w',0],['lauf','8/p5k1/8/PP6/7p/1K6/8/8 w',1],['lauf','8/6k1/Pp6/8/7p/1K6/8/8 w',2],
+ ['bruch','8/ppp4k/8/PPP5/8/8/8/7K w',0],['bruch','8/1pp4k/1p6/P1P5/8/8/8/7K w',1],['bruch','8/2p4k/Ppp5/8/8/8/8/7K w',2],
+ ['fern','4k3/8/8/1p5p/1P5P/8/8/4K3 w',0],['fern','8/8/4k3/1p5p/1P2K2P/8/8/8 w',1],['fern','8/8/8/1p2K1kp/1P5P/8/8/8 w',2],
+ ['tempo','6k1/7p/7K/7P/8/8/6P1/8 w',0],['tempo','7k/7p/7K/7P/8/6P1/8/8 w',1],['tempo','7k/7p/6PK/7P/8/8/8/8 w',2],
+ ['halt','3K4/6k1/5p2/8/4P1P1/8/8/8 b',0],['halt','8/6k1/4Kp2/8/4P1P1/8/8/8 b',1],['halt','8/6k1/4K3/6p1/6P1/8/8/8 b',2]]
 module.exports=async function endgames(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2},pro:true,stgV:1,stg:99,elo:1400,eloN:14}})
  const runs=[[320,568,'light','de'],[390,844,'dark','de'],[1280,800,'light','de'],[390,844,'light','ru']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
@@ -33,7 +40,7 @@ async function one(browser,out,width,height,theme,lang){
   // 2 · Je Endspiel vier verschiedene, regelgerechte Stellungen derselben Farbe
   assert.deepEqual(await p.evaluate(()=>ENDG.filter(e=>{const l=endList(e);return l.length!==4||new Set(l).size!==4||l.some(f=>{const g=new Chess(f);return g.fen()!==f||g.game_over()||g.turn()!==(e.goal==='draw'?'b':'w')||endStep(e.id,g)==null})}).map(e=>e.id)),[])
   // 3 · Zuerst nur die Frage, der Weg bleibt zu und verrät nichts. Kopf in der Sprache des Nutzers.
-  for(const id of ['kqk','krk','krrk','kpk','kpkd','lucena','philidor']){
+  const alle=await p.evaluate(()=>ENDG.map(e=>e.id));assert.equal(alle.length,14);for(const id of alle){
    await go(id);assert.equal(await say(),await T('end.'+id+'.q'));assert.equal(await p.locator('.endWay').count(),0,'Der Weg steckt im runden Knopf');assert.equal(await p.evaluate(()=>(endWay(ENDG[EG.i]).match(/aria-current/g)||[]).length),1);await fits()
    if(!de)assert.doesNotMatch(await p.locator('#bdTitle').innerText(),/Dame|König|Turm|Bauer|Zug|Stellung/)
   }

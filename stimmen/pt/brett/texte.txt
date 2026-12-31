@@ -10447,6 +10447,90 @@ gustav: A torre está bem. Mova-a de um lado para outro na 6ª fileira até o pe
 [gustav-k8cb1f964]
 gustav: O peão está na 6ª fileira e não protege mais o rei dos xeques. Leve a torre bem para trás e dê xeques de lá.
 
+[gustav-k1c87c1a8]
+gustav: Que peão ainda consegue avançar sem ser capturado?
+
+[gustav-k07272ae6]
+gustav: Pare o peão da frente: ponha o seu bem diante dele. Ou aproxime seu rei.
+
+[gustav-kea9aeeaa]
+gustav: Agora seu peão segura os dois. Seu rei tem tempo: não deixe o outro rei passar.
+
+[gustav-k2be80cba]
+gustav: Agora só um peão decide. Capture-o ou ponha seu rei na frente dele.
+
+[gustav-kdc761a62]
+gustav: De que cor é a casa do canto aonde o peão chega? O bispo alcança essa casa?
+
+[gustav-kba96ff79]
+gustav: Corra para o canto onde o peão quer ser promovido. Dali esse bispo não consegue expulsar você.
+
+[gustav-k8f07a7b4]
+gustav: Você chegou a tempo. Fique no canto e só vá e volte entre ele e as casas ao lado.
+
+[gustav-k710ff1ef]
+gustav: O peão está bem na sua frente. Capture-o se ninguém o defender. Senão, fique no canto: no pior caso, será afogado.
+
+[gustav-kd05bd86b]
+gustav: Quem chega primeiro? E que casas sua nova dama alcança dali?
+
+[gustav-kcc7d7d28]
+gustav: Primeiro traga seu segundo peão. Juntos, eles passam.
+
+[gustav-kc3201df9]
+gustav: Não capture, avance. Do canto, sua nova dama ataca a casa onde o outro quer ser promovido.
+
+[gustav-k0c6f9746]
+gustav: Seu peão tem o caminho livre. Corra e não olhe para trás.
+
+[gustav-k9dab2789]
+gustav: Se um dos seus peões for capturado, que coluna fica livre?
+
+[gustav-ke4be1358]
+gustav: Sacrifique o peão do meio. Seja qual for a captura, um caminho se abre ao lado.
+
+[gustav-k07999e98]
+gustav: Veja de que lado veio a captura. Do outro lado, o próximo peão avança agora.
+
+[gustav-k11e23391]
+gustav: Um peão tem o caminho livre. Vá, o outro rei está longe demais.
+
+[gustav-ke79cf8f5]
+gustav: Quantas casas há entre os reis, e de quem é a vez?
+
+[gustav-k0417a6fd]
+gustav: Conte as casas entre os reis. Depois do seu lance, o número deve ser ímpar, na mesma coluna ou deslocado para o lado.
+
+[gustav-kd04cb259]
+gustav: Fique de frente, com uma casa no meio. O outro rei tem de sair, e você passa pelo lado livre.
+
+[gustav-k2fe63ea3]
+gustav: Você passou. Capture o peão e depois leve o seu até o fim.
+
+[gustav-kcfaecc20]
+gustav: Onde o outro rei deve estar quando seu peão chegar? Quantos passos faltam?
+
+[gustav-k07508f47]
+gustav: Um passo ou dois? Quando seu peão chegar à 6ª fileira, o outro rei deve estar no canto.
+
+[gustav-k687363fd]
+gustav: Agora o ritmo está certo. Seu rei fica parado, e o peão avança passo a passo.
+
+[gustav-k2eee79b8]
+gustav: Seu peão chegou. Se o outro capturar, recapture. Depois, seu último peão corre até o fim.
+
+[gustav-kc93be019]
+gustav: Aonde o outro rei vai em seguida, e você conseguirá se colocar bem?
+
+[gustav-k27ed236b]
+gustav: Não corra na direção do outro rei. Mantenha distância, do canto se for preciso, com um número ímpar de casas no meio.
+
+[gustav-k8d794f3a]
+gustav: Fique bem de frente, com uma casa no meio. Assim o rei branco não chega ao seu peão.
+
+[gustav-kc246086a]
+gustav: Os peões foram trocados. Fique na frente do último peão branco e volte a encarar o rei.
+
 [gustav-k36122d1f]
 zeigt: Depois de #, a vitória escapou.
 gustav: Assim perde-se a vitória.
@@ -13204,6 +13288,90 @@ erna: A torre está bem. Mova-a de um lado para outro na 6ª fileira até o peã
 
 [erna-k9927c26e]
 erna: O peão está na 6ª fileira e não protege mais o rei dos xeques. Leve a torre bem para trás e dê xeques de lá.
+
+[erna-kbd7ab72a]
+erna: Que peão ainda consegue avançar sem ser capturado?
+
+[erna-kec8ee420]
+erna: Pare o peão da frente: ponha o seu bem diante dele. Ou aproxime seu rei.
+
+[erna-kffbe40b4]
+erna: Agora seu peão segura os dois. Seu rei tem tempo: não deixe o outro rei passar.
+
+[erna-k11ef7264]
+erna: Agora só um peão decide. Capture-o ou ponha seu rei na frente dele.
+
+[erna-k376ffeb0]
+erna: De que cor é a casa do canto aonde o peão chega? O bispo alcança essa casa?
+
+[erna-k696e73db]
+erna: Corra para o canto onde o peão quer ser promovido. Dali esse bispo não consegue expulsar você.
+
+[erna-k2bd2dba2]
+erna: Você chegou a tempo. Fique no canto e só vá e volte entre ele e as casas ao lado.
+
+[erna-k5ec79add]
+erna: O peão está bem na sua frente. Capture-o se ninguém o defender. Senão, fique no canto: no pior caso, será afogado.
+
+[erna-k0f5c02fd]
+erna: Quem chega primeiro? E que casas sua nova dama alcança dali?
+
+[erna-k9a34b6ae]
+erna: Primeiro traga seu segundo peão. Juntos, eles passam.
+
+[erna-k64ff4a0b]
+erna: Não capture, avance. Do canto, sua nova dama ataca a casa onde o outro quer ser promovido.
+
+[erna-k36cda370]
+erna: Seu peão tem o caminho livre. Corra e não olhe para trás.
+
+[erna-k609495d7]
+erna: Se um dos seus peões for capturado, que coluna fica livre?
+
+[erna-kd09879b2]
+erna: Sacrifique o peão do meio. Seja qual for a captura, um caminho se abre ao lado.
+
+[erna-k066f2bbe]
+erna: Veja de que lado veio a captura. Do outro lado, o próximo peão avança agora.
+
+[erna-kc9c72b7f]
+erna: Um peão tem o caminho livre. Vá, o outro rei está longe demais.
+
+[erna-k4388dc5b]
+erna: Quantas casas há entre os reis, e de quem é a vez?
+
+[erna-k3931311b]
+erna: Conte as casas entre os reis. Depois do seu lance, o número deve ser ímpar, na mesma coluna ou deslocado para o lado.
+
+[erna-k323a97db]
+erna: Fique de frente, com uma casa no meio. O outro rei tem de sair, e você passa pelo lado livre.
+
+[erna-k0a642b6d]
+erna: Você passou. Capture o peão e depois leve o seu até o fim.
+
+[erna-k2a783606]
+erna: Onde o outro rei deve estar quando seu peão chegar? Quantos passos faltam?
+
+[erna-k5e93d1dd]
+erna: Um passo ou dois? Quando seu peão chegar à 6ª fileira, o outro rei deve estar no canto.
+
+[erna-k45c1f8b7]
+erna: Agora o ritmo está certo. Seu rei fica parado, e o peão avança passo a passo.
+
+[erna-k6884849e]
+erna: Seu peão chegou. Se o outro capturar, recapture. Depois, seu último peão corre até o fim.
+
+[erna-kd920612b]
+erna: Aonde o outro rei vai em seguida, e você conseguirá se colocar bem?
+
+[erna-k47b75ccd]
+erna: Não corra na direção do outro rei. Mantenha distância, do canto se for preciso, com um número ímpar de casas no meio.
+
+[erna-kfa56f180]
+erna: Fique bem de frente, com uma casa no meio. Assim o rei branco não chega ao seu peão.
+
+[erna-k296272dc]
+erna: Os peões foram trocados. Fique na frente do último peão branco e volte a encarar o rei.
 
 [erna-k62c52e11]
 zeigt: Depois de #, a vitória escapou.
@@ -15963,6 +16131,90 @@ theo: A torre está bem. Mova-a de um lado para outro na 6ª fileira até o peã
 [theo-k4f1a936c]
 theo: O peão está na 6ª fileira e não protege mais o rei dos xeques. Leve a torre bem para trás e dê xeques de lá.
 
+[theo-k98824330]
+theo: Que peão ainda consegue avançar sem ser capturado?
+
+[theo-k3801716e]
+theo: Pare o peão da frente: ponha o seu bem diante dele. Ou aproxime seu rei.
+
+[theo-k2e8d6012]
+theo: Agora seu peão segura os dois. Seu rei tem tempo: não deixe o outro rei passar.
+
+[theo-kde0f3102]
+theo: Agora só um peão decide. Capture-o ou ponha seu rei na frente dele.
+
+[theo-k973c3a0a]
+theo: De que cor é a casa do canto aonde o peão chega? O bispo alcança essa casa?
+
+[theo-k10618a31]
+theo: Corra para o canto onde o peão quer ser promovido. Dali esse bispo não consegue expulsar você.
+
+[theo-kc622274c]
+theo: Você chegou a tempo. Fique no canto e só vá e volte entre ele e as casas ao lado.
+
+[theo-k0da510d7]
+theo: O peão está bem na sua frente. Capture-o se ninguém o defender. Senão, fique no canto: no pior caso, será afogado.
+
+[theo-k6912b263]
+theo: Quem chega primeiro? E que casas sua nova dama alcança dali?
+
+[theo-kd53d06b0]
+theo: Primeiro traga seu segundo peão. Juntos, eles passam.
+
+[theo-k0d2be151]
+theo: Não capture, avance. Do canto, sua nova dama ataca a casa onde o outro quer ser promovido.
+
+[theo-k1e28009e]
+theo: Seu peão tem o caminho livre. Corra e não olhe para trás.
+
+[theo-ke2792ef1]
+theo: Se um dos seus peões for capturado, que coluna fica livre?
+
+[theo-ka9c4b1e0]
+theo: Sacrifique o peão do meio. Seja qual for a captura, um caminho se abre ao lado.
+
+[theo-kfbc63550]
+theo: Veja de que lado veio a captura. Do outro lado, o próximo peão avança agora.
+
+[theo-kb96ffdb9]
+theo: Um peão tem o caminho livre. Vá, o outro rei está longe demais.
+
+[theo-kd93ec9cd]
+theo: Quantas casas há entre os reis, e de quem é a vez?
+
+[theo-kd81d9fa5]
+theo: Conte as casas entre os reis. Depois do seu lance, o número deve ser ímpar, na mesma coluna ou deslocado para o lado.
+
+[theo-kd2cead71]
+theo: Fique de frente, com uma casa no meio. O outro rei tem de sair, e você passa pelo lado livre.
+
+[theo-kbf7a4e7b]
+theo: Você passou. Capture o peão e depois leve o seu até o fim.
+
+[theo-kaeefd9f8]
+theo: Onde o outro rei deve estar quando seu peão chegar? Quantos passos faltam?
+
+[theo-k992c9a9f]
+theo: Um passo ou dois? Quando seu peão chegar à 6ª fileira, o outro rei deve estar no canto.
+
+[theo-k3cf6b705]
+theo: Agora o ritmo está certo. Seu rei fica parado, e o peão avança passo a passo.
+
+[theo-kefb892e0]
+theo: Seu peão chegou. Se o outro capturar, recapture. Depois, seu último peão corre até o fim.
+
+[theo-k4a8ed6c1]
+theo: Aonde o outro rei vai em seguida, e você conseguirá se colocar bem?
+
+[theo-kc089d623]
+theo: Não corra na direção do outro rei. Mantenha distância, do canto se for preciso, com um número ímpar de casas no meio.
+
+[theo-k133fdb42]
+theo: Fique bem de frente, com uma casa no meio. Assim o rei branco não chega ao seu peão.
+
+[theo-k6c7b5b42]
+theo: Os peões foram trocados. Fique na frente do último peão branco e volte a encarar o rei.
+
 [theo-k5dee4c67]
 zeigt: Depois de #, a vitória escapou.
 theo: Assim perde-se a vitória.
@@ -18721,6 +18973,90 @@ fridolin: A torre está bem. Mova-a de um lado para outro na 6ª fileira até o 
 [fridolin-kfe90b0f5]
 fridolin: O peão está na 6ª fileira e não protege mais o rei dos xeques. Leve a torre bem para trás e dê xeques de lá.
 
+[fridolin-kb12552eb]
+fridolin: Que peão ainda consegue avançar sem ser capturado?
+
+[fridolin-ke3d82197]
+fridolin: Pare o peão da frente: ponha o seu bem diante dele. Ou aproxime seu rei.
+
+[fridolin-k5d9e0edb]
+fridolin: Agora seu peão segura os dois. Seu rei tem tempo: não deixe o outro rei passar.
+
+[fridolin-k614a0483]
+fridolin: Agora só um peão decide. Capture-o ou ponha seu rei na frente dele.
+
+[fridolin-k72677745]
+fridolin: De que cor é a casa do canto aonde o peão chega? O bispo alcança essa casa?
+
+[fridolin-k80cc2124]
+fridolin: Corra para o canto onde o peão quer ser promovido. Dali esse bispo não consegue expulsar você.
+
+[fridolin-kc82b875b]
+fridolin: Você chegou a tempo. Fique no canto e só vá e volte entre ele e as casas ao lado.
+
+[fridolin-kaa161d72]
+fridolin: O peão está bem na sua frente. Capture-o se ninguém o defender. Senão, fique no canto: no pior caso, será afogado.
+
+[fridolin-ke3d4aa4a]
+fridolin: Quem chega primeiro? E que casas sua nova dama alcança dali?
+
+[fridolin-k1c48e933]
+fridolin: Primeiro traga seu segundo peão. Juntos, eles passam.
+
+[fridolin-kccabd4f0]
+fridolin: Não capture, avance. Do canto, sua nova dama ataca a casa onde o outro quer ser promovido.
+
+[fridolin-k61548a91]
+fridolin: Seu peão tem o caminho livre. Corra e não olhe para trás.
+
+[fridolin-k18b9ca44]
+fridolin: Se um dos seus peões for capturado, que coluna fica livre?
+
+[fridolin-k5b4af963]
+fridolin: Sacrifique o peão do meio. Seja qual for a captura, um caminho se abre ao lado.
+
+[fridolin-kc22cbcf9]
+fridolin: Veja de que lado veio a captura. Do outro lado, o próximo peão avança agora.
+
+[fridolin-k9e952c2e]
+fridolin: Um peão tem o caminho livre. Vá, o outro rei está longe demais.
+
+[fridolin-k7da92c52]
+fridolin: Quantas casas há entre os reis, e de quem é a vez?
+
+[fridolin-k3cab80a8]
+fridolin: Conte as casas entre os reis. Depois do seu lance, o número deve ser ímpar, na mesma coluna ou deslocado para o lado.
+
+[fridolin-k2521651a]
+fridolin: Fique de frente, com uma casa no meio. O outro rei tem de sair, e você passa pelo lado livre.
+
+[fridolin-kf11f4d8a]
+fridolin: Você passou. Capture o peão e depois leve o seu até o fim.
+
+[fridolin-kd90cdbb9]
+fridolin: Onde o outro rei deve estar quando seu peão chegar? Quantos passos faltam?
+
+[fridolin-k1cf537c0]
+fridolin: Um passo ou dois? Quando seu peão chegar à 6ª fileira, o outro rei deve estar no canto.
+
+[fridolin-k6a54c3de]
+fridolin: Agora o ritmo está certo. Seu rei fica parado, e o peão avança passo a passo.
+
+[fridolin-k9c5a8a65]
+fridolin: Seu peão chegou. Se o outro capturar, recapture. Depois, seu último peão corre até o fim.
+
+[fridolin-kb8eefac4]
+fridolin: Aonde o outro rei vai em seguida, e você conseguirá se colocar bem?
+
+[fridolin-kc8b4b4ba]
+fridolin: Não corra na direção do outro rei. Mantenha distância, do canto se for preciso, com um número ímpar de casas no meio.
+
+[fridolin-kda2b1925]
+fridolin: Fique bem de frente, com uma casa no meio. Assim o rei branco não chega ao seu peão.
+
+[fridolin-ke6075a01]
+fridolin: Os peões foram trocados. Fique na frente do último peão branco e volte a encarar o rei.
+
 [fridolin-k3b5b7114]
 zeigt: Depois de #, a vitória escapou.
 fridolin: Assim perde-se a vitória.
@@ -21478,6 +21814,90 @@ irina: A torre está bem. Mova-a de um lado para outro na 6ª fileira até o pe�
 
 [irina-k71e0b2bd]
 irina: O peão está na 6ª fileira e não protege mais o rei dos xeques. Leve a torre bem para trás e dê xeques de lá.
+
+[irina-kebdbb113]
+irina: Que peão ainda consegue avançar sem ser capturado?
+
+[irina-k604ea17f]
+irina: Pare o peão da frente: ponha o seu bem diante dele. Ou aproxime seu rei.
+
+[irina-ke2548823]
+irina: Agora seu peão segura os dois. Seu rei tem tempo: não deixe o outro rei passar.
+
+[irina-k869ef1eb]
+irina: Agora só um peão decide. Capture-o ou ponha seu rei na frente dele.
+
+[irina-k59daef6d]
+irina: De que cor é a casa do canto aonde o peão chega? O bispo alcança essa casa?
+
+[irina-kd90b19bc]
+irina: Corra para o canto onde o peão quer ser promovido. Dali esse bispo não consegue expulsar você.
+
+[irina-k906ba6d3]
+irina: Você chegou a tempo. Fique no canto e só vá e volte entre ele e as casas ao lado.
+
+[irina-k5128927a]
+irina: O peão está bem na sua frente. Capture-o se ninguém o defender. Senão, fique no canto: no pior caso, será afogado.
+
+[irina-ke8eb64c2]
+irina: Quem chega primeiro? E que casas sua nova dama alcança dali?
+
+[irina-k11231b5b]
+irina: Primeiro traga seu segundo peão. Juntos, eles passam.
+
+[irina-k3aa45508]
+irina: Não capture, avance. Do canto, sua nova dama ataca a casa onde o outro quer ser promovido.
+
+[irina-k76026869]
+irina: Seu peão tem o caminho livre. Corra e não olhe para trás.
+
+[irina-k154c65ec]
+irina: Se um dos seus peões for capturado, que coluna fica livre?
+
+[irina-kb161f5cb]
+irina: Sacrifique o peão do meio. Seja qual for a captura, um caminho se abre ao lado.
+
+[irina-k19b0d5d1]
+irina: Veja de que lado veio a captura. Do outro lado, o próximo peão avança agora.
+
+[irina-k7e1b68f6]
+irina: Um peão tem o caminho livre. Vá, o outro rei está longe demais.
+
+[irina-k06d3ac0a]
+irina: Quantas casas há entre os reis, e de quem é a vez?
+
+[irina-k210cc670]
+irina: Conte as casas entre os reis. Depois do seu lance, o número deve ser ímpar, na mesma coluna ou deslocado para o lado.
+
+[irina-k6d3027f2]
+irina: Fique de frente, com uma casa no meio. O outro rei tem de sair, e você passa pelo lado livre.
+
+[irina-ka0177a22]
+irina: Você passou. Capture o peão e depois leve o seu até o fim.
+
+[irina-k01bf8231]
+irina: Onde o outro rei deve estar quando seu peão chegar? Quantos passos faltam?
+
+[irina-k2c8502d8]
+irina: Um passo ou dois? Quando seu peão chegar à 6ª fileira, o outro rei deve estar no canto.
+
+[irina-k7032b9a6]
+irina: Agora o ritmo está certo. Seu rei fica parado, e o peão avança passo a passo.
+
+[irina-kd05df70d]
+irina: Seu peão chegou. Se o outro capturar, recapture. Depois, seu último peão corre até o fim.
+
+[irina-ka9f1ac2c]
+irina: Aonde o outro rei vai em seguida, e você conseguirá se colocar bem?
+
+[irina-ke86ee592]
+irina: Não corra na direção do outro rei. Mantenha distância, do canto se for preciso, com um número ímpar de casas no meio.
+
+[irina-k8689216d]
+irina: Fique bem de frente, com uma casa no meio. Assim o rei branco não chega ao seu peão.
+
+[irina-k69d8fd19]
+irina: Os peões foram trocados. Fique na frente do último peão branco e volte a encarar o rei.
 
 [irina-kb5bbb4dc]
 zeigt: Depois de #, a vitória escapou.

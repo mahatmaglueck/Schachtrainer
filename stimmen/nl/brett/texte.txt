@@ -10447,6 +10447,90 @@ gustav: De toren staat goed. Zet hem heen en weer op de 6e rij tot de pion opruk
 [gustav-kc6c2ef35]
 gustav: De pion staat op de 6e rij en beschermt zijn koning niet meer tegen schaaks. Ga met de toren ver naar achteren en geef van daar schaak.
 
+[gustav-k79f248f4]
+gustav: Welke pion kan nog lopen zonder geslagen te worden?
+
+[gustav-k059432b7]
+gustav: Houd de voorste pion tegen: zet de jouwe er pal voor. Of haal je koning erbij.
+
+[gustav-ka210a81a]
+gustav: Je pion houdt er nu twee vast. Je koning heeft tijd: laat de andere koning niet langs.
+
+[gustav-k0df19f07]
+gustav: Nu beslist nog maar één pion. Sla hem, of zet je koning ervoor.
+
+[gustav-kbce32ae1]
+gustav: Welke kleur heeft het hoekveld waar de pion aankomt? Kan de loper erbij?
+
+[gustav-k6a51466e]
+gustav: Ren naar de hoek waar de pion wil promoveren. Daar kan deze loper je niet verjagen.
+
+[gustav-kf0380c9b]
+gustav: Je bent op tijd. Blijf in de hoek en ga alleen heen en weer tussen de hoek en de velden ernaast.
+
+[gustav-k0f6d3355]
+gustav: De pion staat vlak voor je. Sla hem als niets hem dekt. Blijf anders in de hoek, desnoods sta je pat.
+
+[gustav-kfcf7cff0]
+gustav: Wie komt er het eerst aan? En welke velden raakt je nieuwe dame van daaruit?
+
+[gustav-k669c6d5f]
+gustav: Haal eerst je tweede pion erbij. Samen komen ze erdoor.
+
+[gustav-kdbce0a53]
+gustav: Sla niet, maar ruk op. Vanuit de hoek raakt je nieuwe dame het veld waar de ander wil promoveren.
+
+[gustav-k26d0f140]
+gustav: Je pion heeft vrij baan. Loop door en kijk niet meer om.
+
+[gustav-k32c5b28f]
+gustav: Als een van je pionnen wordt geslagen: welke lijn komt dan vrij?
+
+[gustav-k5cc962a3]
+gustav: Offer de middelste pion. Hoe hij ook geslagen wordt, ernaast gaat een weg open.
+
+[gustav-k2b984205]
+gustav: Kijk van welke kant er geslagen is. Aan de andere kant gaat nu de volgende pion vooruit.
+
+[gustav-k25575a42]
+gustav: Eén pion heeft vrij baan. Ga, de andere koning is te ver weg.
+
+[gustav-k801dfe75]
+gustav: Hoeveel velden liggen er tussen de koningen, en wie is er aan zet?
+
+[gustav-kfaea545a]
+gustav: Tel de velden tussen de koningen. Na jouw zet moet het aantal oneven zijn, op dezelfde lijn of opzij verschoven.
+
+[gustav-kc2064bf9]
+gustav: Ga ertegenover staan met één veld ertussen. De andere koning moet wijken en jij gaat langs de vrije kant voorbij.
+
+[gustav-k2af58d63]
+gustav: Je bent erlangs. Haal de pion op en breng daarna je eigen pion naar de overkant.
+
+[gustav-k33a1cd73]
+gustav: Waar moet de andere koning staan als je pion aankomt? Hoeveel stappen zijn dat nog?
+
+[gustav-k3fcf97ed]
+gustav: Eén stap of twee? Komt je pion op de 6e rij, dan moet de andere koning net in de hoek staan.
+
+[gustav-kef180725]
+gustav: Nu klopt het ritme. Je koning blijft staan, de pion gaat stap voor stap verder.
+
+[gustav-kb04f84ff]
+gustav: Je pion is er. Slaat de ander, sla dan terug. Daarna loopt je laatste pion door.
+
+[gustav-k0baea985]
+gustav: Waar gaat de andere koning nu heen, en kun jij dan goed gaan staan?
+
+[gustav-kd45a98e7]
+gustav: Loop niet op de andere koning af. Houd afstand, desnoods vanuit de hoek, met een oneven aantal velden ertussen.
+
+[gustav-kbfba1f5b]
+gustav: Ga er precies tegenover staan met één veld ertussen. Dan komt de witte koning niet bij je pion.
+
+[gustav-k6ef56d94]
+gustav: De pionnen zijn geruild. Blijf voor de laatste witte pion en ga weer tegenover de koning staan.
+
 [gustav-kf97218f6]
 zeigt: Na # is de winst weg.
 gustav: Daarmee is de winst weg.
@@ -13204,6 +13288,90 @@ erna: De toren staat goed. Zet hem heen en weer op de 6e rij tot de pion oprukt.
 
 [erna-k6758609f]
 erna: De pion staat op de 6e rij en beschermt zijn koning niet meer tegen schaaks. Ga met de toren ver naar achteren en geef van daar schaak.
+
+[erna-k1d8e5d4e]
+erna: Welke pion kan nog lopen zonder geslagen te worden?
+
+[erna-k6a56e131]
+erna: Houd de voorste pion tegen: zet de jouwe er pal voor. Of haal je koning erbij.
+
+[erna-k1fca25fc]
+erna: Je pion houdt er nu twee vast. Je koning heeft tijd: laat de andere koning niet langs.
+
+[erna-k1b4c8899]
+erna: Nu beslist nog maar één pion. Sla hem, of zet je koning ervoor.
+
+[erna-kbeb22117]
+erna: Welke kleur heeft het hoekveld waar de pion aankomt? Kan de loper erbij?
+
+[erna-k6981ef38]
+erna: Ren naar de hoek waar de pion wil promoveren. Daar kan deze loper je niet verjagen.
+
+[erna-k4764229d]
+erna: Je bent op tijd. Blijf in de hoek en ga alleen heen en weer tussen de hoek en de velden ernaast.
+
+[erna-kadab93af]
+erna: De pion staat vlak voor je. Sla hem als niets hem dekt. Blijf anders in de hoek, desnoods sta je pat.
+
+[erna-k33827c56]
+erna: Wie komt er het eerst aan? En welke velden raakt je nieuwe dame van daaruit?
+
+[erna-kcf60fd25]
+erna: Haal eerst je tweede pion erbij. Samen komen ze erdoor.
+
+[erna-kbe785129]
+erna: Sla niet, maar ruk op. Vanuit de hoek raakt je nieuwe dame het veld waar de ander wil promoveren.
+
+[erna-k26ada612]
+erna: Je pion heeft vrij baan. Loop door en kijk niet meer om.
+
+[erna-kd4a62bbd]
+erna: Als een van je pionnen wordt geslagen: welke lijn komt dan vrij?
+
+[erna-ka97c2be5]
+erna: Offer de middelste pion. Hoe hij ook geslagen wordt, ernaast gaat een weg open.
+
+[erna-kdeec1a93]
+erna: Kijk van welke kant er geslagen is. Aan de andere kant gaat nu de volgende pion vooruit.
+
+[erna-kee5b53dc]
+erna: Eén pion heeft vrij baan. Ga, de andere koning is te ver weg.
+
+[erna-kf106007b]
+erna: Hoeveel velden liggen er tussen de koningen, en wie is er aan zet?
+
+[erna-k4e95f860]
+erna: Tel de velden tussen de koningen. Na jouw zet moet het aantal oneven zijn, op dezelfde lijn of opzij verschoven.
+
+[erna-k06bbc107]
+erna: Ga ertegenover staan met één veld ertussen. De andere koning moet wijken en jij gaat langs de vrije kant voorbij.
+
+[erna-k9071ee3d]
+erna: Je bent erlangs. Haal de pion op en breng daarna je eigen pion naar de overkant.
+
+[erna-k245fd291]
+erna: Waar moet de andere koning staan als je pion aankomt? Hoeveel stappen zijn dat nog?
+
+[erna-kd3839977]
+erna: Eén stap of twee? Komt je pion op de 6e rij, dan moet de andere koning net in de hoek staan.
+
+[erna-k229fa813]
+erna: Nu klopt het ritme. Je koning blijft staan, de pion gaat stap voor stap verder.
+
+[erna-k435a9115]
+erna: Je pion is er. Slaat de ander, sla dan terug. Daarna loopt je laatste pion door.
+
+[erna-kf4c2234b]
+erna: Waar gaat de andere koning nu heen, en kun jij dan goed gaan staan?
+
+[erna-k2f682e9d]
+erna: Loop niet op de andere koning af. Houd afstand, desnoods vanuit de hoek, met een oneven aantal velden ertussen.
+
+[erna-kca121691]
+erna: Ga er precies tegenover staan met één veld ertussen. Dan komt de witte koning niet bij je pion.
+
+[erna-k0b386396]
+erna: De pionnen zijn geruild. Blijf voor de laatste witte pion en ga weer tegenover de koning staan.
 
 [erna-k24d44864]
 zeigt: Na # is de winst weg.
@@ -15963,6 +16131,90 @@ theo: De toren staat goed. Zet hem heen en weer op de 6e rij tot de pion oprukt.
 [theo-k3dcf887d]
 theo: De pion staat op de 6e rij en beschermt zijn koning niet meer tegen schaaks. Ga met de toren ver naar achteren en geef van daar schaak.
 
+[theo-kc9063a3c]
+theo: Welke pion kan nog lopen zonder geslagen te worden?
+
+[theo-kdbbe8bef]
+theo: Houd de voorste pion tegen: zet de jouwe er pal voor. Of haal je koning erbij.
+
+[theo-k62513072]
+theo: Je pion houdt er nu twee vast. Je koning heeft tijd: laat de andere koning niet langs.
+
+[theo-kd12b9ccf]
+theo: Nu beslist nog maar één pion. Sla hem, of zet je koning ervoor.
+
+[theo-k9848ada9]
+theo: Welke kleur heeft het hoekveld waar de pion aankomt? Kan de loper erbij?
+
+[theo-k91b7bd96]
+theo: Ren naar de hoek waar de pion wil promoveren. Daar kan deze loper je niet verjagen.
+
+[theo-k8581ff93]
+theo: Je bent op tijd. Blijf in de hoek en ga alleen heen en weer tussen de hoek en de velden ernaast.
+
+[theo-k18cda79d]
+theo: De pion staat vlak voor je. Sla hem als niets hem dekt. Blijf anders in de hoek, desnoods sta je pat.
+
+[theo-k9cfbae28]
+theo: Wie komt er het eerst aan? En welke velden raakt je nieuwe dame van daaruit?
+
+[theo-k9d78d997]
+theo: Haal eerst je tweede pion erbij. Samen komen ze erdoor.
+
+[theo-k9ee99f7b]
+theo: Sla niet, maar ruk op. Vanuit de hoek raakt je nieuwe dame het veld waar de ander wil promoveren.
+
+[theo-ked4d7d48]
+theo: Je pion heeft vrij baan. Loop door en kijk niet meer om.
+
+[theo-kf20d2d47]
+theo: Als een van je pionnen wordt geslagen: welke lijn komt dan vrij?
+
+[theo-k5e629efb]
+theo: Offer de middelste pion. Hoe hij ook geslagen wordt, ernaast gaat een weg open.
+
+[theo-k02e06c3d]
+theo: Kijk van welke kant er geslagen is. Aan de andere kant gaat nu de volgende pion vooruit.
+
+[theo-k008ac9ea]
+theo: Eén pion heeft vrij baan. Ga, de andere koning is te ver weg.
+
+[theo-k548d344d]
+theo: Hoeveel velden liggen er tussen de koningen, en wie is er aan zet?
+
+[theo-k62828832]
+theo: Tel de velden tussen de koningen. Na jouw zet moet het aantal oneven zijn, op dezelfde lijn of opzij verschoven.
+
+[theo-k29285091]
+theo: Ga ertegenover staan met één veld ertussen. De andere koning moet wijken en jij gaat langs de vrije kant voorbij.
+
+[theo-ke7b0d4ab]
+theo: Je bent erlangs. Haal de pion op en breng daarna je eigen pion naar de overkant.
+
+[theo-k89fa6c7b]
+theo: Waar moet de andere koning staan als je pion aankomt? Hoeveel stappen zijn dat nog?
+
+[theo-k49f24095]
+theo: Eén stap of twee? Komt je pion op de 6e rij, dan moet de andere koning net in de hoek staan.
+
+[theo-kc1341f1d]
+theo: Nu klopt het ritme. Je koning blijft staan, de pion gaat stap voor stap verder.
+
+[theo-k5e39c9f7]
+theo: Je pion is er. Slaat de ander, sla dan terug. Daarna loopt je laatste pion door.
+
+[theo-k77e904dd]
+theo: Waar gaat de andere koning nu heen, en kun jij dan goed gaan staan?
+
+[theo-k112a72ff]
+theo: Loop niet op de andere koning af. Houd afstand, desnoods vanuit de hoek, met een oneven aantal velden ertussen.
+
+[theo-k41c4f0c3]
+theo: Ga er precies tegenover staan met één veld ertussen. Dan komt de witte koning niet bij je pion.
+
+[theo-k3d749adc]
+theo: De pionnen zijn geruild. Blijf voor de laatste witte pion en ga weer tegenover de koning staan.
+
 [theo-keda0984e]
 zeigt: Na # is de winst weg.
 theo: Daarmee is de winst weg.
@@ -18721,6 +18973,90 @@ fridolin: De toren staat goed. Zet hem heen en weer op de 6e rij tot de pion opr
 [fridolin-k2e3caa04]
 fridolin: De pion staat op de 6e rij en beschermt zijn koning niet meer tegen schaaks. Ga met de toren ver naar achteren en geef van daar schaak.
 
+[fridolin-k44203f65]
+fridolin: Welke pion kan nog lopen zonder geslagen te worden?
+
+[fridolin-k116cf274]
+fridolin: Houd de voorste pion tegen: zet de jouwe er pal voor. Of haal je koning erbij.
+
+[fridolin-ka3d26399]
+fridolin: Je pion houdt er nu twee vast. Je koning heeft tijd: laat de andere koning niet langs.
+
+[fridolin-k0c83862e]
+fridolin: Nu beslist nog maar één pion. Sla hem, of zet je koning ervoor.
+
+[fridolin-k06b5f4f2]
+fridolin: Welke kleur heeft het hoekveld waar de pion aankomt? Kan de loper erbij?
+
+[fridolin-k19696c2f]
+fridolin: Ren naar de hoek waar de pion wil promoveren. Daar kan deze loper je niet verjagen.
+
+[fridolin-k98123298]
+fridolin: Je bent op tijd. Blijf in de hoek en ga alleen heen en weer tussen de hoek en de velden ernaast.
+
+[fridolin-k3c150804]
+fridolin: De pion staat vlak voor je. Sla hem als niets hem dekt. Blijf anders in de hoek, desnoods sta je pat.
+
+[fridolin-k47da30cb]
+fridolin: Wie komt er het eerst aan? En welke velden raakt je nieuwe dame van daaruit?
+
+[fridolin-kb15437ae]
+fridolin: Haal eerst je tweede pion erbij. Samen komen ze erdoor.
+
+[fridolin-k19ec1ede]
+fridolin: Sla niet, maar ruk op. Vanuit de hoek raakt je nieuwe dame het veld waar de ander wil promoveren.
+
+[fridolin-ke428b567]
+fridolin: Je pion heeft vrij baan. Loop door en kijk niet meer om.
+
+[fridolin-k1c591f98]
+fridolin: Als een van je pionnen wordt geslagen: welke lijn komt dan vrij?
+
+[fridolin-kf5b8d906]
+fridolin: Offer de middelste pion. Hoe hij ook geslagen wordt, ernaast gaat een weg open.
+
+[fridolin-kf5730536]
+fridolin: Kijk van welke kant er geslagen is. Aan de andere kant gaat nu de volgende pion vooruit.
+
+[fridolin-k26216019]
+fridolin: Eén pion heeft vrij baan. Ga, de andere koning is te ver weg.
+
+[fridolin-k256a7aae]
+fridolin: Hoeveel velden liggen er tussen de koningen, en wie is er aan zet?
+
+[fridolin-kc4e34ab5]
+fridolin: Tel de velden tussen de koningen. Na jouw zet moet het aantal oneven zijn, op dezelfde lijn of opzij verschoven.
+
+[fridolin-keb6d8634]
+fridolin: Ga ertegenover staan met één veld ertussen. De andere koning moet wijken en jij gaat langs de vrije kant voorbij.
+
+[fridolin-kbf9ae9e4]
+fridolin: Je bent erlangs. Haal de pion op en breng daarna je eigen pion naar de overkant.
+
+[fridolin-kf818e882]
+fridolin: Waar moet de andere koning staan als je pion aankomt? Hoeveel stappen zijn dat nog?
+
+[fridolin-k88e44204]
+fridolin: Eén stap of twee? Komt je pion op de 6e rij, dan moet de andere koning net in de hoek staan.
+
+[fridolin-kfc72240c]
+fridolin: Nu klopt het ritme. Je koning blijft staan, de pion gaat stap voor stap verder.
+
+[fridolin-k9f09ba7c]
+fridolin: Je pion is er. Slaat de ander, sla dan terug. Daarna loopt je laatste pion door.
+
+[fridolin-k114a2614]
+fridolin: Waar gaat de andere koning nu heen, en kun jij dan goed gaan staan?
+
+[fridolin-k87ae3266]
+fridolin: Loop niet op de andere koning af. Houd afstand, desnoods vanuit de hoek, met een oneven aantal velden ertussen.
+
+[fridolin-kc207c266]
+fridolin: Ga er precies tegenover staan met één veld ertussen. Dan komt de witte koning niet bij je pion.
+
+[fridolin-k52f384e1]
+fridolin: De pionnen zijn geruild. Blijf voor de laatste witte pion en ga weer tegenover de koning staan.
+
 [fridolin-kecf7e793]
 zeigt: Na # is de winst weg.
 fridolin: Daarmee is de winst weg.
@@ -21478,6 +21814,90 @@ irina: De toren staat goed. Zet hem heen en weer op de 6e rij tot de pion oprukt
 
 [irina-k913a850c]
 irina: De pion staat op de 6e rij en beschermt zijn koning niet meer tegen schaaks. Ga met de toren ver naar achteren en geef van daar schaak.
+
+[irina-k8b5d7c6d]
+irina: Welke pion kan nog lopen zonder geslagen te worden?
+
+[irina-k50aa160c]
+irina: Houd de voorste pion tegen: zet de jouwe er pal voor. Of haal je koning erbij.
+
+[irina-k207e6371]
+irina: Je pion houdt er nu twee vast. Je koning heeft tijd: laat de andere koning niet langs.
+
+[irina-k0d982996]
+irina: Nu beslist nog maar één pion. Sla hem, of zet je koning ervoor.
+
+[irina-k086a5b9a]
+irina: Welke kleur heeft het hoekveld waar de pion aankomt? Kan de loper erbij?
+
+[irina-k733e00b7]
+irina: Ren naar de hoek waar de pion wil promoveren. Daar kan deze loper je niet verjagen.
+
+[irina-k87572e70]
+irina: Je bent op tijd. Blijf in de hoek en ga alleen heen en weer tussen de hoek en de velden ernaast.
+
+[irina-k28b035ec]
+irina: De pion staat vlak voor je. Sla hem als niets hem dekt. Blijf anders in de hoek, desnoods sta je pat.
+
+[irina-k00034203]
+irina: Wie komt er het eerst aan? En welke velden raakt je nieuwe dame van daaruit?
+
+[irina-k7c20f086]
+irina: Haal eerst je tweede pion erbij. Samen komen ze erdoor.
+
+[irina-kff6145a6]
+irina: Sla niet, maar ruk op. Vanuit de hoek raakt je nieuwe dame het veld waar de ander wil promoveren.
+
+[irina-kab3495ef]
+irina: Je pion heeft vrij baan. Loop door en kijk niet meer om.
+
+[irina-ka487ed30]
+irina: Als een van je pionnen wordt geslagen: welke lijn komt dan vrij?
+
+[irina-k296fbd7e]
+irina: Offer de middelste pion. Hoe hij ook geslagen wordt, ernaast gaat een weg open.
+
+[irina-k1654a18e]
+irina: Kijk van welke kant er geslagen is. Aan de andere kant gaat nu de volgende pion vooruit.
+
+[irina-kbc5f0c41]
+irina: Eén pion heeft vrij baan. Ga, de andere koning is te ver weg.
+
+[irina-kaab7ef46]
+irina: Hoeveel velden liggen er tussen de koningen, en wie is er aan zet?
+
+[irina-k5bd9bbed]
+irina: Tel de velden tussen de koningen. Na jouw zet moet het aantal oneven zijn, op dezelfde lijn of opzij verschoven.
+
+[irina-k82bdae8c]
+irina: Ga ertegenover staan met één veld ertussen. De andere koning moet wijken en jij gaat langs de vrije kant voorbij.
+
+[irina-k06b1abac]
+irina: Je bent erlangs. Haal de pion op en breng daarna je eigen pion naar de overkant.
+
+[irina-k17527d6a]
+irina: Waar moet de andere koning staan als je pion aankomt? Hoeveel stappen zijn dat nog?
+
+[irina-k1cba030c]
+irina: Eén stap of twee? Komt je pion op de 6e rij, dan moet de andere koning net in de hoek staan.
+
+[irina-k460730c4]
+irina: Nu klopt het ritme. Je koning blijft staan, de pion gaat stap voor stap verder.
+
+[irina-k108dd474]
+irina: Je pion is er. Slaat de ander, sla dan terug. Daarna loopt je laatste pion door.
+
+[irina-k9eeeddec]
+irina: Waar gaat de andere koning nu heen, en kun jij dan goed gaan staan?
+
+[irina-kc3139ebe]
+irina: Loop niet op de andere koning af. Houd afstand, desnoods vanuit de hoek, met een oneven aantal velden ertussen.
+
+[irina-k7c8036ae]
+irina: Ga er precies tegenover staan met één veld ertussen. Dan komt de witte koning niet bij je pion.
+
+[irina-k0a80a809]
+irina: De pionnen zijn geruild. Blijf voor de laatste witte pion en ga weer tegenover de koning staan.
 
 [irina-kc2383bab]
 zeigt: Na # is de winst weg.

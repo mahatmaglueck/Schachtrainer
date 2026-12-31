@@ -1,7 +1,7 @@
 /* ================= Endspiele: der Lösungsweg =================
    Jedes Endspiel hat eine Leitfrage (end.<id>.q) und drei Schritte (end.<id>.1 bis .3). END_STEP erkennt am Brett, welcher dran ist.
    Der erste Tipp nennt den Schritt, der zweite die Figur, der dritte den Zug. Mattführung und Umwandlung spielt immer Weiß, Remis hält Schwarz.
-   Alle Stellungen und ersten Züge sind mit der Endspieldatenbank geprüft (docs/didaktik.md, „Endspiele“). */
+   Alle Stellungen und ersten Züge sind mit der Endspieldatenbank geprüft, der Durchbruch mit acht Steinen mit Stockfish (docs/didaktik.md, „Endspiele“). */
 const endFile = s => s.charCodeAt(0) - 97,
   endRank = s => +s[1] - 1,
   endDist = (a, b) => Math.max(Math.abs(endFile(a) - endFile(b)), Math.abs(endRank(a) - endRank(b)));
@@ -26,7 +26,28 @@ const END_STEP = {
     !p || !r || !foe ? null : Math.abs(endFile(k) - endFile(p)) <= 2 ? 0 : endRank(r) !== 3 ? 1 : 2,
   philidor: ({ P: [p], r: [r], R: [foe] }) =>
     !p || !r || !foe ? null : endRank(p) >= 5 ? 2 : endRank(r) === 5 ? 1 : 0,
+  // Steht der eigene Bauer direkt vor dem vorderen, hält er beide fest.
+  zwei: ({ P, p }) =>
+    P.length < 2 || !p.length
+      ? 2
+      : P.some(x => endFile(x) === endFile(p[0]) && endRank(p[0]) === endRank(x) + 1)
+        ? 1
+        : 0,
+  ecke: ({ k, P: [p] }) =>
+    !p ? null : endRank(p) >= 5 ? 2 : Math.max(Math.abs(endFile(k) - endFile(p)), 7 - endRank(k)) <= 1 ? 1 : 0,
+  lauf: ({ P, p }) =>
+    P.some(x => endFrei(x, p)) ? 2 : P.length < 2 || P.every(x => endRank(x) === endRank(P[0])) ? 1 : 0,
+  bruch: ({ P, p }) =>
+    P.some(x => endFrei(x, p)) ? 2 : P.length > 2 && P.every(x => endRank(x) === endRank(P[0])) ? 0 : 1,
+  // Wer dem Bauern deutlich näher ist, holt ihn sich. Vorher entscheidet der Abstand der Könige.
+  fern: ({ K, k, P, p }) =>
+    p.length < 2 || P.length < 2 || p.some(x => endDist(K, x) + 2 <= endDist(k, x)) ? 2 : endDist(K, k) > 2 ? 0 : 1,
+  tempo: ({ P, p }) =>
+    !P.length ? null : P.some(x => endFrei(x, p) || endRank(x) >= 5) ? 2 : P.some(x => endRank(x) === 1) ? 0 : 1,
+  halt: ({ K, k, P, p }) => (P.length < 2 || !p.length ? 2 : endDist(K, k) > 2 ? 0 : 1),
 };
+// Freibauer von Weiß: Vor ihm steht auf seiner und den Nachbarlinien kein schwarzer Bauer.
+const endFrei = (x, p) => !p.some(y => Math.abs(endFile(x) - endFile(y)) <= 1 && endRank(y) > endRank(x));
 // Figuren als Felder: Könige K und k, sonst Listen. Großbuchstaben sind Weiß.
 function endMen(g) {
   const men = { Q: [], q: [], R: [], r: [], P: [], p: [] };
@@ -388,6 +409,46 @@ schaut dir ab jetzt|schaut Ihnen ab jetzt`
   ['dein Bauer hängt', 'Ihr Bauer hängt'],
   ['dein Läufer hängt', 'Ihr Läufer hängt'],
   ['dein Turm hängt', 'Ihr Turm hängt'],
+  // Die sieben Endspiele aus docs/schachwissen.md. Hier steht schon, was die Zeilen davor geändert haben.
+  ...`Halte den vorderen|Halten Sie den vorderen
+Oder hol Ihren|Oder holen Sie Ihren
+Stellen Sie deinen direkt|Stellen Sie Ihren direkt
+Lass den anderen|Lassen Sie den anderen
+Schlag ihn, oder stellen Sie|Schlagen Sie ihn, oder stellen Sie
+Lauf in|Laufen Sie in
+kann dich dieser|kann Sie dieser
+Du bist rechtzeitig|Sie sind rechtzeitig
+Bleib in der|Bleiben Sie in der
+und zieh nur|und ziehen Sie nur
+dicht vor dir. Schlag ihn|dicht vor Ihnen. Schlagen Sie ihn
+bleib in der|bleiben Sie in der
+notfalls bist du|notfalls sind Sie
+Hol zuerst deinen|Holen Sie zuerst Ihren
+Schlag nicht, stoß|Schlagen Sie nicht, stoßen Sie
+trifft deine neue|trifft Ihre neue
+Lauf durch und schau|Laufen Sie durch und schauen Sie
+einer deiner Bauern|einer Ihrer Bauern
+Opfere den|Opfern Sie den
+Schau, von|Schauen Sie, von
+Lauf los|Laufen Sie los
+Zähl die Felder|Zählen Sie die Felder
+Nach deinem Zug|Nach Ihrem Zug
+Stellen Sie dich|Stellen Sie sich
+und du gehst auf|und Sie gehen auf
+Du bist vorbei|Sie sind vorbei
+und bring dann deinen|und bringen Sie dann Ihren
+wenn dein Bauer ankommt|wenn Ihr Bauer ankommt
+Kommt dein Bauer|Kommt Ihr Bauer
+schlag zurück|schlagen Sie zurück
+läuft dein letzter|läuft Ihr letzter
+kannst du dich dann|können Sie sich dann
+Lauf nicht|Laufen Sie nicht
+Halte Abstand|Halten Sie Abstand
+an deinen Bauern|an Ihren Bauern
+Bleib vor|Bleiben Sie vor
+und stell dich dem|und stellen Sie sich dem`
+    .split('\n')
+    .map(z => z.split('|')),
 ];
 const lehrSie = (t, id = coach().id) =>
   HJ_DE() && id === 'fridolin' ? LEHR_SIE.reduce((s, [a, b]) => s.replaceAll(a, b), String(t || '')) : t;

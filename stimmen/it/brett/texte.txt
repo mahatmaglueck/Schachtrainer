@@ -10447,6 +10447,90 @@ gustav: La torre è ben piazzata. Muovila avanti e indietro sulla 6ª traversa f
 [gustav-k171df4b1]
 gustav: Il pedone è sulla 6ª traversa e non ripara più il suo re dagli scacchi. Porta la torre molto indietro e dai scacco da lì.
 
+[gustav-k915860e4]
+gustav: Quale pedone può ancora avanzare senza essere catturato?
+
+[gustav-ke783b31f]
+gustav: Ferma il pedone più avanzato: metti il tuo proprio davanti. Oppure avvicina il re.
+
+[gustav-kd772565d]
+gustav: Ora il tuo pedone ne blocca due. Il tuo re ha tempo: non lasciar passare l’altro re.
+
+[gustav-k923fdfaa]
+gustav: Ora decide un solo pedone. Catturalo, oppure metti il re davanti.
+
+[gustav-ke9ff87ea]
+gustav: Di che colore è la casa d’angolo dove arriva il pedone? L’alfiere la controlla?
+
+[gustav-k8594086a]
+gustav: Corri nell’angolo dove il pedone vuole promuovere. Da lì questo alfiere non può cacciarti.
+
+[gustav-k26ba2b80]
+gustav: Sei arrivato in tempo. Resta nell’angolo e muoviti solo tra esso e le case accanto.
+
+[gustav-k72569194]
+gustav: Il pedone è proprio davanti a te. Catturalo se nessuno lo difende. Altrimenti resta nell’angolo: al peggio è stallo.
+
+[gustav-ka32deb67]
+gustav: Chi arriva prima? E quali case raggiunge da lì la tua nuova donna?
+
+[gustav-k1998a986]
+gustav: Prima porta avanti il secondo pedone. In due passano.
+
+[gustav-kff72ac4a]
+gustav: Non catturare, spingi. Dall’angolo la tua nuova donna colpisce la casa dove l’altro vuole promuovere.
+
+[gustav-k5b05bce9]
+gustav: Il tuo pedone ha via libera. Corri e non voltarti.
+
+[gustav-k53064429]
+gustav: Se uno dei tuoi pedoni viene catturato, quale colonna si libera?
+
+[gustav-k53e8cb75]
+gustav: Sacrifica il pedone centrale. Comunque lo catturino, accanto si apre una strada.
+
+[gustav-k35e0a221]
+gustav: Guarda da che lato hanno catturato. Dall’altro lato ora avanza il pedone successivo.
+
+[gustav-k28b5405d]
+gustav: Un pedone ha via libera. Vai, l’altro re è troppo lontano.
+
+[gustav-kb5d44a8c]
+gustav: Quante case ci sono tra i re, e a chi tocca?
+
+[gustav-k7423f4b1]
+gustav: Conta le case tra i re. Dopo la tua mossa il numero deve essere dispari, sulla stessa colonna o spostato di lato.
+
+[gustav-kcb975878]
+gustav: Mettiti di fronte, con una casa in mezzo. L’altro re deve spostarsi e tu passi dal lato libero.
+
+[gustav-k4adad41b]
+gustav: Sei passato. Prendi il pedone e poi porta il tuo al traguardo.
+
+[gustav-k42ea189e]
+gustav: Dove deve stare l’altro re quando arriva il tuo pedone? Quanti passi mancano?
+
+[gustav-kccfa0898]
+gustav: Un passo o due? Quando il tuo pedone arriva sulla 6ª traversa, l’altro re deve essere nell’angolo.
+
+[gustav-k13dc258c]
+gustav: Ora il ritmo è giusto. Il re resta fermo, il pedone avanza passo dopo passo.
+
+[gustav-kbf5c0596]
+gustav: Il tuo pedone è arrivato. Se l’altro cattura, ricattura. Poi l’ultimo pedone corre fino in fondo.
+
+[gustav-ka7ffb64f]
+gustav: Dove andrà ora l’altro re, e potrai poi metterti al posto giusto?
+
+[gustav-kb77bbf27]
+gustav: Non correre verso l’altro re. Tieni le distanze, anche dall’angolo se serve, con un numero dispari di case in mezzo.
+
+[gustav-k48e1490d]
+gustav: Mettiti esattamente di fronte, con una casa in mezzo. Così il re bianco non arriva al tuo pedone.
+
+[gustav-ke340573e]
+gustav: I pedoni sono stati scambiati. Resta davanti all’ultimo pedone bianco e rimettiti di fronte al re.
+
 [gustav-k28c1dea7]
 zeigt: Dopo # la vittoria sfuma.
 gustav: Così la vittoria svanisce.
@@ -13204,6 +13288,90 @@ erna: La torre è ben piazzata. Muovila avanti e indietro sulla 6ª traversa fin
 
 [erna-k806c450f]
 erna: Il pedone è sulla 6ª traversa e non ripara più il suo re dagli scacchi. Porta la torre molto indietro e dai scacco da lì.
+
+[erna-ke0c5cb9e]
+erna: Quale pedone può ancora avanzare senza essere catturato?
+
+[erna-kdce4aa71]
+erna: Ferma il pedone più avanzato: metti il tuo proprio davanti. Oppure avvicina il re.
+
+[erna-kcf8436f7]
+erna: Ora il tuo pedone ne blocca due. Il tuo re ha tempo: non lasciar passare l’altro re.
+
+[erna-k44f80578]
+erna: Ora decide un solo pedone. Catturalo, oppure metti il re davanti.
+
+[erna-k2f236360]
+erna: Di che colore è la casa d’angolo dove arriva il pedone? L’alfiere la controlla?
+
+[erna-k1fa000e4]
+erna: Corri nell’angolo dove il pedone vuole promuovere. Da lì questo alfiere non può cacciarti.
+
+[erna-kf772608a]
+erna: Sei arrivato in tempo. Resta nell’angolo e muoviti solo tra esso e le case accanto.
+
+[erna-k65a6bc66]
+erna: Il pedone è proprio davanti a te. Catturalo se nessuno lo difende. Altrimenti resta nell’angolo: al peggio è stallo.
+
+[erna-k31824ddd]
+erna: Chi arriva prima? E quali case raggiunge da lì la tua nuova donna?
+
+[erna-k691cf7fc]
+erna: Prima porta avanti il secondo pedone. In due passano.
+
+[erna-k42679644]
+erna: Non catturare, spingi. Dall’angolo la tua nuova donna colpisce la casa dove l’altro vuole promuovere.
+
+[erna-k6d315e3f]
+erna: Il tuo pedone ha via libera. Corri e non voltarti.
+
+[erna-k186f7547]
+erna: Se uno dei tuoi pedoni viene catturato, quale colonna si libera?
+
+[erna-kbf75ee0f]
+erna: Sacrifica il pedone centrale. Comunque lo catturino, accanto si apre una strada.
+
+[erna-kd435f01f]
+erna: Guarda da che lato hanno catturato. Dall’altro lato ora avanza il pedone successivo.
+
+[erna-k05aced1b]
+erna: Un pedone ha via libera. Vai, l’altro re è troppo lontano.
+
+[erna-k0bf7689e]
+erna: Quante case ci sono tra i re, e a chi tocca?
+
+[erna-kbe10d673]
+erna: Conta le case tra i re. Dopo la tua mossa il numero deve essere dispari, sulla stessa colonna o spostato di lato.
+
+[erna-k5c590582]
+erna: Mettiti di fronte, con una casa in mezzo. L’altro re deve spostarsi e tu passi dal lato libero.
+
+[erna-ke2b62b41]
+erna: Sei passato. Prendi il pedone e poi porta il tuo al traguardo.
+
+[erna-k883352d0]
+erna: Dove deve stare l’altro re quando arriva il tuo pedone? Quanti passi mancano?
+
+[erna-k5ab6dd4e]
+erna: Un passo o due? Quando il tuo pedone arriva sulla 6ª traversa, l’altro re deve essere nell’angolo.
+
+[erna-k0c51559a]
+erna: Ora il ritmo è giusto. Il re resta fermo, il pedone avanza passo dopo passo.
+
+[erna-k49bbcd98]
+erna: Il tuo pedone è arrivato. Se l’altro cattura, ricattura. Poi l’ultimo pedone corre fino in fondo.
+
+[erna-k979c4995]
+erna: Dove andrà ora l’altro re, e potrai poi metterti al posto giusto?
+
+[erna-k96668d75]
+erna: Non correre verso l’altro re. Tieni le distanze, anche dall’angolo se serve, con un numero dispari di case in mezzo.
+
+[erna-k99ab9b03]
+erna: Mettiti esattamente di fronte, con una casa in mezzo. Così il re bianco non arriva al tuo pedone.
+
+[erna-kc63004bc]
+erna: I pedoni sono stati scambiati. Resta davanti all’ultimo pedone bianco e rimettiti di fronte al re.
 
 [erna-k1f438b2d]
 zeigt: Dopo # la vittoria sfuma.
@@ -15963,6 +16131,90 @@ theo: La torre è ben piazzata. Muovila avanti e indietro sulla 6ª traversa fin
 [theo-kee22c239]
 theo: Il pedone è sulla 6ª traversa e non ripara più il suo re dagli scacchi. Porta la torre molto indietro e dai scacco da lì.
 
+[theo-kc94c465c]
+theo: Quale pedone può ancora avanzare senza essere catturato?
+
+[theo-k8038ea37]
+theo: Ferma il pedone più avanzato: metti il tuo proprio davanti. Oppure avvicina il re.
+
+[theo-kd4fe4a05]
+theo: Ora il tuo pedone ne blocca due. Il tuo re ha tempo: non lasciar passare l’altro re.
+
+[theo-k4f702172]
+theo: Ora decide un solo pedone. Catturalo, oppure metti il re davanti.
+
+[theo-ke2845c02]
+theo: Di che colore è la casa d’angolo dove arriva il pedone? L’alfiere la controlla?
+
+[theo-kf48d8c42]
+theo: Corri nell’angolo dove il pedone vuole promuovere. Da lì questo alfiere non può cacciarti.
+
+[theo-ke60463a8]
+theo: Sei arrivato in tempo. Resta nell’angolo e muoviti solo tra esso e le case accanto.
+
+[theo-ka940611c]
+theo: Il pedone è proprio davanti a te. Catturalo se nessuno lo difende. Altrimenti resta nell’angolo: al peggio è stallo.
+
+[theo-k99e2d7bf]
+theo: Chi arriva prima? E quali case raggiunge da lì la tua nuova donna?
+
+[theo-kb407202e]
+theo: Prima porta avanti il secondo pedone. In due passano.
+
+[theo-kf14295b2]
+theo: Non catturare, spingi. Dall’angolo la tua nuova donna colpisce la casa dove l’altro vuole promuovere.
+
+[theo-ka7d8f671]
+theo: Il tuo pedone ha via libera. Corri e non voltarti.
+
+[theo-k702d5e41]
+theo: Se uno dei tuoi pedoni viene catturato, quale colonna si libera?
+
+[theo-k676a88bd]
+theo: Sacrifica il pedone centrale. Comunque lo catturino, accanto si apre una strada.
+
+[theo-k43621579]
+theo: Guarda da che lato hanno catturato. Dall’altro lato ora avanza il pedone successivo.
+
+[theo-kbd7a45f5]
+theo: Un pedone ha via libera. Vai, l’altro re è troppo lontano.
+
+[theo-k012266b4]
+theo: Quante case ci sono tra i re, e a chi tocca?
+
+[theo-k903a7bd9]
+theo: Conta le case tra i re. Dopo la tua mossa il numero deve essere dispari, sulla stessa colonna o spostato di lato.
+
+[theo-k6c689930]
+theo: Mettiti di fronte, con una casa in mezzo. L’altro re deve spostarsi e tu passi dal lato libero.
+
+[theo-kab9058f3]
+theo: Sei passato. Prendi il pedone e poi porta il tuo al traguardo.
+
+[theo-kc8abbee6]
+theo: Dove deve stare l’altro re quando arriva il tuo pedone? Quanti passi mancano?
+
+[theo-k9d23f750]
+theo: Un passo o due? Quando il tuo pedone arriva sulla 6ª traversa, l’altro re deve essere nell’angolo.
+
+[theo-kbac71ff4]
+theo: Ora il ritmo è giusto. Il re resta fermo, il pedone avanza passo dopo passo.
+
+[theo-k3ac7b22e]
+theo: Il tuo pedone è arrivato. Se l’altro cattura, ricattura. Poi l’ultimo pedone corre fino in fondo.
+
+[theo-k53eddfe7]
+theo: Dove andrà ora l’altro re, e potrai poi metterti al posto giusto?
+
+[theo-kd493949f]
+theo: Non correre verso l’altro re. Tieni le distanze, anche dall’angolo se serve, con un numero dispari di case in mezzo.
+
+[theo-kc3ebca75]
+theo: Mettiti esattamente di fronte, con una casa in mezzo. Così il re bianco non arriva al tuo pedone.
+
+[theo-k18702006]
+theo: I pedoni sono stati scambiati. Resta davanti all’ultimo pedone bianco e rimettiti di fronte al re.
+
 [theo-k327183ef]
 zeigt: Dopo # la vittoria sfuma.
 theo: Così la vittoria svanisce.
@@ -18721,6 +18973,90 @@ fridolin: La torre è ben piazzata. Muovila avanti e indietro sulla 6ª traversa
 [fridolin-k54b1f710]
 fridolin: Il pedone è sulla 6ª traversa e non ripara più il suo re dagli scacchi. Porta la torre molto indietro e dai scacco da lì.
 
+[fridolin-k358adcd1]
+fridolin: Quale pedone può ancora avanzare senza essere catturato?
+
+[fridolin-keeffedde]
+fridolin: Ferma il pedone più avanzato: metti il tuo proprio davanti. Oppure avvicina il re.
+
+[fridolin-k4f91b292]
+fridolin: Ora il tuo pedone ne blocca due. Il tuo re ha tempo: non lasciar passare l’altro re.
+
+[fridolin-k2bf1778f]
+fridolin: Ora decide un solo pedone. Catturalo, oppure metti il re davanti.
+
+[fridolin-kd1ef06f1]
+fridolin: Di che colore è la casa d’angolo dove arriva il pedone? L’alfiere la controlla?
+
+[fridolin-k79255875]
+fridolin: Corri nell’angolo dove il pedone vuole promuovere. Da lì questo alfiere non può cacciarti.
+
+[fridolin-k06923d1d]
+fridolin: Sei arrivato in tempo. Resta nell’angolo e muoviti solo tra esso e le case accanto.
+
+[fridolin-k9d26d13f]
+fridolin: Il pedone è proprio davanti a te. Catturalo se nessuno lo difende. Altrimenti resta nell’angolo: al peggio è stallo.
+
+[fridolin-k2ac58766]
+fridolin: Chi arriva prima? E quali case raggiunge da lì la tua nuova donna?
+
+[fridolin-kd9a7ca23]
+fridolin: Prima porta avanti il secondo pedone. In due passano.
+
+[fridolin-kfe64da23]
+fridolin: Non catturare, spingi. Dall’angolo la tua nuova donna colpisce la casa dove l’altro vuole promuovere.
+
+[fridolin-k626e08de]
+fridolin: Il tuo pedone ha via libera. Corri e non voltarti.
+
+[fridolin-k9f84a126]
+fridolin: Se uno dei tuoi pedoni viene catturato, quale colonna si libera?
+
+[fridolin-kde8cf4fa]
+fridolin: Sacrifica il pedone centrale. Comunque lo catturino, accanto si apre una strada.
+
+[fridolin-ked3eaa96]
+fridolin: Guarda da che lato hanno catturato. Dall’altro lato ora avanza il pedone successivo.
+
+[fridolin-k74d8f990]
+fridolin: Un pedone ha via libera. Vai, l’altro re è troppo lontano.
+
+[fridolin-k9d79772f]
+fridolin: Quante case ci sono tra i re, e a chi tocca?
+
+[fridolin-k76d188dc]
+fridolin: Conta le case tra i re. Dopo la tua mossa il numero deve essere dispari, sulla stessa colonna o spostato di lato.
+
+[fridolin-k327a1a55]
+fridolin: Mettiti di fronte, con una casa in mezzo. L’altro re deve spostarsi e tu passi dal lato libero.
+
+[fridolin-kbea11d88]
+fridolin: Sei passato. Prendi il pedone e poi porta il tuo al traguardo.
+
+[fridolin-k1449ceb3]
+fridolin: Dove deve stare l’altro re quando arriva il tuo pedone? Quanti passi mancano?
+
+[fridolin-kc4d2e4d5]
+fridolin: Un passo o due? Quando il tuo pedone arriva sulla 6ª traversa, l’altro re deve essere nell’angolo.
+
+[fridolin-k1b0ecd29]
+fridolin: Ora il ritmo è giusto. Il re resta fermo, il pedone avanza passo dopo passo.
+
+[fridolin-k35c2f621]
+fridolin: Il tuo pedone è arrivato. Se l’altro cattura, ricattura. Poi l’ultimo pedone corre fino in fondo.
+
+[fridolin-k487326e4]
+fridolin: Dove andrà ora l’altro re, e potrai poi metterti al posto giusto?
+
+[fridolin-k2c88bafc]
+fridolin: Non correre verso l’altro re. Tieni le distanze, anche dall’angolo se serve, con un numero dispari di case in mezzo.
+
+[fridolin-kf7e2feba]
+fridolin: Mettiti esattamente di fronte, con una casa in mezzo. Così il re bianco non arriva al tuo pedone.
+
+[fridolin-k457f5581]
+fridolin: I pedoni sono stati scambiati. Resta davanti all’ultimo pedone bianco e rimettiti di fronte al re.
+
 [fridolin-k916c68aa]
 zeigt: Dopo # la vittoria sfuma.
 fridolin: Così la vittoria svanisce.
@@ -21478,6 +21814,90 @@ irina: La torre è ben piazzata. Muovila avanti e indietro sulla 6ª traversa fi
 
 [irina-ka74e0bb8]
 irina: Il pedone è sulla 6ª traversa e non ripara più il suo re dagli scacchi. Porta la torre molto indietro e dai scacco da lì.
+
+[irina-k94de6d09]
+irina: Quale pedone può ancora avanzare senza essere catturato?
+
+[irina-kf06c9116]
+irina: Ferma il pedone più avanzato: metti il tuo proprio davanti. Oppure avvicina il re.
+
+[irina-kc0a08c9a]
+irina: Ora il tuo pedone ne blocca due. Il tuo re ha tempo: non lasciar passare l’altro re.
+
+[irina-kbba00477]
+irina: Ora decide un solo pedone. Catturalo, oppure metti il re davanti.
+
+[irina-kc49b2509]
+irina: Di che colore è la casa d’angolo dove arriva il pedone? L’alfiere la controlla?
+
+[irina-k860be60d]
+irina: Corri nell’angolo dove il pedone vuole promuovere. Da lì questo alfiere non può cacciarti.
+
+[irina-k1c3f11e5]
+irina: Sei arrivato in tempo. Resta nell’angolo e muoviti solo tra esso e le case accanto.
+
+[irina-ka88b2d87]
+irina: Il pedone è proprio davanti a te. Catturalo se nessuno lo difende. Altrimenti resta nell’angolo: al peggio è stallo.
+
+[irina-k457af23e]
+irina: Chi arriva prima? E quali case raggiunge da lì la tua nuova donna?
+
+[irina-kd09c92ab]
+irina: Prima porta avanti il secondo pedone. In due passano.
+
+[irina-k0f56e7eb]
+irina: Non catturare, spingi. Dall’angolo la tua nuova donna colpisce la casa dove l’altro vuole promuovere.
+
+[irina-k547f2566]
+irina: Il tuo pedone ha via libera. Corri e non voltarti.
+
+[irina-kb608d43e]
+irina: Se uno dei tuoi pedoni viene catturato, quale colonna si libera?
+
+[irina-kfedf1382]
+irina: Sacrifica il pedone centrale. Comunque lo catturino, accanto si apre una strada.
+
+[irina-kfb6b8cce]
+irina: Guarda da che lato hanno catturato. Dall’altro lato ora avanza il pedone successivo.
+
+[irina-ke0795728]
+irina: Un pedone ha via libera. Vai, l’altro re è troppo lontano.
+
+[irina-k13f7da17]
+irina: Quante case ci sono tra i re, e a chi tocca?
+
+[irina-kf0282164]
+irina: Conta le case tra i re. Dopo la tua mossa il numero deve essere dispari, sulla stessa colonna o spostato di lato.
+
+[irina-kf374772d]
+irina: Mettiti di fronte, con una casa in mezzo. L’altro re deve spostarsi e tu passi dal lato libero.
+
+[irina-k69e7b840]
+irina: Sei passato. Prendi il pedone e poi porta il tuo al traguardo.
+
+[irina-k287f773b]
+irina: Dove deve stare l’altro re quando arriva il tuo pedone? Quanti passi mancano?
+
+[irina-kef7558ad]
+irina: Un passo o due? Quando il tuo pedone arriva sulla 6ª traversa, l’altro re deve essere nell’angolo.
+
+[irina-kc5c3e3d1]
+irina: Ora il ritmo è giusto. Il re resta fermo, il pedone avanza passo dopo passo.
+
+[irina-k0d66f879]
+irina: Il tuo pedone è arrivato. Se l’altro cattura, ricattura. Poi l’ultimo pedone corre fino in fondo.
+
+[irina-k0a956b3c]
+irina: Dove andrà ora l’altro re, e potrai poi metterti al posto giusto?
+
+[irina-k953e2814]
+irina: Non correre verso l’altro re. Tieni le distanze, anche dall’angolo se serve, con un numero dispari di case in mezzo.
+
+[irina-k8849da02]
+irina: Mettiti esattamente di fronte, con una casa in mezzo. Così il re bianco non arriva al tuo pedone.
+
+[irina-kb01c65c9]
+irina: I pedoni sono stati scambiati. Resta davanti all’ultimo pedone bianco e rimettiti di fronte al re.
 
 [irina-ke2286bb2]
 zeigt: Dopo # la vittoria sfuma.
