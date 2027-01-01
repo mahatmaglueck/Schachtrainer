@@ -25,6 +25,7 @@ function uwUmstand(v, i, vor) {
       ph: i < 20 ? 'o' : (v.fens[i].split(' ')[0].match(/[qrbn]/gi) || []).length <= 6 ? 'e' : 'm',
       x: 0,
       ...ixMerkmale(v.fens[i], v.my),
+      ...ixNamen(v, i),
     },
     // Nur zum Vermuten, nicht zum Speichern
     w = { m, basis, plus: plus || 0 };

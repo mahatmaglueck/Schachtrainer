@@ -2,7 +2,7 @@
 
 Hier steht, was der Trainer über Schach wissen soll, bevor jemand einen Satz für ihn schreibt (#288). Es kommt aus freien Schachbüchern, ist in eigenen Worten festgehalten und Stellung für Stellung nachgerechnet.
 
-**So wird die Datei benutzt:** Vor der Arbeit an Trainertexten, Lernkarten oder Aufgaben das passende Thema lesen. Die Idee sagt, was der Trainer erklären soll. Der Denkfehler sagt, warum jemand danebenliegt. Die Frage hilft, bevor die Lösung verraten wird. Die Sätze der fünf Trainer entstehen daraus neu, jeder in seinem Ton. Die Themen 1 bis 8 stecken seit 1.95.57 im Endspieltraining (`ENDG` in `src/app/13-endspiele.js`), die Themen 9 bis 16 sind noch nirgends eingebaut.
+**So wird die Datei benutzt:** Vor der Arbeit an Trainertexten, Lernkarten oder Aufgaben das passende Thema lesen. Die Idee sagt, was der Trainer erklären soll. Der Denkfehler sagt, warum jemand danebenliegt. Die Frage hilft, bevor die Lösung verraten wird. Die Sätze der fünf Trainer entstehen daraus neu, jeder in seinem Ton. Die Themen 1 bis 8 stecken seit 1.95.57 im Endspieltraining (`ENDG` in `src/app/13-endspiele.js`), Acht Themen erkennt die App seit 1.95.61 beim Namen, in Taktikaufgaben und eigenen Partien (`IX_NAMEN` in `src/app/58g-namen.js`): 3, 4, 10 bis 14 und 16. Für die übrigen gibt es keine sichere Regel.
 
 **So kommt etwas hinein**
 
