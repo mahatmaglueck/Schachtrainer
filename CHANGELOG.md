@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.95.63 – 2027-01-01
+
+- **Geschichten**: Sind zwei Teile offen, liegen ihre Bilder nicht mehr übereinander. Jedes bleibt bei seinem eigenen Text stehen.
+- Das Bild des Kapitels bleibt gleich groß, wenn du den ersten Teil öffnest.
+
 ## 1.95.62 – 2026-12-31
 
 - **Nur Text am Brett**: Unter „Mehr“ schaltest du die Stimme aus und wieder ein, bei jedem Trainer und jedem Gegner. Wer gerade spricht, hört sofort auf, und der Text bleibt stehen.

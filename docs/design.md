@@ -560,7 +560,7 @@ Bis das Programm geladen ist, steht nur das Startbild da (`#ladeBild` in `traine
 
 ### Mitlesen in Geschichten
 
-Das Bild der offenen Szene bleibt oben stehen (`.mitB`), der Text gleitet dahinter weg (`31d-mitlesen.js`, René, 26.12.2026). Das gilt in Kapiteln, bei Minispielen und im Reisetagebuch, noch nicht im Prolog.
+Das Bild der offenen Szene bleibt oben stehen (`.mitB`), der Text gleitet dahinter weg (`31d-mitlesen.js`, René, 26.12.2026). Das gilt in Kapiteln, bei Minispielen und im Reisetagebuch, noch nicht im Prolog. Jedes Bild bleibt nur bis zum Ende seiner eigenen Szene stehen, nie liegen zwei übereinander. Das Kapitelbild gehört zur ersten Szene (`.mitT`) und ist gelesen wie ungelesen gleich groß.
 
 - Still läuft der Text nach dreieinhalb Sekunden knapp unter dem Lesetempo (elf Zeichen je Sekunde). Ist der Rest ganz zu sehen, bleibt er stehen.
 - Ein Tipp auf einen Absatz liest ab dort vor (`vlAb`), noch einer macht Pause. Das Zeichen `.vlHier` steht über der Zeile und verdeckt kein Wort. Der Text folgt der Stimme, der gelesene Absatz verschwindet hinter dem Bild. Ohne Aufnahme hält der Tipp nur das Gleiten an oder lässt es weiterlaufen.

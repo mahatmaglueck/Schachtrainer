@@ -546,7 +546,7 @@ body.pgOn #zentop{display:none}
 [data-vl]{scroll-margin-block:calc(2 * var(--tap))}
 /* Mitlesen (31d-mitlesen.js): Das Bild der Szene bleibt stehen, der Text gleitet dahinter weg und wird am Rand weich */
 .mitB{position:sticky;top:0;z-index:3;margin-inline:calc(var(--sp-1) * -1);padding:var(--sp-2) var(--sp-1) 0;background:var(--bg)}.mitB::after{content:'';position:absolute;inset:100% 0 auto;height:var(--sp-4);background:linear-gradient(var(--bg),transparent);pointer-events:none}.hjsc .mitB{background:var(--surf)}.hjsc .mitB::after{background:linear-gradient(var(--surf),transparent)}
-.mitB .hjscn,.mitB .hjimg.big{width:100%;max-height:36dvh;margin-top:0;margin-bottom:0}.mitB img{object-position:50% 35%}.mitB+*{margin-top:var(--sp-4)}
+.mitRuht{position:relative}.mitB .hjscn,.mitB .hjimg.big{width:100%;max-height:36dvh;margin-top:0;margin-bottom:0}.mitB img{object-position:50% 35%}.mitB+*{margin-top:var(--sp-4)}
 .vlKann{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}.vlHier{position:absolute;top:-17px;right:0;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--acc-ink);pointer-events:none}.vlHier .ic{width:14px;height:14px}
 [data-vl].vlOn{background:var(--acc-soft);border-radius:var(--r-s);box-shadow:0 0 0 var(--sp-1) var(--acc-soft)}
 /* Mit Lichess verbinden (69-lichess.js) */
