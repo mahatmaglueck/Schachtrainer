@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === '69b3eee7dc') return;
+if (bau === 'ee290506d6') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -14290,7 +14290,8 @@ return;
 const a = c.side ? hjSideActive(c) : hjActive();
 const lesen = c.steps.find(s => HJ.read === s.k) || (a && c.steps.find(s => s.k === a.k)),
 kopf = hjImg(c.steps[0].k, c.ico, c.g, 'big'),
-bild = lesen === c.steps[0] ? `<div class="mitB">${kopf}</div>` : kopf;
+erste = lesen === c.steps[0],
+bild = `${erste ? '<div class="mitT">' : ''}<div class="mitB${erste ? '' : ' mitRuht'}">${kopf}</div>`;
 let h = `${pgBack('id="hjback"', HJ.diary ? T('journey.diary') : T('tab.hero'))}<p class="hjact">${esc(HL(c, 'act'))} · ${c.side ? esc(hjSideLbl(c)) : HJT('chapter') + ' ' + (HCH.indexOf(c) + 1)}</p><h2 class="hjtitle">${esc(HL(c, 't'))}</h2>${bild}${hjChapterSkills(c)}`;
 c.steps.forEach(s => {
 const done = HJ.s.done[s.k],
@@ -14351,6 +14352,7 @@ h += `<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div 
 }
 }
 h += '</div>';
+if (erste && s === c.steps[0]) h += '</div>';
 });
 if (hjChDone(c) && !c.side) {
 const i = HCH.indexOf(c),

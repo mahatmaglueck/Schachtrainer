@@ -2062,7 +2062,7 @@ body.pgOn #zentop{display:none}
 [data-vl]{scroll-margin-block:calc(2 * var(--tap))}
 /* Mitlesen (31d-mitlesen.js): Das Bild der Szene bleibt stehen, der Text gleitet dahinter weg und wird am Rand weich */
 .mitB{position:sticky;top:0;z-index:3;margin-inline:calc(var(--sp-1) * -1);padding:var(--sp-2) var(--sp-1) 0;background:var(--bg)}.mitB::after{content:'';position:absolute;inset:100% 0 auto;height:var(--sp-4);background:linear-gradient(var(--bg),transparent);pointer-events:none}.hjsc .mitB{background:var(--surf)}.hjsc .mitB::after{background:linear-gradient(var(--surf),transparent)}
-.mitB .hjscn,.mitB .hjimg.big{width:100%;max-height:36dvh;margin-top:0;margin-bottom:0}.mitB img{object-position:50% 35%}.mitB+*{margin-top:var(--sp-4)}
+.mitRuht{position:relative}.mitB .hjscn,.mitB .hjimg.big{width:100%;max-height:36dvh;margin-top:0;margin-bottom:0}.mitB img{object-position:50% 35%}.mitB+*{margin-top:var(--sp-4)}
 .vlKann{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}.vlHier{position:absolute;top:-17px;right:0;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--acc-ink);pointer-events:none}.vlHier .ic{width:14px;height:14px}
 [data-vl].vlOn{background:var(--acc-soft);border-radius:var(--r-s);box-shadow:0 0 0 var(--sp-1) var(--acc-soft)}
 /* Mit Lichess verbinden (69-lichess.js) */
@@ -19430,7 +19430,9 @@ function hjRenderCh(el, c) {
   // Die Szene, die offen ist. Bei der ersten bleibt das Kapitelbild beim Lesen oben stehen, alle anderen haben ein eigenes.
   const lesen = c.steps.find(s => HJ.read === s.k) || (a && c.steps.find(s => s.k === a.k)),
     kopf = hjImg(c.steps[0].k, c.ico, c.g, 'big'),
-    bild = lesen === c.steps[0] ? `<div class="mitB">${kopf}</div>` : kopf;
+    erste = lesen === c.steps[0],
+    // Gleich groß, ob gelesen wird oder nicht. Stehen bleibt es nur bis zum Ende der ersten Szene (.mitT), danach kommt das Bild der nächsten.
+    bild = `${erste ? '<div class="mitT">' : ''}<div class="mitB${erste ? '' : ' mitRuht'}">${kopf}</div>`;
   let h = `${pgBack('id="hjback"', HJ.diary ? T('journey.diary') : T('tab.hero'))}<p class="hjact">${esc(HL(c, 'act'))} · ${c.side ? esc(hjSideLbl(c)) : HJT('chapter') + ' ' + (HCH.indexOf(c) + 1)}</p><h2 class="hjtitle">${esc(HL(c, 't'))}</h2>${bild}${hjChapterSkills(c)}`;
   c.steps.forEach(s => {
     const done = HJ.s.done[s.k],
@@ -19491,6 +19493,7 @@ function hjRenderCh(el, c) {
       }
     }
     h += '</div>';
+    if (erste && s === c.steps[0]) h += '</div>';
   });
   if (hjChDone(c) && !c.side) {
     const i = HCH.indexOf(c),
@@ -54752,7 +54755,7 @@ async function lpInbox(fen, move, text, ply) {
     const note = field('textarea', T('lp.note'));
     note.placeholder = T('lp.note');
     action(T('lp.send'), () =>
-      post('POST', { scope: group.value, fen, move, version: '1.95.62', text: text + '\n' + note.value }),
+      post('POST', { scope: group.value, fen, move, version: '1.95.63', text: text + '\n' + note.value }),
     ).classList.add('pri');
     if (ply !== null)
       action('PGN · ' + T('lp.note'), () => {
@@ -54763,7 +54766,7 @@ async function lpInbox(fen, move, text, ply) {
         w.__close();
         renderZen();
       });
-    const draft = fen + '\n' + move + '\n1.95.62';
+    const draft = fen + '\n' + move + '\n1.95.63';
     action(T('lp.github'), () =>
       window.open(
         'https://github.com/mahatmaglueck/Schachtrainer/issues/new?body=' + encodeURIComponent(draft),
