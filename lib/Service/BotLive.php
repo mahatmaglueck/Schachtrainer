@@ -110,8 +110,9 @@ class BotLive {
 		$this->only($q->delete('st_bot_live'), $where)->executeStatement();
 	}
 
-	private function value(IQueryBuilder $q, int|string $v): string {
-		return (string)$q->createNamedParameter($v, is_int($v) ? IQueryBuilder::PARAM_INT : IQueryBuilder::PARAM_STR);
+	/** Den Platzhalter so weitergeben, wie Nextcloud ihn liefert. Als Text hielte die Datenbank ihn für einen Spaltennamen. */
+	private function value(IQueryBuilder $q, int|string $v): mixed {
+		return $q->createNamedParameter($v, is_int($v) ? IQueryBuilder::PARAM_INT : IQueryBuilder::PARAM_STR);
 	}
 
 	private function only(IQueryBuilder $q, array $where): IQueryBuilder {
