@@ -376,7 +376,7 @@ function gInit() {
   function tapZone(el, prev, next) {
     el.addEventListener('click', e => {
       if (e.target.closest('button,a,summary,input,select,textarea,label,details,.confirm')) return;
-      if (getSelection && String(getSelection()).length) return;
+      if ((getSelection && String(getSelection()).length) || stBlase(e)) return;
       const r = el.getBoundingClientRect(),
         b = $(e.clientX - r.left < r.width / 2 ? prev : next);
       if (b && !b.disabled && !b.closest('.hide')) b.click();

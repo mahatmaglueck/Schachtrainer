@@ -45,6 +45,9 @@ let ubNaechste = () => {},
 let moDa = () => '';
 // „Zusammen am Brett“, sobald 73g-gleichesbrett.js da ist
 let gbKreis = () => '';
+// Stimme aus und an, sobald 71k-stimme.js da ist
+let stDa = () => '',
+  stBlase = () => null;
 function krPaint() {
   if (mode !== 'study') blasePaint('ocob', false);
   const el = $('spKreise'),
@@ -61,9 +64,10 @@ function krPaint() {
       ggDa() +
       moDa() +
       bgKnopf() +
-      gbKreis(),
+      gbKreis() +
+      stDa(),
   );
-  krSetzen($('krVornZ'), ggDa() + bgKnopf());
+  krSetzen($('krVornZ'), ggDa() + bgKnopf() + stDa());
   // Partie gegen Freunde: „Neue Partie“ öffnet dieselbe Seite wie „Freund herausfordern“ (spSetup).
   const freund = mode === 'match',
     neu = T('mt.new');

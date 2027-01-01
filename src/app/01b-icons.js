@@ -4,6 +4,7 @@
 const ICN = {
   skip: '<path d="M5 5l10 7-10 7zM19 5v14"/>',
   sound: '<path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+  soundOff: '<path d="M4 9v6h4l5 4V5L8 9zM16.5 9.5l5 5M21.5 9.5l-5 5"/>',
   pause: '<path d="M8 5v14M16 5v14"/>',
   forward: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
   bulb: '<path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9H9Zm1 4h4"/>',

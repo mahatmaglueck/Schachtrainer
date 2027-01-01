@@ -187,7 +187,7 @@ function vlBind(el) {
 // In manchen Sprachen sind nicht alle Trainer aufgenommen. Wer keine Stimme hat, bleibt Text.
 const vlVoiced = () => COACHES.find(c => VL_FILES[c.id + '-pr1']),
   vlCoachCan = () => VL_LANG === LANG && !!window.__NC?.audio && !!vlVoiced();
-// Von Anfang an eingeschaltet, abschalten nur in den persönlichen Einstellungen (ui.voices). Wer dort die Töne am Brett abgestellt und zu den
+// Von Anfang an eingeschaltet, abschalten in den persönlichen Einstellungen oder am Brett unter „Mehr“ (ui.voices, 71k-stimme.js). Wer dort die Töne am Brett abgestellt und zu den
 // Stimmen nichts gewählt hat, will Ruhe: Dann schweigen auch sie.
 const vlCoachOn = () => {
   const v = window.__NC?.ui?.voices;
@@ -499,6 +499,7 @@ function vlRead(el) {
     .join('\n')
     .trim();
 }
+const vlRolle = el => (el.id === 'olBlase' ? 'lektion' : el.matches('.cobub,.zcard') ? 'coach' : 'foe');
 function vlBoard() {
   const now = {},
     neu = {},
@@ -507,7 +508,7 @@ function vlBoard() {
   for (const el of document.querySelectorAll(VLB_BLASEN + VLB_CARD)) {
     if (!el.getClientRects().length) continue;
     // Die Eröffnungslektion hat zwei Blasen desselben Trainers: Anfang und Ende stehen oben, der Zug darunter.
-    const role = el.id === 'olBlase' ? 'lektion' : el.matches('.cobub,.zcard') ? 'coach' : 'foe',
+    const role = vlRolle(el),
       who = vlWho(el.dataset.voice),
       t = vlRead(el);
     now[role] = who + '|' + t;
