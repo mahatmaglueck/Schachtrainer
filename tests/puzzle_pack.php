@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace OCP { class IUserManager { public function get(string $u) { return $this; } public function isEnabled(): bool { return true; } }
     class IGroupManager { public function __construct(private bool $admin = true) {} public function isAdmin(string $u): bool { return $this->admin; } }
     class IURLGenerator {} }
-namespace OCA\Schachtrainer\Service { class Tasks { public int $n = 0; public function clean(int $now): void { $this->n++; } public array $offen = []; public function mine(string $u, int $now): array { return $this->offen; } } class Talks { public int $n = 0; public array $da = []; public function clean(): void { $this->n++; } public function mine(string $u): array { return $this->da; } } class Live { public int $n = 0; public function clean(int $now): void { $this->n++; } }
+namespace OCA\Schachtrainer\Service { class Tasks { public int $n = 0; public function clean(int $now): void { $this->n++; } public array $offen = []; public function mine(string $u, int $now): array { return $this->offen; } } class Talks { public int $n = 0; public array $da = []; public function clean(): void { $this->n++; } public function mine(string $u): array { return $this->da; } } class Live { public int $n = 0; public function clean(int $now): void { $this->n++; } } class BotLive { public int $n = 0; public function clean(int $now): void { $this->n++; } }
     class Cups { public int $n = 0; public int $ticks = 0; public array $da = []; public function clean(int $now): void { $this->n++; } public function tickAll(int $now): void { $this->ticks++; } public function mine(string $u, int $now): array { return $this->da; } } class Sheets { public int $n = 0; public array $da = []; public function clean(): void { $this->n++; } public function mine(string $u): array { return $this->da; } } class Rounds { public int $n = 0; public function clean(int $now): void { $this->n++; } } class Pairs { public int $n = 0; public array $da = []; public function clean(int $now): void { $this->n++; } public function mine(string $u): array { return $this->da; } } }
 namespace OCP\DB\QueryBuilder { interface IQueryBuilder { public const PARAM_INT = 1; } }
 namespace OCP {
@@ -77,14 +77,14 @@ namespace {
     $pack = new PuzzlePack($depot, $http, $cfg, $sys, $time); $pack->root = $tmp;
     $stories = new Stories($depot, $http, $cfg, $sys, $time); $stories->root = $tmp;
     $puzzles = new Puzzles($db, $cfg, $pack);
-    $job = new OCA\Schachtrainer\BackgroundJob\LoadNews($time, $stories, $pack, $puzzles, $tasks = new OCA\Schachtrainer\Service\Tasks(), $talks = new OCA\Schachtrainer\Service\Talks(), $live = new OCA\Schachtrainer\Service\Live(), $cups = new OCA\Schachtrainer\Service\Cups(), $pairs = new OCA\Schachtrainer\Service\Pairs(), $rounds = new OCA\Schachtrainer\Service\Rounds(), $sheets = new OCA\Schachtrainer\Service\Sheets(), $log);
+    $job = new OCA\Schachtrainer\BackgroundJob\LoadNews($time, $stories, $pack, $puzzles, $tasks = new OCA\Schachtrainer\Service\Tasks(), $talks = new OCA\Schachtrainer\Service\Talks(), $live = new OCA\Schachtrainer\Service\Live(), $botLive = new OCA\Schachtrainer\Service\BotLive(), $cups = new OCA\Schachtrainer\Service\Cups(), $pairs = new OCA\Schachtrainer\Service\Pairs(), $rounds = new OCA\Schachtrainer\Service\Rounds(), $sheets = new OCA\Schachtrainer\Service\Sheets(), $log);
     $day = function (int $n = 1) use ($time): void { $time->now += $n * 86400; };
 
     $base = $puzzles->ensureLoaded(); check($base > 8000 && $pack->info() === null, 'Ohne Paket nur die Aufgaben der App');
     $w = $db->writes; $puzzles->ensureLoaded(); check($db->writes === $w, 'nichts doppelt schreiben');
 
     // Ohne Internet keine Anfrage, kein Fehler
-    $sys->net = false; $job->go(); check(!$http->asked && $log->n === 0 && $tasks->n === 1 && $talks->n === 1 && $live->n === 1 && $cups->n === 1 && $pairs->n === 1 && $rounds->n === 1, 'Server ohne Internet, aufgeräumt wird trotzdem'); $sys->net = true;
+    $sys->net = false; $job->go(); check(!$http->asked && $log->n === 0 && $tasks->n === 1 && $talks->n === 1 && $live->n === 1 && $botLive->n === 1 && $cups->n === 1 && $pairs->n === 1 && $rounds->n === 1, 'Server ohne Internet, aufgeräumt wird trotzdem'); $sys->net = true;
     // Falsch unterschrieben oder beschädigt: Alles bleibt, wie es war. Die Geschichten sind davon unabhängig.
     [$rawA, $a, $binA] = $month('a'); [$rawB, $b, $binB] = $month('b');
     $http->files[Stories::INDEX] = $sign(['serial' => 1, 'stories' => []]);

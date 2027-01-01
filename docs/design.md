@@ -143,6 +143,10 @@ Private Notizen gehören zum gewählten Halbzug. Beim Teilen ist ihre Aufnahme i
 Unter dem Brett stehen der Chat (bei aktivem Talk) und „Mehr“ mit Teilen, Notizen, Neue Partie und Ende. Bietet der Gegner Remis an, steht „Ende“ offen in der Leiste. Nur ein Werkzeug ist geöffnet. Nach Abschluss ersetzt die Analyse das Ende, wenn Züge vorhanden sind. Die Aufgabe erfordert eine Bestätigung. Zugbezüge verwenden Partie-ID und Halbzug. Der private Talk öffnet sich erst auf Wunsch. Die Zugliste unter Notizen zeigt Notizen und geladene Chatverweise.
 Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Züge und Ergebnis. Die Verzögerung hält zwei Halbzüge und nach Ende 60 Sekunden zurück. Freigaben können beide Seiten entziehen. Ein kopierter Stellungslink ist eine statische Kopie einschließlich des bewusst eingegebenen Kommentars. Private Notizen verlassen die App nur nach ausdrücklicher Auswahl. Dateien sind Exporte, externe Änderungen haben Vorrang.
 
+### Live zuschauen bei einem Bot
+
+Partien gegen Bots bieten unter „Teilen“ dieselben drei Zeilen wie Freundespartien: Live zuschauen, Stellung, Partie. Die Auswahl des Publikums ist dieselbe (`mxPublikum`). Eine zweite Zustimmung und eine Verzögerung entfallen, denn der Gegner ist kein Mensch. Bis zum Tippen auf „Live starten“ verlässt kein Zug das Gerät. Danach gehen nur Züge und Ergebnis hinaus, nie Notizen oder Trainersätze. Ein Punkt an „Teilen“ zeigt, dass gerade jemand zusehen kann. Je Konto läuft höchstens eine Freigabe. Sie endet mit „Zugriff entziehen“, mit dem ersten Zug einer neuen Partie oder nach einem Tag ohne Zug.
+
 ## 1. Aufgaben und Reihenfolge
 
 | Bereich | Frage des Spielers | Zuerst sichtbar | Weitere Inhalte |

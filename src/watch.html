@@ -5,7 +5,7 @@
 /*THEME*/
 main{max-width:620px;overflow-wrap:anywhere}
 h1{font:var(--fs-2xl)/1.2 var(--font-story);margin-block:var(--sp-3)}
-#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:var(--r-m);overflow:hidden;container-type:inline-size}
+#board{display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:var(--r-m);overflow:hidden;container-type:inline-size}
 #board span{display:grid;place-items:center;line-height:1;font-size:10cqw;background:var(--light);color:var(--art-black);font-family:"DejaVu Sans",serif}
 #board .dark{background:var(--dark)}
 #board .white{color:var(--art-white);-webkit-text-stroke:0.22cqw var(--art-black)}
@@ -26,7 +26,7 @@ small{color:var(--acc)}
 const words=/*WORDS*/,lang=navigator.language.slice(0,2),t=k=>words[k][lang]||words[k].en
 document.documentElement.lang=lang
 const find=s=>document.querySelector(s),board=find('#board'),title=find('h1'),msg=find('p')
-const data=location.hash.slice(1),live=/^m=(\d{1,18})\.([a-f0-9]{64})$/.exec(data)
+const data=location.hash.slice(1),live=/^([mb])=(\d{1,18})\.([a-f0-9]{64})$/.exec(data)
 let cursor=null,positions=[],san=[],moves=[]
 function show(){
  const k=cursor??moves.length,g=new Chess(positions[k]),last=moves[k-1]||''
@@ -55,8 +55,8 @@ function unavailable(){
 }
 async function refresh(){
  try{
-  const url=new URL(location.href);url.hash='';url.pathname+='/'+live[1]
-  const r=await fetch(url,{headers:{'X-Chess-View':live[2]},cache:'no-store',redirect:'error'})
+  const url=new URL(location.href);url.hash='';url.pathname+=(live[1]==='b'?'/bot/':'/')+live[2]
+  const r=await fetch(url,{headers:{'X-Chess-View':live[3]},cache:'no-store',redirect:'error'})
   if(!r.ok){unavailable();return}
   const d=await r.json(),g=new Chess(d.start||undefined)
   moves=d.moves;positions=[g.fen()]

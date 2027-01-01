@@ -996,6 +996,7 @@ mx.download,PGN herunterladen,Download PGN,Descargar PGN,Télécharger le PGN,De
 mx.playerLink,Partielink für Mitspieler kopieren,Copy players’ link,Copiar enlace de jugadores,Copier le lien des joueurs,Copiar link dos jogadores,复制对局者链接,Копировать ссылку для игроков,Spelerslink kopiëren,Copia link dei giocatori,Kopiuj link dla graczy,対局者用リンクをコピー
 mx.copied,Kopiert,Copied,Copiado,Copié,Copiado,已复制,Скопировано,Gekopieerd,Copiato,Skopiowano,コピーしました
 mx.start,Start,Start,Inicio,Début,Início,开始,Начало,Start,Inizio,Początek,開始
+lz.start,Live starten,Go live,Empezar en directo,Démarrer le direct,Iniciar ao vivo,开始直播,Начать трансляцию,Live starten,Avvia la diretta,Rozpocznij na żywo,ライブ開始
 mx.prev,Voriger Zug,Previous move,Jugada anterior,Coup précédent,Lance anterior,上一步,Предыдущий ход,Vorige zet,Mossa precedente,Poprzedni ruch,前の手
 mx.next,Nächster Zug,Next move,Jugada siguiente,Coup suivant,Lance seguinte,下一步,Следующий ход,Volgende zet,Mossa successiva,Następny ruch,次の手
 archive.label,PGN-Ablage in Dateien,PGN archive in Files,Archivo PGN en Archivos,Archive PGN dans Fichiers,Arquivo PGN em Arquivos,文件中的 PGN 存档,Архив PGN в Файлах,PGN-archief in Bestanden,Archivio PGN in File,Archiwum PGN w Plikach,ファイルの PGN 保存

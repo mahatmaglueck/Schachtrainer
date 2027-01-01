@@ -248,7 +248,7 @@ button,select{font:inherit;color:inherit}
 
 main{max-width:620px;overflow-wrap:anywhere}
 h1{font:var(--fs-2xl)/1.2 var(--font-story);margin-block:var(--sp-3)}
-#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:var(--r-m);overflow:hidden;container-type:inline-size}
+#board{display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:var(--r-m);overflow:hidden;container-type:inline-size}
 #board span{display:grid;place-items:center;line-height:1;font-size:10cqw;background:var(--light);color:var(--art-black);font-family:"DejaVu Sans",serif}
 #board .dark{background:var(--dark)}
 #board .white{color:var(--art-white);-webkit-text-stroke:0.22cqw var(--art-black)}
@@ -2139,7 +2139,7 @@ if (typeof define !== 'undefined')
 const words={"mt.theirturn": {"de": "{n} ist am Zug", "en": "{n} to move", "es": "Le toca a {n}", "fr": "Au tour de {n}", "pt": "Vez de {n}", "zh": "轮到 {n} 走", "ru": "Ход за {n}", "nl": "{n} aan zet", "it": "Tocca a {n}", "pl": "Ruch: {n}", "ja": "{n}の手番"}, "rn.share": {"de": "Stellung teilen", "en": "Share position", "es": "Compartir posición", "fr": "Partager la position", "pt": "Compartilhar posição", "zh": "分享局面", "ru": "Поделиться позицией", "nl": "Stelling delen", "it": "Condividi posizione", "pl": "Udostępnij pozycję", "ja": "局面を共有"}, "rn.unavailable": {"de": "Diese Partie ist nicht verfügbar oder nicht für dich freigegeben.", "en": "This game is unavailable or has not been shared with you.", "es": "Esta partida no está disponible o no se ha compartido contigo.", "fr": "Partie indisponible ou non partagée avec toi.", "pt": "Esta partida não está disponível ou não foi compartilhada com você.", "zh": "对局不可用或未向你分享。", "ru": "Партия недоступна или её с тобой не поделились.", "nl": "Deze partij is niet beschikbaar of niet met jou gedeeld.", "it": "Partita non disponibile o non condivisa con te.", "pl": "Partia niedostępna lub nieudostępniona Tobie.", "ja": "対局が見つからないか、共有されていません。"}, "mx.live": {"de": "Live zuschauen", "en": "Watch live", "es": "Ver en directo", "fr": "Regarder en direct", "pt": "Ver ao vivo", "zh": "观看直播", "ru": "Смотреть вживую", "nl": "Live kijken", "it": "Guarda in diretta", "pl": "Oglądaj na żywo", "ja": "ライブ観戦"}, "mx.delay": {"de": "2 Halbzüge verzögert · Ende nach 60 s", "en": "2 plies behind · result after 60 s", "es": "2 medios movimientos detrás · final tras 60 s", "fr": "2 demi-coups de décalage · fin après 60 s", "pt": "Atraso de 2 meios-lances · fim após 60 s", "zh": "延迟2个半回合 · 60秒后显示结果", "ru": "Задержка 2 полухода · итог через 60 с", "nl": "2 halve zetten vertraging · einde na 60 s", "it": "Ritardo di 2 semimosse · fine dopo 60 s", "pl": "Opóźnienie 2 półruchów · wynik po 60 s", "ja": "2手遅れ・終了60秒後に結果表示"}, "mx.start": {"de": "Start", "en": "Start", "es": "Inicio", "fr": "Début", "pt": "Início", "zh": "开始", "ru": "Начало", "nl": "Start", "it": "Inizio", "pl": "Początek", "ja": "開始"}, "mx.prev": {"de": "Voriger Zug", "en": "Previous move", "es": "Jugada anterior", "fr": "Coup précédent", "pt": "Lance anterior", "zh": "上一步", "ru": "Предыдущий ход", "nl": "Vorige zet", "it": "Mossa precedente", "pl": "Poprzedni ruch", "ja": "前の手"}, "mx.next": {"de": "Nächster Zug", "en": "Next move", "es": "Jugada siguiente", "fr": "Coup suivant", "pt": "Lance seguinte", "zh": "下一步", "ru": "Следующий ход", "nl": "Volgende zet", "it": "Mossa successiva", "pl": "Następny ruch", "ja": "次の手"}},lang=navigator.language.slice(0,2),t=k=>words[k][lang]||words[k].en
 document.documentElement.lang=lang
 const find=s=>document.querySelector(s),board=find('#board'),title=find('h1'),msg=find('p')
-const data=location.hash.slice(1),live=/^m=(\d{1,18})\.([a-f0-9]{64})$/.exec(data)
+const data=location.hash.slice(1),live=/^([mb])=(\d{1,18})\.([a-f0-9]{64})$/.exec(data)
 let cursor=null,positions=[],san=[],moves=[]
 function show(){
  const k=cursor??moves.length,g=new Chess(positions[k]),last=moves[k-1]||''
@@ -2168,8 +2168,8 @@ function unavailable(){
 }
 async function refresh(){
  try{
-  const url=new URL(location.href);url.hash='';url.pathname+='/'+live[1]
-  const r=await fetch(url,{headers:{'X-Chess-View':live[2]},cache:'no-store',redirect:'error'})
+  const url=new URL(location.href);url.hash='';url.pathname+=(live[1]==='b'?'/bot/':'/')+live[2]
+  const r=await fetch(url,{headers:{'X-Chess-View':live[3]},cache:'no-store',redirect:'error'})
   if(!r.ok){unavailable();return}
   const d=await r.json(),g=new Chess(d.start||undefined)
   moves=d.moves;positions=[g.fen()]

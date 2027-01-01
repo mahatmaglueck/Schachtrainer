@@ -518,7 +518,7 @@ setTimeout(mehrHolen, Math.min(15000, 1000 * 2 ** MEHR.n));
 document.head.append(s);
 }
 function mehrPasst(bau) {
-if (bau === 'ee290506d6') return;
+if (bau === '1f8c63fad4') return;
 try {
 if (sessionStorage.getItem('ot-bau') === bau) return;
 sessionStorage.setItem('ot-bau', bau);
@@ -691,7 +691,7 @@ if (w && w.lang == LANG) return w;
 try {
 const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
 const x = new XMLHttpRequest();
-x.open('GET', b + 'lang-' + LANG + '.js?v=fca49e3c7f', false);
+x.open('GET', b + 'lang-' + LANG + '.js?v=0c647b9b40', false);
 x.send();
 if (x.status == 200) {
 const r = x.responseText;
@@ -2814,6 +2814,7 @@ if (!game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' 
 });
 if (R.notes && R.owner === (window.__NC?.uid || ''))
 game.__notes = botValidNotes(R.notes, game.history().length);
+if (R.owner === (window.__NC?.uid || '')) game.__live = R.live && lzLesen(R.live);
 if (R.owner === (window.__NC?.uid || '')) game.__alt = svLesen(R.alt);
 if (R.ck && CK.tc == R.tc) {
 if (Array.isArray(R.times)) game.__times = R.times.slice(0, R.m.length);
@@ -2930,6 +2931,7 @@ JSON.stringify({
 c: SP.c,
 side,
 notes: game.__notes,
+live: game.__live,
 times: game.__times,
 owner: window.__NC?.uid || '',
 practice: game.__odds || (game.__learn ? 'learn' : undefined),
