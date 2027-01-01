@@ -190,10 +190,7 @@ function mtContent() {
       mtDrafts.set(noteKey, e.target.value);
       $('mxStatus').textContent = T('rn.draft');
     };
-  if ($('mxScope'))
-    $('mxScope').onchange = e => {
-      $('mxTarget').hidden = !['user', 'group'].includes(e.target.value);
-    };
+  mxPublikumWahl('mx');
   box.querySelectorAll('[data-jump]').forEach(b => (b.onclick = () => vwSet(+b.dataset.jump)));
   box.querySelectorAll('[data-mx]').forEach(
     b =>

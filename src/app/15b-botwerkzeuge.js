@@ -30,6 +30,7 @@ function botToolbar() {
     box = $('botTools'),
     detail = $('botDetail');
   const active = view === 'spiel' && mode === 'play' && game && !PG.over && !game.game_over();
+  lzSenden();
   const buttons = { botNotes: T('mx.notes'), botShare: trRaw('Teilen') };
   const panel = active ? game.__panel || '' : '';
   boardTools(row, active ? 'bot' : null);
@@ -46,6 +47,7 @@ function botToolbar() {
       botToolbar();
     };
   }
+  if (active) $('botShare').classList.toggle('mtDot', !!game.__live);
   const tipLabel = active && botTipReady() ? trRaw('Lösung') : trRaw('Tipp');
   $('cohint').lastElementChild.textContent = active ? tipLabel : '';
   if (active && botTipReady()) $('cohint').title = $('cohint').ariaLabel = tipLabel;
@@ -69,7 +71,7 @@ function botToolbar() {
     k = vwCur(),
     n = g.history().length;
   $('botNotes').classList.toggle('mtDot', !!g.__notes?.[k]);
-  const stamp = [panel, k, n, g.fen(), LANG].join('/');
+  const stamp = [panel, k, n, g.fen(), LANG, g.__live?.id].join('/');
   if (detail.__game === g && detail.dataset.stamp === stamp) return;
   detail.__game = g;
   detail.dataset.stamp = stamp;
@@ -95,12 +97,13 @@ function botToolbar() {
     };
     detail.querySelectorAll('[data-botjump]').forEach(x => (x.onclick = () => vwSet(+x.dataset.botjump)));
   } else {
-    detail.innerHTML = `<details name="botShareMode"><summary>${esc(T('rn.share'))} · ${esc(label)}</summary>
+    detail.innerHTML = `${window.__NC ? lzHtml(g, b) : ''}<details name="botShareMode"><summary>${esc(T('rn.share'))} · ${esc(label)}</summary>
    <textarea id="botComment" rows="2" maxlength="1000" placeholder="${esc(T('rn.question'))}" aria-label="${esc(T('rn.question'))}"></textarea>
    <div>${b('position', trRaw('PGN kopieren'))}${b('fen', 'FEN')}${window.__NC ? b('snapshot', T('mt.copy')) : ''}</div></details>
    <details name="botShareMode"><summary>${esc(trRaw('Partie'))} · PGN</summary>
    ${Object.keys(notes).length ? `<label class="mtCheck"><input type="checkbox" id="botInclude">${esc(T('mx.include'))}</label>` : ''}
    <div>${b('pgn', trRaw('PGN kopieren'))}${b('download', T('mx.download'))}</div></details>`;
+    mxPublikumWahl('lz');
   }
   const status = document.createElement('small');
   status.id = 'botStatus';
@@ -131,15 +134,28 @@ function botToolbar() {
           $('botStatus').textContent = T('rn.saved');
           return;
         }
+        if (cmd === 'liveStart' || cmd === 'liveEnd') {
+          x.disabled = true;
+          try {
+            await (cmd === 'liveStart' ? lzStart : lzEnde)(g);
+            if (game === g) botToolbar();
+          } catch (e) {
+            status.textContent = T('rn.fail');
+            x.disabled = false;
+          }
+          return;
+        }
         const comment = $('botComment').value.trim();
         const value =
-          cmd === 'position'
-            ? mtPGN({}, {}, fen, comment)
-            : cmd === 'fen'
-              ? fen
-              : cmd === 'snapshot'
-                ? new URL('watch', location.href).href + '#p=' + encodeURIComponent(JSON.stringify([fen, comment]))
-                : botAnnotatedPgn(g, $('botInclude')?.checked);
+          cmd === 'liveLink'
+            ? lzLink(g.__live)
+            : cmd === 'position'
+              ? mtPGN({}, {}, fen, comment)
+              : cmd === 'fen'
+                ? fen
+                : cmd === 'snapshot'
+                  ? new URL('watch', location.href).href + '#p=' + encodeURIComponent(JSON.stringify([fen, comment]))
+                  : botAnnotatedPgn(g, $('botInclude')?.checked);
         if (cmd === 'download') {
           const a = document.createElement('a');
           a.href = URL.createObjectURL(new Blob([value], { type: 'application/x-chess-pgn' }));

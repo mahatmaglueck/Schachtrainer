@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.95.64 – 2027-01-01
+
+- **Live zuschauen bei Partien gegen Bots**: Unter „Teilen“ steht jetzt neben Stellung und Partie auch „Live zuschauen“. Du wählst, wer zusehen darf, und schickst den Link weiter. Jeder Zug erscheint dort von selbst.
+- Zuschauer sehen nur die Namen, die Züge und das Ergebnis. Notizen und Hinweise des Trainers bleiben bei dir.
+- Du kannst den Zugriff jederzeit entziehen. Beginnst du eine neue Partie, endet das Teilen der alten von selbst. Nach einem Tag ohne Zug wird alles gelöscht.
+- Auf der Seite zum Zuschauen sind jetzt alle Felder gleich groß, auch bei Partien gegen Freunde.
+
 ## 1.95.63 – 2027-01-01
 
 - **Geschichten**: Sind zwei Teile offen, liegen ihre Bilder nicht mehr übereinander. Jedes bleibt bei seinem eigenen Text stehen.

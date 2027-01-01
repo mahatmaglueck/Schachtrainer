@@ -92,6 +92,7 @@ function setMode(m, keepSide, practice) {
           });
           if (R.notes && R.owner === (window.__NC?.uid || ''))
             game.__notes = botValidNotes(R.notes, game.history().length);
+          if (R.owner === (window.__NC?.uid || '')) game.__live = R.live && lzLesen(R.live);
           if (R.owner === (window.__NC?.uid || '')) game.__alt = svLesen(R.alt);
           if (R.ck && CK.tc == R.tc) {
             if (Array.isArray(R.times)) game.__times = R.times.slice(0, R.m.length);
@@ -216,6 +217,7 @@ function spSave() {
         c: SP.c,
         side,
         notes: game.__notes,
+        live: game.__live,
         times: game.__times,
         owner: window.__NC?.uid || '',
         practice: game.__odds || (game.__learn ? 'learn' : undefined),

@@ -7,6 +7,7 @@ namespace OCA\Schachtrainer\Controller;
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Matches;
 use OCA\Schachtrainer\Service\MatchRules;
+use OCA\Schachtrainer\Service\Reach;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -187,36 +188,10 @@ class MatchController extends Controller {
 	}
 
 	private function canStream(array $v, array $m): bool {
-		$target = $v['target'] ?? '';
-		if (!is_string($target) || strlen($target)>255 || $this->config->getAppValue('core','shareapi_enabled','yes') !== 'yes') {
-			return false;
-		}
-		$restricted = $this->config->getAppValue('core','shareapi_only_share_with_group_members','no') === 'yes';
-		$players = [$this->users->get($m['white']), $this->users->get($m['black'])];
-		if (!$players[0] || !$players[1]) {
-			return false;
-		}
-		if ($v['scope'] === 'group') {
-			return $this->config->getAppValue('core','shareapi_allow_group_sharing','yes') === 'yes'
-				&& in_array($target, $this->groups->getUserGroupIds($players[0]), true)
-				&& in_array($target, $this->groups->getUserGroupIds($players[1]), true);
-		}
-		if ($v['scope'] === 'user') {
-			$user = $this->users->get($target);
-			if (!$user || !$user->isEnabled() || $user->getUID() !== $target) {
-				return false;
-			}
-			foreach ($players as $player) {
-				if ($restricted && !array_intersect($this->groups->getUserGroupIds($user), $this->groups->getUserGroupIds($player))) {
-					return false;
-				}
-			}
-			return true;
-		}
-		return !$restricted && ($v['scope'] === 'cloud' || ($v['scope'] === 'public'
-			&& $this->config->getAppValue('core','shareapi_allow_links','yes') === 'yes'
-			&& $this->config->getAppValue('core','shareapi_enforce_links_password','no') !== 'yes'));
+		[$scope, $target] = [$v['scope'] ?? '', $v['target'] ?? ''];
+		return is_string($scope) && is_string($target) && Reach::watch($this->users, $this->groups, $this->config, $scope, $target, [$m['white'], $m['black']]);
 	}
+
 
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'POST', url: '/api/matches/{id}/action', requirements: ['id' => '\d+'])]

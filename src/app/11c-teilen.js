@@ -1,7 +1,18 @@
+/* Wer darf zusehen? Dieselbe Auswahl bei Freunden und bei Bots. Das Feld für den Namen erscheint nur, wenn es einen braucht. */
+function mxPublikum(id) {
+  const scopes = ['cloud', 'public', 'user', 'group'];
+  return `<label>${esc(T('mx.audience'))}<select id="${id}Scope">${scopes.map(x => `<option value="${x}">${esc(T('mx.' + x))}</option>`).join('')}</select></label>
+   <input type="text" id="${id}Target" maxlength="255" hidden placeholder="Nextcloud ID" aria-label="Nextcloud ID">`;
+}
+function mxPublikumWahl(id) {
+  if ($(id + 'Scope'))
+    $(id + 'Scope').onchange = e => {
+      $(id + 'Target').hidden = !['user', 'group'].includes(e.target.value);
+    };
+}
 function mtSharing(d, k, label) {
   const v = d.live,
     b = mtButton;
-  const scopes = ['cloud', 'public', 'user', 'group'];
   let live = '';
   if (v) {
     live = `<b>${esc(T('mx.' + v.scope))} ${esc(v.target || '')}</b>${v.delay ? esc(T('mx.delay')) : ''}`;
@@ -9,8 +20,7 @@ function mtSharing(d, k, label) {
     else if (d.status === 'active') live += v.owner === d.my ? esc(T('mx.pending')) : b('approve', T('mx.approve'));
     live += b('revoke', T('rn.revoke'));
   } else if (d.status === 'active') {
-    live = `<label>${esc(T('mx.audience'))}<select id="mxScope">${scopes.map(x => `<option value="${x}">${esc(T('mx.' + x))}</option>`).join('')}</select></label>
-   <input type="text" id="mxTarget" maxlength="255" hidden placeholder="Nextcloud ID" aria-label="Nextcloud ID">
+    live = `${mxPublikum('mx')}
    <label class="mtCheck"><input id="mxDelay" type="checkbox" checked>${esc(T('mx.delay'))}</label>${b('propose', T('mx.ask'))}`;
   }
   return `${live ? `<details name="mtShare"${v ? ' open' : ''}><summary>${esc(T('mx.live'))}</summary><div>${live}</div></details>` : ''}
