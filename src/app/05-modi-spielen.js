@@ -154,10 +154,13 @@ function drillGut() {
   const o = olActive();
   drillWort = coOnL() && o?.stage === 'recall' && ply < olLimit() ? vlPick(coach(), 'pr') : '';
 }
-// Nennt den gezogenen Zug, nicht den gesuchten.
+// Nennt den gezogenen Zug, nicht den gesuchten. Kommt er später noch, sagt der Trainer das.
 function drillFalsch(von, nach) {
   const m = HAS_CHESS && new Chess(lineFullFen(line, ply)).move({ from: von, to: nach, promotion: 'q' });
-  drillWort = lehrSie(`${m ? de(m.san) : nach} ist nicht der Theoriezug. Versuch es nochmal.`);
+  drillWort =
+    m && olSpaeter(line, ply, von + nach)
+      ? T('ol.later', { m: de(m.san) })
+      : lehrSie(`${m ? de(m.san) : nach} ist nicht der Theoriezug. Versuch es nochmal.`);
   // Auch derselbe Fehler gleich noch einmal ist zu hören.
   VLB.seen = { ...VLB.seen, coach: '' };
 }

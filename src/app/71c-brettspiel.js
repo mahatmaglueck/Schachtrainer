@@ -143,7 +143,7 @@ function ebDeuten(S, ist) {
     if (/[kqe]/.test(z.m.flags) && a.length <= 2 && ist[ebFeldNr(z.m.to)] !== '.' && ist[ebFeldNr(z.m.from)] === '.')
       fehlt = { felder: a, soll: ebSoll(S.g, z) };
   }
-  return (S.beide && !ebBlind(ist) && ebSchonWeiter(S, ist)) || fehlt;
+  return ((S.beide || S.weiter) && !ebBlind(ist) && ebSchonWeiter(S, ist)) || fehlt;
 }
 /* Zu zweit wartet niemand auf den Bildschirm: Der Gegner greift schon zu oder hat schon geantwortet, bevor der Zug galt.
    Dann gilt der Zug, nach dem nur noch eine Figur des Gegners fehlt oder nach dem seine Antwort genau passt. */
@@ -165,6 +165,25 @@ function ebSchonWeiter(S, ist) {
     }
   }
   return null;
+}
+/* Einen Zug zu früh: Der eigene Zug steht schon da, der davor fehlt auf dem Brett noch. Zurück kommt der fehlende Zug.
+   Ist er nachgestellt, gilt der eigene von selbst. S.weiter: Beim Ansehen einer Variante zieht man für beide Seiten. */
+function ebZuFrueh(S, ist, letzter) {
+  if (!S.dran || !EB.stand || S.zuege || S.beide) return null;
+  const nurDort = (g, N) =>
+    g.moves({ verbose: true }).some(m => {
+      g.move({ from: m.from, to: m.to, promotion: m.promotion });
+      const soll = [...ebStellung(g.fen())];
+      g.undo();
+      return ebAnders(ist, soll).every(i => N.includes(i));
+    });
+  if (S.weiter) {
+    const g = thinkTurn(S.g, S.ich === 'w' ? 'b' : 'w'),
+      m = S.weiter && mvUci(new Chess(S.g.fen()), S.weiter);
+    return g && m && nurDort(g, []) ? m : null;
+  }
+  if (!letzter || letzter.color === S.ich || EB.bis === S.g.history().length) return null;
+  return nurDort(new Chess(S.g.fen()), ebWege(letzter)) ? letzter : null;
 }
 // Der Turm zog zuerst: Das kann noch eine Rochade werden, also länger warten.
 function ebTurmZuerst(S, m) {
@@ -335,6 +354,13 @@ function ebPruefen() {
     ebSagen(T('bs.nach', { m: de(letzter.san) + ' (' + letzter.from + ' → ' + letzter.to + ')' }));
     return ebLicht(nach);
   }
+  // Der eigene Zug steht schon da, der des Gegners fehlt noch.
+  const davor = !d && ebZuFrueh(S, ist, letzter);
+  if (davor)
+    return ebWarten('früh ' + stand, EB_RUHE, () => {
+      ebSagen(T('bs.frueh', { m: de(davor.san) + ' (' + davor.from + ' → ' + davor.to + ')' }));
+      ebLicht(ebWege(davor));
+    });
   // Nach der Partie räumst du auf. Dazu gibt es nichts zu sagen.
   if (S.schluss) {
     ebRuhe();
@@ -359,13 +385,16 @@ function ebPruefen() {
       ziel = d?.soll || soll,
       bild = ebStellung(S.g.fen()),
       P = efPaare(F, ist, ziel),
+      // Der Zug gehört in die Variante, nur noch nicht jetzt (71j-brettuebung.js).
+      spaet = S.spaet?.(),
       // Hat jede falsche Figur ihr Feld und fehlt sonst keine, sagt der Satz den Weg.
       um = P.paare.length && P.paare.length === P.falsch.length && P.paare.length === P.ziele.length;
     ebSagen(
       F.length > 6 || (S.uebung && !EB.stand && F.length > 2)
         ? T('bs.auf')
         : um && !d?.felder
-          ? T('bs.um', { m: P.paare.map(([a, b]) => efName(ist[a], bgFeld(a)) + ' → ' + bgFeld(b)).join(', ') })
+          ? (spaet ? T('ol.later', { m: spaet }) + ' ' : '') +
+            T('bs.um', { m: P.paare.map(([a, b]) => efName(ist[a], bgFeld(a)) + ' → ' + bgFeld(b)).join(', ') })
           : T(d?.felder ? 'bs.noch' : 'bs.falsch', { f: F.map(bgFeld).sort().join(', ') }),
       { ...P, ist, soll: ziel, bild, offen: !!d?.felder },
     );
@@ -382,15 +411,19 @@ function ebWarnen(m) {
   ebSagen(T('bs.warnt', { m: m.to + ' → ' + m.from }));
   ebLicht([m.from, m.to]);
 }
-// Welche Felder leuchten, solange nur der letzte Zug des Gegners fehlt? null, wenn auf dem Brett auch sonst etwas nicht stimmt.
-EB.nachstellen = (S, m, falsch) => {
+// Alle Felder, die ein Zug verändert, zuerst Start und Ziel
+const ebWege = m => {
   const r = m.to[1],
     L = [m.from, m.to];
   if (m.frc) L.push(...m.frc);
   else if (m.flags.includes('k')) L.push('h' + r, 'f' + r);
   else if (m.flags.includes('q')) L.push('a' + r, 'd' + r);
   if (m.flags.includes('e')) L.push(m.to[0] + m.from[1]);
-  const N = L.map(ebFeldNr);
+  return L.map(ebFeldNr);
+};
+// Welche Felder leuchten, solange nur der letzte Zug des Gegners fehlt? null, wenn auf dem Brett auch sonst etwas nicht stimmt.
+EB.nachstellen = (S, m, falsch) => {
+  const N = ebWege(m);
   return falsch.every(i => N.includes(i)) ? falsch.concat(N.slice(0, 2)).filter((x, i, a) => a.indexOf(x) === i) : null;
 };
 // Geht das Display aus, friert der Browser die Seite ein und das Brett ist weg. In einer Partie auf dem Brett bleibt es deshalb an (00c-wach.js).

@@ -97,6 +97,9 @@ function ubSpiel() {
     uebung: true,
     erst: true,
     dran,
+    // Beim Ansehen einer Eröffnung zieht man für beide Seiten: der Zug, der jetzt dran ist
+    weiter: !zen && mode === 'learn' && dran ? line.uci[ply] : '',
+    spaet: () => (UB.spaet?.fen === g.fen() ? UB.spaet.m : ''),
     // In einer Prüfung ist jeder Zug endgültig.
     ruhe: (epRun ? 3 : 1) * EB_RUHE,
     tipp: () => {
@@ -194,7 +197,12 @@ function ubZug(el, g, m) {
   EB.sperre = brett;
   if (m.from === m.to) el.__cgTap(m.from);
   else if (el.id === 'board' && mode === 'learn') {
-    if (line.uci[ply]?.slice(0, 4) === m.from + m.to) return $('bn').click();
+    if (line.uci[ply]?.slice(0, 4) === m.from + m.to) {
+      // Steht der nächste Zug auch schon da, zählt er gleich mit.
+      EB.sperre = '';
+      return $('bn').click();
+    }
+    UB.spaet = olSpaeter(line, ply, m.from + m.to) ? { fen, m: de(m.san) } : null;
   } else {
     if (el.__cgCfg.selected !== m.from) el.__cgTap(m.from);
     if (el.__cgCfg.selected === m.from) {

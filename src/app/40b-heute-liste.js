@@ -7,7 +7,9 @@ const TDL = {
   open: null,
   run: false,
   task: null,
-  due: null, // Gruppen aus „Wiederholen“, die in diesem Durchgang schon dran waren, mit ihrer Restzahl (trainingDue)
+  due: null, // Gerade läuft eine fällige Gruppe
+  war: null, // Gruppen, die in diesem Durchgang schon dran waren, mit ihrer Restzahl (trainingWeiter)
+  zeile: null, // Die Zeile der Liste, die gerade geübt wird
   items: new Map(),
   acts: new Map(),
   y: 0,
@@ -19,7 +21,7 @@ const TDL = {
 // Aus „Heute“ gestartet: Der Rückweg am Brett führt wieder hierher (trainingBar).
 function tdRun(go) {
   TDL.run = true;
-  TDL.due = null;
+  TDL.due = TDL.war = TDL.zeile = null;
   go();
 }
 
@@ -379,6 +381,7 @@ function tdKarten(alle) {
     t: T(n === 1 ? 'today.card1' : 'today.cards', { n }),
     s: T('today.cardnext', { t: bild.t }),
     art: bild.art || { ic: 'book' },
+    rest: L,
     go: () => tdRun(() => trainingDueGo(L[0])),
   };
 }
@@ -428,10 +431,29 @@ function tdListe() {
         tdKarten(L),
         ...L.filter(x => !TD_KARTEN.includes(x.id)).map(x => {
           const k = TD_ART[x.id.split('-')[0]];
-          return { id: x.id, t: tdKurz(x.t), s: k ? T(k) : x.r, art: x.art, go: () => tdRun(() => trainingDueGo(x)) };
+          return {
+            id: x.id,
+            t: tdKurz(x.t),
+            s: k ? T(k) : x.r,
+            art: x.art,
+            rest: [x],
+            go: () => tdRun(() => trainingDueGo(x)),
+          };
         }),
       ].filter(Boolean),
-    extra = U ? [{ id: U.id, t: U.t, s: U.p, art: U.brett || { ic: U.ic }, go: () => tdRun(U.acts[0].go) }] : [],
+    los = U && { id: U.id, t: U.t, n: 1, go: U.acts[0].go },
+    extra = U
+      ? [
+          {
+            id: U.id,
+            t: U.t,
+            s: U.p,
+            art: U.brett || { ic: U.ic },
+            rest: [los],
+            go: () => tdRun(() => trainingDueGo(los)),
+          },
+        ]
+      : [],
     offen = [...extra, ...zeilen(tdFaelligAlle(tasks))],
     alle = zeilen(tdFaelligAlle([])),
     merk = x => ({ i: x.id, t: x.t, a: x.art });
