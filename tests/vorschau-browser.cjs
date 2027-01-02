@@ -18,6 +18,7 @@ async function lauf(browser,width,height,deviceScaleFactor,ohne){
  await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced);await p.waitForTimeout(500);assert.deepEqual(errors,[])
  // Breite des Bilds gegen die Breite der Kachel in echten Bildpunkten. Zugelassen ist ein Zehntel weniger.
- const scharf=await p.evaluate(async()=>{const out=[];for(const e of document.querySelectorAll('#tdFeed :is(.tdPic,.tdav[data-ui])')){const m=/klein\/[\w-]+\.jpg/.exec(getComputedStyle(e).backgroundImage);if(!m)continue;const i=new Image();i.src=HJ_IMG+m[0];await i.decode();const r=e.getBoundingClientRect(),k=Math.max(r.width/i.width,r.height/i.height);out.push([m[0],1/k,devicePixelRatio*.9])}return out})
- return{p,L,weg,scharf,kb:Math.round(L.reduce((a,f)=>a+fs.statSync(path.join(ort,f)).size,0)/1024)}
+ const geladen=[...L],scharf=await p.evaluate(async()=>{const out=[];for(const e of document.querySelectorAll('#tdDazu .tdPic')){const m=/klein\/[\w-]+\.jpg/.exec(getComputedStyle(e).backgroundImage);if(!m)continue;const i=new Image();i.src=HJ_IMG+m[0];await i.decode();const r=e.getBoundingClientRect(),k=Math.max(r.width/i.width,r.height/i.height);// Gesichter gibt es im Original nur mit 256 Punkten, mehr kann auch die Vorschau nicht zeigen
+  const g=new Image();g.src=HJ_IMG+m[0].slice(6);await g.decode();out.push([m[0],1/k,Math.min(devicePixelRatio,1/Math.max(r.width/g.width,r.height/g.height))*.9])}return out})
+ return{p,L:geladen,weg,scharf,kb:Math.round(geladen.reduce((a,f)=>a+fs.statSync(path.join(ort,f)).size,0)/1024)}
 }

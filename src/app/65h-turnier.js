@@ -79,20 +79,22 @@ const cpCards = () =>
       go: () => cpSeite(c),
     };
     if (c.status === 'invite' && c.state === 'ask')
-      return { ...k, rang: 0.6, p: T('cup.card.ask', { n: dzVor(c.by.name) }) };
+      return { ...k, rang: 0.6, r: T('today.new'), p: T('cup.card.ask', { n: dzVor(c.by.name) }) };
     if (c.status === 'invite' && cpVorOrt(c)) {
       const d = new Date(c.at * 1000);
       if (d.toDateString() !== new Date().toDateString()) return [];
-      return {
-        ...k,
-        rang: 0.7,
-        p: T('cup.today', { t: d.toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' }) }),
-      };
+      const t = d.toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' });
+      return { ...k, rang: 0.7, r: t, p: T('cup.today', { t }) };
     }
     if (c.status === 'invite' && c.own && !c.begins && !c.ask && c.in > 1)
-      return { ...k, rang: 0.7, p: T('cup.card.go') };
+      return { ...k, rang: 0.7, r: T('cup.ready.in', { n: c.in }), p: T('cup.card.go') };
     if (c.status === 'done' && c.round && c.state === 'in' && !c.seen)
-      return { ...k, rang: 0.8, p: c.place ? T('tour.yourPlace', { n: c.place }) : T('cup.over') };
+      return {
+        ...k,
+        rang: 0.8,
+        r: c.place ? T('tour.place', { n: c.place, m: Math.max(c.in, c.place) }) : T('cup.over'),
+        p: c.place ? T('tour.yourPlace', { n: c.place }) : T('cup.over'),
+      };
     if (!c.match?.myTurn) return [];
     const m = c.match;
     return {

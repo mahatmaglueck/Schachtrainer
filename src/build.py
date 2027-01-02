@@ -71,7 +71,7 @@ for r in rows[1:]:
 TOUR = {k[5:]: v for k, v in TEXTS.items() if k.startswith("tour.")}
 for key in ("own.white", "own.black", "mt.draw", "ng.time"):
     TOUR[key] = TEXTS[key]
-TEXTS = {k:v for k,v in TEXTS.items() if not k.startswith("tour.") or k in ("tour.title","tour.subtitle","tour.save","tour.back","tour.start","tour.yourPlace","tour.rr")}
+TEXTS = {k:v for k,v in TEXTS.items() if not k.startswith("tour.") or k in ("tour.title","tour.subtitle","tour.save","tour.back","tour.start","tour.yourPlace","tour.place","tour.rr")}
 # Fehlt ein Text der Turnierseite in der App, stünde dort nur sein Kürzel.
 for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "app", "*.js"))):
     for k in re.findall(r"\bT\('(tour\.[\w.]+)'", open(f, encoding="utf-8").read()):
