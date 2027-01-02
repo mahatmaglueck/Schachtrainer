@@ -32,19 +32,19 @@ async function one(browser,out,width,colorScheme,lang){
   await p.evaluate(async()=>{prfRuhig=()=>true;await prfUrsachen([71]);await prfUrsachen([71])})
   assert.equal(puts.length,1,'einmal '+at);assert.deepEqual(puts[0].summary.why,why);assert.equal(puts[0].summary.blun,1)
   /* 3 · Tipp erst ab drei Partien mit Fehlern in derselben Struktur, Zeitnot zählt nicht */
-  const partien=(L)=>p.evaluate(L=>{TV.data={...TV.data,games:L.map((c,i)=>({id:900+i,my_color:'w',result:i%2?'1-0':'0-1',played_at:1790000000-i*9000,summary:{why:{v:1,ix:1,bs:{k:'iso',o:1,n:20},e:c?[{p:22,k:'blun',c,bs:'iso',bo:1}]:[]}}}))};delete HJ.s.ix;MISTS.by=null;goTab('train');goTab('heute')},L)
-  const karte=p.locator('#tdRow-struktur')
+  const partien=(L)=>p.evaluate(L=>{TV.data={...TV.data,games:L.map((c,i)=>({id:900+i,my_color:'w',result:i%2?'1-0':'0-1',played_at:1790000000-i*9000,summary:{why:{v:1,ix:1,bs:{k:'iso',o:1,n:20},e:c?[{p:22,k:'blun',c,bs:'iso',bo:1}]:[]}}}))};delete HJ.s.ix;MISTS.by=null;ls.set('ot-heute','null');HJ.s.tl=null;goTab('train');goTab('heute')},L)
+  const karte=p.locator('[data-row="struktur"]')
   await partien(['offen','offen','zeit','']);assert.equal(await karte.count(),0,'Zwei reichen nicht '+at)
   await partien(['offen','offen','offen','','','','']);assert.equal(await karte.count(),0,'Drei von sieben ist kein Muster '+at)
   await partien(['offen','offen','offen','']);await karte.waitFor();const text=await karte.innerText();for(const x of [await T('bs.iso'),await T('ix.grund',{n:3,m:4})])assert.ok(text.includes(x),at+': '+x);await passt('Heute');await bild('heute')
   // Eine Ursache geht vor, es bleibt bei einem Tipp
-  assert.equal(await p.evaluate(()=>{const G=TV.data.games;TV.data.games=[...G,{...G[0],id:950}].map(g=>({...g,summary:{why:{...g.summary.why,e:[{p:22,k:'blun',c:'miss',bs:'iso'}]}}}));utStand=null;goTab('train');goTab('heute');return !!$('tdRow-ursache')&&!$('tdRow-struktur')}),true)
+  assert.equal(await p.evaluate(()=>{const G=TV.data.games;TV.data.games=[...G,{...G[0],id:950}].map(g=>({...g,summary:{why:{...g.summary.why,e:[{p:22,k:'blun',c:'miss',bs:'iso'}]}}}));utStand=null;ls.set('ot-heute','null');HJ.s.tl=null;goTab('train');goTab('heute');return !!document.querySelector('[data-row="ursache"]')&&!document.querySelector('[data-row="struktur"]')}),true)
   await partien(['offen','offen','offen','']);await karte.waitFor()
   /* 4 · Die Karte führt zum Plan, dort steht die Bilanz */
-  await (width<851?karte.locator('.tdBrett,.tdIcon'):karte.locator('.tdFix .tdCard')).first().click();await p.locator('#bsOne .bsPlan').first().waitFor();assert.ok((await p.locator('#bsOne').innerText()).includes(await T('ix.mine',{n:4,w:2,f:3})));assert.equal(await p.locator('#bsGo').innerText(),await T('tr.practise'));await passt('Plan');await bild('plan')
+  await karte.locator('button').click();await p.locator('#bsOne .bsPlan').first().waitFor();assert.ok((await p.locator('#bsOne').innerText()).includes(await T('ix.mine',{n:4,w:2,f:3})));assert.equal(await p.locator('#bsGo').innerText(),await T('tr.practise'));await passt('Plan');await bild('plan')
   /* 5 · Üben: ohne eigene Stellungen Lernkarten mit dieser Struktur */
   await p.locator('#bsGo').click();await p.waitForFunction(()=>TC.p?.lp&&TC.state==='try'&&!TC.busy);assert.equal(await p.evaluate(()=>bsFind(TC.startFen)?.k),'iso');assert.equal(await p.evaluate(()=>lpFreeRound.cards.every(c=>IX_AUFGABEN.lp.iso.some(([id,i])=>id===c.id&&LP_DECK[id][i][0]===c.key))),true)
-  assert.equal(await p.evaluate(()=>{goTab('heute');return !!$('tdRow-struktur')}),false,'Geübt, Karte ruht '+at)
+  assert.equal(await p.evaluate(()=>{goTab('heute');return !!document.querySelector('[data-row="struktur"] button')}),false,'Geübt, Zeile ruht '+at)
   // Eigene Stellungen kommen zuerst
   await p.evaluate(()=>{MISTS.by={other:[{t:'other',ply:22,game:900,opp:'Ben',fen:'r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 b - - 0 10',pre:'b7b6',best:'a2a3',mine:'h2h3',loss:12,ok:1,line:['a2a3'],why:{bs:'iso'}},{t:'other',ply:9,game:901,opp:'Cem',fen:'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',pre:'e7e5',best:'g1f3',mine:'h2h3',loss:12,ok:1,line:['g1f3'],why:{}}]};ixUeben('iso')})
   await p.waitForFunction(()=>TC.p?.own&&TC.state==='try');assert.deepEqual(await p.evaluate(()=>[TC.own.list.length,TC.own.list[0].why.bs]),[1,'iso'])

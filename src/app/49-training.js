@@ -234,23 +234,23 @@ function trainingOn() {
   const { P, tasks } = tdPlan(),
     own = P.tasks.find(t => t.id === TDL.task);
   if (!own?.done) return null;
-  const next = own.probe ? null : tasks.find(t => !t.done);
-  return next && TR_PLAN.includes(next.action)
-    ? { t: T('train.next'), go: () => trainingLaunch(next) }
-    : (!next && !own.probe && trainingDue()) || trainingHome();
+  // Partie und Reise sind keine Pflicht. Davor kommt alles, was heute noch zu lernen ist.
+  const next = tasks.find(t => !t.done && TR_PLAN.includes(t.action));
+  if (own.probe) return trainingHome();
+  return next ? { t: T('train.next'), go: () => trainingLaunch(next) } : trainingDue() || trainingHome();
 }
 /* „Wiederholen“ auf „Heute“ besteht aus mehreren Gruppen. Nach jeder geht es mit der nächsten weiter, bis nichts mehr fällig ist
    (Wunsch von René, 28.12.2026). Dieselbe Gruppe kommt nur wieder, wenn darin etwas geschafft wurde. Sonst liefe eine Eröffnung,
    die noch nicht sitzt, im Kreis. Danach folgt, was im Tagesplan noch offen ist. */
 const TR_PLAN = ['opening', 'tac', 'end', 'study', 'lp', 'again', 'own'];
 function trainingDueRest() {
-  return tdFaelligAlle(tdPlan().tasks).filter(x => !(TDL.due?.[x.id] <= (x.n || 1)));
+  return tdFaelligAlle(tdPlan().tasks).filter(x => tdDran(x.id) && !(TDL.due?.[x.id] <= (x.n || 1)));
 }
 function trainingDue() {
   const x = trainingDueRest()[0];
   if (x) return { t: T('train.on', { t: tdKurz(x.t) }), go: () => trainingDueGo(x) };
-  const next = TDL.due && tdPlan().tasks.find(t => !t.done);
-  return next && TR_PLAN.includes(next.action) ? { t: T('train.next'), go: () => trainingLaunch(next) } : null;
+  const next = TDL.due && tdPlan().tasks.find(t => !t.done && TR_PLAN.includes(t.action));
+  return next ? { t: T('train.next'), go: () => trainingLaunch(next) } : null;
 }
 function trainingDueGo(x) {
   const due = { ...TDL.due, [x.id]: x.n || 1 };
@@ -355,14 +355,12 @@ function trainingResult() {
     return;
   }
   trainingCurrent = null;
-  const next = tasks.find(t => !t.done);
+  const next = tasks.find(t => !t.done),
+    L = tdListe();
   label.classList.add('trSuccess');
   if (fxLevel() === 'voll') label.classList.add('trCelebrate');
   label.innerHTML =
-    icon('check') +
-    '<span>' +
-    esc(T('train.progress', { n: tasks.filter(t => t.done).length, m: tasks.length })) +
-    '</span>';
+    icon('check') + '<span>' + esc(T('train.progress', { n: L.filter(x => x.done).length, m: L.length })) + '</span>';
   if (current.action === 'tac' && current.solved) {
     const detail = document.createElement('span');
     detail.textContent = tdPracticeText(current);
@@ -629,7 +627,7 @@ async function tmGm() {
     if (view === 'training') hjToast(T('find.err'), '');
   }
 }
-/* Drei Stufen (Entscheidung von René, 27.12.2026): „Heute“ ist die Pflicht mit allem Fälligen (tdFaellig), hier oben steht die Kür,
+/* Drei Stufen (Entscheidung von René, 27.12.2026): „Heute“ ist die Pflicht mit allem Fälligen (tdListe), hier oben steht die Kür,
    und „Alle Übungen“ enthält den Rest. Fälliges und Aufgaben, die im Tagesplan noch offen sind, empfiehlt diese Seite deshalb nicht.
    Der Reihe nach: der eigene Partiefehler, eine belegte Schwäche, neuer Stoff. Jeder Grund stammt aus gespeicherten Ergebnissen. */
 function trAdvice(options) {

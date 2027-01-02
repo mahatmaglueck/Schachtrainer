@@ -90,7 +90,6 @@ const dzCards = () => [
       p: T('dz.due', { d: dzTag(t.due) }),
       main: T(t.n ? 'dz.go' : 'dz.start'),
       go: () => dzGo(t),
-      also: { t: T('dz.sees', { n: dzVor(t.from.name) }), art: { ic: 'eye' }, go: () => dzSieht([t.from]) },
     })),
 ];
 
@@ -118,8 +117,7 @@ function dzEvent(kind, x) {
     dzTat(t => t.kind === 'opening' && REP[t.item].line.name === x.name && REP[t.item].side === x.side);
 }
 
-/* „Was sieht mein Dozent?“ steht ganz unten im eigenen Profil, sobald jemand eine der eigenen Gruppen verwaltet, auch ohne Aufgabe.
-   Außerdem an jeder Aufgabe. */
+/* „Was sieht mein Dozent?“ steht ganz unten im eigenen Profil, sobald jemand eine der eigenen Gruppen verwaltet, auch ohne Aufgabe. */
 const dzMein = () =>
   SO.teachers?.length
     ? `<button type="button" class="btn" id="prSieht">${icon('eye')} ${esc(T('dz.sees.t'))}</button>`

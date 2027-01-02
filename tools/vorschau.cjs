@@ -9,8 +9,8 @@ const fs = require('node:fs'),
 const von = path.join(__dirname, '../img/hero'),
   nach = path.join(von, 'klein'),
   liste = path.join(nach, 'quellen.json');
-// Kacheln sind auf „Heute“ 80 × 66 Punkte groß, Gesichter 44. Das reicht auch für dreifache Auflösung.
-const breite = n => (n.startsWith('p-') ? 240 : 300);
+// Kacheln sind am Handy rund 114 Punkte breit und hoch. Szenen reichen damit auch für dreifache Auflösung, Gesichter sind im Original nicht größer.
+const breite = n => (n.startsWith('p-') ? 240 : 470);
 (async () => {
   const alt = fs.existsSync(liste) ? JSON.parse(fs.readFileSync(liste, 'utf8')) : {},
     neu = {};
@@ -36,7 +36,7 @@ const breite = n => (n.startsWith('p-') ? 240 : 300);
         const g = c.getContext('2d');
         g.imageSmoothingQuality = 'high';
         g.drawImage(i, 0, 0, c.width, c.height);
-        return c.toDataURL('image/jpeg', 0.74);
+        return c.toDataURL('image/jpeg', 0.66);
       },
       ['data:image/jpeg;base64,' + roh.toString('base64'), breite(name)],
     );

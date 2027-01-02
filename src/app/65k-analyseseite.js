@@ -1055,6 +1055,7 @@ async function daLesenAuf(x) {
     return hjToast(T(e.status === 404 ? 'da.gone' : 'rn.fail'), '');
   }
   if (!SO.sheets?.some(y => y.id === x.id)) return;
+  tdHak([{ i: 'da-' + x.id, t: daTitel(x), a: daKachelArt(x) }]);
   SO.sheets = SO.sheets.filter(y => y.id !== x.id);
   nrPost('/api/sheets/' + x.id + '/seen', {}).catch(stErr);
   if (view === 'heute') tdListPaint();

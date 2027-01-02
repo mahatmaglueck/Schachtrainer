@@ -24,7 +24,7 @@ module.exports=async function aufgaben(browser,out){
   const shot=(p,n)=>out&&p.waitForTimeout(150).then(()=>p.screenshot({path:path.join(out,`aufgaben-${n}-${lang}-${width}.png`),fullPage:true})),breit=p=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)
   try{
    const J=await auf('jana',true),T=(k,o)=>J.evaluate(([k,o])=>T(k,o),[k,o]),an=sel=>J.locator(sel+'[aria-pressed=true]')
-   assert.equal(await J.locator('[id^="tdRow-dz-"]').count(),0,'Ohne Aufgabe keine Karte'+at)
+   assert.equal(await J.locator('[data-row^="dz-"]').count(),0,'Ohne Aufgabe keine Karte'+at)
    // Jana verteilt „Gabel“ an alle außer Zoë. Sie selbst ist nicht vorgewählt.
    await J.evaluate(()=>goTab('trainer'));await J.locator('#prDozent').click();await J.locator('[data-dzneu]').click();await J.locator('#dzGeben').waitFor()
    assert.deepEqual(await an('#dznw [data-dzto]').evaluateAll(L=>L.map(b=>b.dataset.dzto)),['ada','ben','zoe'],'alle gewählt, nur man selbst nicht'+at)
@@ -52,30 +52,30 @@ module.exports=async function aufgaben(browser,out){
    const stand=async(id,soll,frisch)=>{if(frisch){await J.locator('#dozw .pgBack').click();await J.locator('#prDozent').click()}await J.locator(`[data-dztask="${id}"]`).click();const worte=await Promise.all(soll.map(x=>T('dz.is.'+x)));await J.waitForFunction(w=>JSON.stringify([...document.querySelectorAll('#dzStand .dzIst')].map(e=>e.textContent))===JSON.stringify(w),worte)
     assert.equal(await J.locator('#dzStand .tdGroupH small').innerText(),await T('dz.ready',{n:soll.filter(x=>x==='done').length,m:soll.length}));assert.equal(await breit(J),true);await shot(J,'stand-'+soll.join('-'));await J.locator('#dzaw .pgBack').click();await J.locator('#dozw').waitFor()}
    await stand(1,['open','open'])
-   for(const uid of ['ada','ben']){const p=await auf(uid,false),row=p.locator('#tdRow-dz-1'),t=await row.innerText();await row.waitFor()
-    for(const x of ['Jana Muster',await T('theme.fork'),await T('today.of',{n:0,m:3}),await T('dz.sees',{n:'Jana'})])assert.ok(t.includes(x),x+' fehlt: '+t+at)
-    assert.equal(await p.evaluate(()=>document.querySelector('#today .tdRow').id),'tdRow-dz-1','ganz oben'+at);assert.equal(await breit(p),true);await shot(p,'heute-'+uid)
+   for(const uid of ['ada','ben']){const p=await auf(uid,false),row=p.locator('[data-row="dz-1"]'),t=await row.innerText();await row.waitFor()
+    for(const x of ['Jana Muster',await T('theme.fork'),await T('today.of',{n:0,m:3})])assert.ok(t.includes(x),x+' fehlt: '+t+at)
+    assert.equal(await p.evaluate(()=>document.querySelector('#today [data-row]').dataset.row),'dz-1','ganz oben'+at);assert.equal(await breit(p),true);await shot(p,'heute-'+uid)
     // Lösen: Der Knopf führt zu Gabeln. Eine gezeigte Lösung zählt nicht, drei gelöste sind fertig.
-    await p.evaluate(()=>TDL.acts.get('dz-1:0')());await p.waitForFunction(()=>mode==='tactic'&&TC.state==='try'&&TC.theme==='fork')
+    await p.evaluate(()=>TDL.acts.get('dz-1')());await p.waitForFunction(()=>mode==='tactic'&&TC.state==='try'&&TC.theme==='fork')
     await p.evaluate(()=>{tdEvent('tacShown',{puzzle:'x',themes:['fork'],own:false});tdEvent('tac',{puzzle:'y',themes:['pin'],own:false})});for(let i=0;i<3;i++){await p.evaluate(i=>tdEvent('tac',{puzzle:'p'+i,themes:['fork'],own:false,result:'clean'}),i);await p.waitForFunction(n=>SO.tasks[0].n===n,i+1)
-     if(i===0){await p.evaluate(()=>goTab('heute'));await p.waitForFunction(t=>document.getElementById('tdRow-dz-1')?.innerText.includes(t),await T('today.of',{n:1,m:3}));assert.ok((await row.innerText()).includes(await T('dz.go')));if(uid==='ada')await stand(1,['begun','open'])}}
-    await p.waitForFunction(()=>!document.getElementById('tdRow-dz-1'));assert.equal(S.L[0].n[uid],3,'am Server fertig'+at);await stand(1,['done',uid==='ada'?'open':'done'],true);assert.equal(await J.locator('[data-dztask="1"] .tdDone').count(),uid==='ada'?0:1,'Haken, wenn alle fertig sind'+at);assert.equal(await p.locator('#hjtoast').innerText(),await T('dz.done',{n:'Jana Muster'}))
+     if(i===0){await p.evaluate(()=>goTab('heute'));await p.waitForFunction(t=>document.querySelector('[data-row="dz-1"]')?.innerText.includes(t),await T('today.of',{n:1,m:3}));if(uid==='ada')await stand(1,['begun','open'])}}
+    await p.waitForFunction(()=>document.querySelector('[data-row="dz-1"] .tdOk')&&!document.querySelector('[data-row="dz-1"] button'));assert.equal(S.L[0].n[uid],3,'am Server fertig'+at);await stand(1,['done',uid==='ada'?'open':'done'],true);assert.equal(await J.locator('[data-dztask="1"] .tdDone').count(),uid==='ada'?0:1,'Haken, wenn alle fertig sind'+at);assert.equal(await p.locator('#hjtoast').innerText(),await T('dz.done',{n:'Jana Muster'}))
     // Neu geladen ist sie weg, denn der Server weiß es.
-    await p.reload();await p.waitForFunction(()=>MEHR.da&&TDL.da);assert.equal(await p.locator('#tdRow-dz-1').count(),0)
+    await p.reload();await p.waitForFunction(()=>MEHR.da&&TDL.da);assert.equal(await p.locator('[data-row="dz-1"] button').count(),0)
     if(uid==='ben'){
      // Ohne Netz gelöst: bleibt gelöst und wird nachgereicht.
-     S.L.push({...pos,to:['ben'],n:{}});await p.evaluate(()=>soLoad());await p.locator('#tdRow-dz-5').waitFor();let netz=false;await p.route('**/api/tasks/5',r=>netz?r.fallback():r.abort());await p.evaluate(()=>TDL.acts.get('dz-5:0')());await p.waitForFunction(()=>mode==='tactic'&&TC.state==='try')
+     S.L.push({...pos,to:['ben'],n:{}});await p.evaluate(()=>soLoad());await p.locator('[data-row="dz-5"]').waitFor();let netz=false;await p.route('**/api/tasks/5',r=>netz?r.fallback():r.abort());await p.evaluate(()=>TDL.acts.get('dz-5')());await p.waitForFunction(()=>mode==='tactic'&&TC.state==='try')
      assert.equal(await p.evaluate(()=>TC.g.fen().split(' ')[0]),FEN.split(' ')[0]);await p.evaluate(()=>{tacTap('d1');tacTap('d8')});await p.waitForFunction(()=>nrList().some(x=>x.path==='/api/tasks/5'));await p.evaluate(()=>soLoad());assert.equal(await p.evaluate(()=>SO.tasks.find(t=>t.id===5).n),1,'bleibt gelöst'+at);await stand(5,['open'],true)
      netz=true;await p.evaluate(()=>nrLos());await p.waitForFunction(()=>!nrList().length);assert.equal(S.L.find(t=>t.id===5).n.ben,1,'nachgereicht'+at);await stand(5,['done'])
      // Die anderen Arten führen an ihr Brett, und der Erfolg dort zählt.
      for(const [kind,item,da,ev] of [['opening','1',()=>OTRAIN?.name==='Sizilianisch (Najdorf)',['opening',{name:'Sizilianisch (Najdorf)',side:'w',stage:'recall',passed:true}]],['end','krk',()=>mode==='endg'&&ENDG[EG.i].id==='krk',['end',{id:'krk'}]],['card','16',()=>mode==='tactic'&&TC.p?.lp?.id===16,null]]){
-      const id=10+S.L.length;S.L.push({id,kind,item,goal:1,due:tag(3),to:['ben'],n:{}});await p.evaluate(()=>{goTab('heute');return soLoad()});await p.locator('#tdRow-dz-'+id).waitFor();await p.evaluate(id=>TDL.acts.get('dz-'+id+':0')(),id);await p.waitForFunction(da)
+      const id=10+S.L.length;S.L.push({id,kind,item,goal:1,due:tag(3),to:['ben'],n:{}});await p.evaluate(()=>{goTab('heute');return soLoad()});await p.locator('[data-row="dz-'+id+'"]').waitFor();await p.evaluate(id=>TDL.acts.get('dz-'+id+'')(),id);await p.waitForFunction(da)
       await p.evaluate(ev=>ev?tdEvent(...ev):lpRecord(TC.p,3,'clean'),ev);await p.waitForFunction(id=>SO.tasks.find(t=>t.id===id).n===1,id);for(let i=0;i<50&&!S.L.at(-1).n.ben;i++)await p.waitForTimeout(100);assert.equal(S.L.at(-1).n.ben,1,kind+at)}
     }else{
      // „Was sieht mein Dozent?“ nennt beides: was Jana sieht und was nicht.
-     S.L.push({id:7,kind:'tac',item:'pin',goal:3,due:tag(2),to:['ada'],n:{}});await p.evaluate(()=>{goTab('heute');return soLoad()});await p.locator('#tdRow-dz-7').waitFor();await p.evaluate(()=>TDL.acts.get('dz-7:1')());await p.locator('#dzsw').waitFor()
+     S.L.push({id:7,kind:'tac',item:'pin',goal:3,due:tag(2),to:['ada'],n:{}});await p.evaluate(()=>{goTab('heute');return soLoad()});await p.locator('[data-row="dz-7"]').waitFor();await p.evaluate(()=>dzSieht([SO.tasks.find(t=>t.id===7).from]));await p.locator('#dzsw').waitFor()
      assert.deepEqual(await p.locator('#dzsw li').allInnerTexts(),await Promise.all(['yes.name','yes.task','yes.state','yes.answer','yes.games','yes.live','yes.round','yes.cup','yes.weak','no.elo','no.games','no.human','no.rest'].map(k=>T('dz.'+k,{n:'Jana'}))));assert.ok((await p.locator('#dzsw').innerText()).includes('Jana Muster · Schach-AG Mittwoch'));assert.equal(await breit(p),true);await shot(p,'sieht')
-     await p.locator('#dzsw .pgBack').click();await p.locator('#tdRow-dz-7').waitFor()
+     await p.locator('#dzsw .pgBack').click();await p.locator('[data-row="dz-7"]').waitFor()
      // Ohne offene Aufgabe steht die Seite unten im Profil. Ohne Dozenten ist dort nichts.
      S.L.length=1;await p.evaluate(()=>{goTab('trainer');return soLoad()});assert.equal(await p.locator('#prSieht').count(),0,'ohne Dozenten'+at)
      const jana={uid:'jana',name:'Jana Muster',group:'Schach-AG Mittwoch'},knopf=p.locator('#prSieht');S.chefs.ada=[jana];await p.evaluate(()=>soLoad());await knopf.waitFor();assert.equal((await knopf.innerText()).trim(),await T('dz.sees.t'));assert.ok((await knopf.boundingBox()).height>=44);await knopf.scrollIntoViewIfNeeded();assert.equal(await breit(p),true);await shot(p,'profil')

@@ -5,14 +5,14 @@ const FEN='r1bqkb1r/pppp1ppp/2n1p3/4P3/3Pn3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 6'
 const DATA={daily:{date:'2026-12-24',streak:3,me:null,p:{id:'d1',fen:FEN,moves:'e4c3 b2c3',rating:1450,themes:'fork'},board:[]},inbox:{in:[{id:7,fromName:'Jonas',note:'x',ts:now-9000,res:null,fen:FEN,moves:'e4c3 b2c3'}],sent:[]},matches:[{id:11,status:'active',myTurn:true,oppName:'Anna',opp:'anna',uci:['e2e4','c7c5','g1f3','d7d6'],my:'w',updated:now-99}]}
 // Die verbindlichen Regeln: Kennung der Kachel → Bildart. Eine neue Kachel ohne Regel lässt diesen Test scheitern.
 const RULES=[
- // Heute: Meldung und Nummer ihres Befehls (tdRow)
- [/^(game|match-\d+):0$/,'brett'],[/^(daily:0|game:1|train:1|news:1)$/,'zeichen'],[/^(episode|rival|week):0$/,'portrait'],[/^(trip:[01]|news:0|nar-.*:0)$/,'szene'],
+ // „Außerdem“ auf „Heute“
+ [/^(nar-.*|news|trip)$/,'szene'],[/^(daily)$/,'zeichen'],[/^week$/,'portrait'],
  [/^(match-|pair-|game$|resume$|vg-(n|p|pp|q|r)$|g\d|pg)/,'brett'],
  [/^(task-opening|line-|advice-line|study-retry|study-game|trip-(?![1-6]$)|free-study|lpStart|free-endspiel|lw\d|lws-(open|tac)|thema-|train-tac|open$|end$)/,'ausschnitt'],
  [/^(bauern|bs-|lws-plan)/,'bauern'],
  [/^(inbox|study-(take|hold|mate)$|end-|trip-[1-6]$|clock|train-end|lws-end|task-end)/,'puzzle'],
  [/^(free-own|train-own|mist-|gr-|pick-free-own)/,'kraft'],
- [/^(free-gegner|lernpfad|lpProbe|moves-gm|speed|daily|week|duo-neu|neun|invite|plat-|brett|plus|course)$|^plat-/,'zeichen'],
+ [/^(free-gegner|lernpfad|lpProbe|moves-gm|speed|duo-neu|neun|invite|plat-|brett|plus|course)$|^plat-/,'zeichen'],
  [/^(free-(taktik|game)|moves-\d|strength|tac|wins|all|course-n|g-(alone|elo|foes|skills|games|story))$/,'zahl'],
  [/^mini-kuchen$/,'kuchen'],[/^mini-(baeren|koenig|meins|turm|dame|zwei)$/,'baer'],[/^mini-(lauf|kaefig|mauer|herde|schafe|platz|jagd|tausch|suche|reise|frieden|wache)$/,'ziel'],
  [/^(rival|episode|ep-|bot-|co-|coach|dev|vg-learn|mini-|calendar$)/,'portrait'],
@@ -53,20 +53,20 @@ async function one(browser,out,width,height,theme){
    ls.set('ot-spsave',JSON.stringify({c:'lotte',m:['e2e4','e7e5','g1f3','b8c6'],side:'w',ts:t}))
    const sm=(b,h)=>({acc:72,blun:b,mist:1,inacc:2,mmate:0,mot:{hang:h,mate:1,mated:0,other:0},ph:{o:[0,0,0,10],m:[b,1,0,20],e:[0,0,1,8]}}),g=(id,n,src,o)=>({id,source:src,white:'tester',black:n,result:'1-0',my_color:'w',played_at:Math.floor(t/1000)-id*86400,opening:o,time_control:'rapid',summary:sm(id%2,id)})
    window.TVD={games:[g(1,'Lotte (≈600)','trainer','Italian Game'),g(2,'Vera','trainer','Scotch Game')],tac:{n:20,rating:1030,themes:{}},srv:{backend:'none'}};TV.data=TVD;const a=api;api=(u,o)=>u==='/api/insights'?Promise.resolve(TVD):u.startsWith('/api/mistakes')?Promise.resolve([]):u.startsWith('/api/gm?')?Promise.resolve({ready:true,players:[{id:1,games:5}]}):a(u,o);window.__SERVER=true})
-  await p.evaluate(()=>goTab('heute'));await p.locator('[data-td=inbox]').waitFor();await grab('Heute','#today .tdCard');if(width<851)await gleich('Heute','#today .tdCard');masse.clear();await shot('heute')
+  await p.evaluate(()=>goTab('heute'));await p.locator('[data-td=inbox]').waitFor();await grab('Heute','#today .tdCard');await gleich('Heute','#today .tdCard');await shot('heute')
   await p.evaluate(()=>goTab('train'));await p.locator('#trPick').waitFor();await grab('Trainieren','#trPick .tdCard');await gleich('Trainieren','#trPick .tdCard');await alleUebungen(p);await p.locator('[data-td=moves-gm]').waitFor();await grab('Alle Übungen','#trAllW .tdCard');await gleich('Alle Übungen','#trAllW .tdCard');await shot('alle')
   await p.evaluate(()=>{pgClear();lwPage()});await grab('Eröffnungen','#lwW .lwList>li','lw');await p.evaluate(()=>lwPage(0));await grab('Eine Eröffnung','#lwW [open] .miList li','lws-');await p.evaluate(()=>{pgClear();bsPage()});await grab('Bauernstrukturen','#bsW .miList li','bs-')
   await p.evaluate(()=>{pgClear();const x={fen:'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2',pre:'b8c6',mine:'d2d3',best:'f1c4',t:'hang',loss:20,opp:'Lotte',ply:4,day:hjToday()};HJ.s.gr={g:1,r:{2:{n:1,g:1,day:hjToday(),d:1,x:[x]}}};MISTS.by={hang:[x],mate:[{...x,t:'mate'}],mated:[{...x,t:'mated'}],other:[{...x,t:'other'}]};mistPage()});await grab('Deine Fehler','#mistW .miList li','mist-');await shot('fehler');await p.evaluate(()=>{pgClear();grPage(2)});await grab('Grundsatz','#grW .miList li','gr-')
   await p.evaluate(()=>{pgClear();HJ.s.gr=null;goTab('spielen')});await p.locator('[data-td=resume]').waitFor();await grab('Spielen','#spside .tdCard');await gleich('Spielen','#spside .tdCard')
   await p.evaluate(()=>goTab('held'));await p.locator('#jrSide').waitFor();await p.locator('#hview .tdCard .tdArt').first().waitFor();await grab('Reise','#hview .tdCard');await gleich('Reise','#hview .tdCard')
   await p.evaluate(()=>goTab('trainer'));await p.locator('#prMine .tdCard').first().waitFor();await p.waitForTimeout(700);await grab('Profil','#tview .tdCard');await gleich('Profil','#tview .tdCard');await shot('profil')
-  assert.equal(masse.size,1,'Trainieren, Spielen, Reise und Profil haben dieselbe Kachel bei '+width+': '+[...masse])
+  assert.equal(masse.size,1,'Heute, Trainieren, Spielen, Reise und Profil haben dieselbe Kachel bei '+width+': '+[...masse])
   // 1 · Bildart je Kachel. lws nennt die Schritte beim Namen.
   const step=['open','tac','plan','end'],wrong=[]
   for(const x of seen){
    let id=String(x.id).replace(/^pick-/,'');if(/^lws-\d/.test(id))id='lws-'+step[+id.slice(4)];if(/^task-/.test(id)&&!/^task-(opening|end)/.test(id))continue
    // „Als Nächstes“ im Profil trägt das Bild seiner Aufgabe, wie auf „Heute“.
-   if(id==='train-next'||id==='train:0')continue
+   if(id==='train-next')continue
    if(id==='course'&&x.art==='zahl')id='course-n';if(x.ort==='Profil'&&/^(g(?!-)|pg|\d)/.test(id))id='game'
    const want=RULES.find(([re])=>re.test(id))?.[1];if(want!==x.art)wrong.push(`${x.ort}: ${x.t} (${x.id}) ist ${x.art}, nicht ${want||'geregelt'}`)
   }

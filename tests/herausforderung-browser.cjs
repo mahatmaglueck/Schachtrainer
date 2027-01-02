@@ -20,7 +20,7 @@ async function one(browser,out,width,height,theme,lang){
  const T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o]),shot=x=>out&&p.screenshot({path:path.join(out,`wcduell-${x}-${lang}-${width}.png`)})
  const fits=async(sel,was)=>{assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,was+' passt'+at);const L=p.locator(sel);assert.doesNotMatch((await L.allInnerTexts()).join(' '),/\b(wc|chp|rv|today)\.\w|\{\w\}|undefined|NaN|null/,was+at)
   assert.deepEqual(await L.locator('button:visible').evaluateAll(b=>b.filter(x=>{const r=x.getBoundingClientRect();return r.height<44||r.width<44}).map(x=>x.outerHTML.slice(0,90))),[],was+': große Tippflächen'+at)}
- const heute=()=>p.evaluate(()=>{goTab('heute');tdListPaint()}),karte=p.locator('#tdRow-wc')
+ const heute=()=>p.evaluate(()=>{goTab('heute');tdListPaint()}),karte=p.locator('[data-row="wc"]')
  // Der Gegner steht vor dem Matt, der eigene Turm setzt es
  const ende=won=>p.evaluate(won=>{game.load(won===(side==='w')?'6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1':'r3k3/8/8/8/8/8/5PPP/6K1 b - - 0 1');game.move(won===(side==='w')?'Ra8':'Ra1');thinking=false;afterMove()},won)
  try{
@@ -28,9 +28,9 @@ async function one(browser,out,width,height,theme,lang){
   // Vor dem Ende der Geschichte weiß niemand davon.
   assert.deepEqual([await karte.count(),await p.evaluate(()=>[allOpp().filter(c=>c.wc).length,wcTile().length,'wc' in HJ.s])],[0,[0,0,false]],'Erst nach der Geschichte'+at)
   await p.evaluate(()=>{HJ.s.done.heim1=Date.now()-3*864e5;hjSave()});await heute();await karte.waitFor()
-  assert((await karte.innerText()).includes('Wilhelm Steinitz')&&(await karte.locator('.tdNow').innerText()).toLowerCase().includes((await T('wc.tag')).toLowerCase()),'Der Erste ist Steinitz'+at)
-  assert.equal(await p.evaluate(()=>[...document.querySelectorAll('#today .tdRow')].at(-1).dataset.row),'wc','Weltmeister stehen als Letztes'+at)
-  assert.equal(await karte.locator('.btn:visible:not(.tdMore)').count(),0,'Karten in „Heute“ haben keine Knöpfe'+at);if(width<850)assert.match(await karte.locator('.tdav').evaluate(e=>getComputedStyle(e).backgroundImage),/wm-steinitz/,'Gesicht in der Karte'+at);await karte.scrollIntoViewIfNeeded();await shot('heute');await fits('#tdRow-wc','Heute')
+  assert((await karte.innerText()).includes('Wilhelm Steinitz'),'Der Erste ist Steinitz'+at)
+  assert.equal(await p.evaluate(()=>[...document.querySelectorAll('#today [data-row]')].at(-1).dataset.row),'wc','Weltmeister stehen als Letztes'+at)
+  assert.equal(await karte.locator('.btn:visible').count(),0,'Karten in „Heute“ haben keine Knöpfe'+at);assert.match(await karte.locator('.tdArt').evaluate(e=>getComputedStyle(e).backgroundImage),/wm-steinitz/,'Gesicht in der Karte'+at);await karte.scrollIntoViewIfNeeded();await shot('heute');await fits('[data-row="wc"]','Heute')
   // Absagen: Die Karte geht, er wartet weiter unter den Bots, nach einer Woche fragt er wieder.
   await p.evaluate(()=>tdOpenCard('wc'));await p.locator('[data-wcno]').waitFor();await fits('#tdZoom','Frage');await shot('frage');await p.locator('[data-wcno]').click();await karte.waitFor({state:'detached'})
   assert.deepEqual(await p.evaluate(()=>[Math.round((HJ.s.wc.next-Date.now())/864e5),spLists().reise.some(c=>c.wc==='steinitz'),spLists().spezial.some(c=>c.wc),wcBeaten()]),[7,true,false,0],'Absage kostet nichts'+at)

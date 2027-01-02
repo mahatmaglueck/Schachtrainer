@@ -31,8 +31,8 @@ async function one(browser,width,height){
   await auf('trainieren');await p.keyboard.press('Tab');await p.keyboard.press('Tab');const f=await p.evaluate(()=>{const e=document.activeElement,c=getComputedStyle(e),t=n=>{const x=document.createElement('i');x.style.color='var('+n+')';document.body.append(x);const r=getComputedStyle(x).color;x.remove();return r};return{an:e.matches(':focus-visible'),ring:c.outlineStyle,farbe:c.outlineColor,gold:[t('--acc'),t('--gold')]}})
   assert.ok(f.an&&f.ring!=='none','Fokus sichtbar'+at);assert.ok(!f.gold.includes(f.farbe),'Fokus nicht golden'+at)
   if(width<700){
-   // 6 · Auf „Heute“ schaut kein Bildstreifen halb herein, und der Trainer lässt sich mit dem Daumen treffen
-   await auf('heute');assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#tdFeed .tdCard')].filter(e=>{const r=e.getBoundingClientRect(),b=e.closest('.tdRow').getBoundingClientRect(),x=Math.min(b.right,innerWidth);return e.checkVisibility()&&r.left<x-1&&r.right>x+1}).map(e=>e.textContent.trim())),[],'Keine halben Kacheln')
+   // 6 · Auf „Heute“ stehen die ersten zwei Kacheln und jede Zeile ganz im Bild, und der Trainer lässt sich mit dem Daumen treffen
+   await auf('heute');assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#tdListe>li'),...[...document.querySelectorAll('#tdDazu>li')].slice(0,2)].filter(e=>{const r=e.getBoundingClientRect();return e.checkVisibility()&&(r.left<-1||r.right>innerWidth+1)}).map(e=>e.textContent.trim())),[],'Nichts angeschnitten');assert.ok(await p.evaluate(()=>document.querySelectorAll('#tdDazu>li').length)>0)
    assert.ok(await p.evaluate(()=>{const b=document.querySelector('#tdcoachname');b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect(),x=r.left+r.width/2,m=r.top+r.height/2;return[m-18,m,m+18].every(y=>document.elementFromPoint(x,y)?.closest('#tdcoachname'))}),'Trainerzeile ist hoch genug zum Tippen')
   }else{
    // 7 · Am Rechner stehen die Reihen nebeneinander und reichen zusammen bis an den Rand
