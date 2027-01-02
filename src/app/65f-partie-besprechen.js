@@ -182,8 +182,9 @@ function pbLesen(x, zu) {
   dzfTafelAn(x, N, () => at, geh);
   mal();
   geh(at);
-  // Gelesen: Die Karte auf „Heute“ verschwindet.
+  // Gelesen: Die Zeile auf „Heute“ bekommt ihren Haken.
   if (x.id && SO.talks?.some(y => y.id === x.id)) {
+    tdHak([{ i: 'pb-' + x.id, t: dzfTitel(x), a: pbArt(x) }]);
     SO.talks = SO.talks.filter(y => y.id !== x.id);
     nrPost('/api/talks/' + x.id + '/seen', {}).catch(stErr);
     if (view === 'heute') tdListPaint();

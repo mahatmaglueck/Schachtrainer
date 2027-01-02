@@ -22,7 +22,7 @@ module.exports=async function train(browser,out){
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor()
    // 1 · Ohne Daten: keine leere Reihe, die Lernprobe hat Vorrang, jede Karte sagt, worum es geht
    // Die Lernprobe startet nur auf „Heute“ (René, 28.12.2026): dort oben im Kopf, ohne zweite Karte und nicht noch einmal hier
-   assert.equal(await p.locator('.tdMorgen #tdnext').innerText(),await p.evaluate(()=>T('lp.probe')));assert.equal(await p.locator('#tdRow-train,#tdTrain').count(),0);assert.ok(await p.locator('.tdMorgen #tdcoachname').isVisible())
+   assert.equal(await p.locator('.tdMorgen #tdnext').innerText(),await p.evaluate(()=>T('lp.probe')));assert.equal(await p.locator('#tdTodo:visible').count(),0);assert.ok(await p.locator('.tdMorgen #tdcoachname').isVisible())
    await main();assert.equal(await p.locator('#lpProbe,[data-td=lpProbe]').count(),0);assert.equal(await p.locator('.trAdvice [data-td=advice]').count(),1)
    // Wer neu ist, hat drei Karten zur Wahl, nichts Schweres. Alles Übrige ist einen Tipp entfernt und nicht gesperrt.
    assert.deepEqual(await picks(),['free-taktik','lpStart',await p.evaluate(()=>{const e=trOptions().find(o=>o.id==='free-endspiel'),t=document.querySelector('.trAdvice').textContent;return t.includes(e.t)||t.includes(e.r)})?'free-study':'free-endspiel']);assert.equal(await p.locator('#today .tdCard:not(#trAllW *)').count(),3);assert.equal(await p.locator('#trainingFree').count(),width>850?1:0,'Am Rechner steht alles offen da');assert.equal(await p.locator('#today .btn.pri').count(),1);assert.ok(await p.locator('#trPick .tdCard').evaluateAll(c=>c.every(x=>x.getBoundingClientRect().right<=innerWidth+1)),'Ohne Wischen')
@@ -45,7 +45,7 @@ module.exports=async function train(browser,out){
    await main()
    // Drei Stufen: Fälliges steht in „Heute“, hier oben nur Zusätzliches. Den Lernpfad bekommt, wer eine Eröffnung begonnen hat.
    assert.deepEqual(await picks(),['free-taktik','lernpfad','lpStart']);assert.equal(await p.locator('.trAdvice [data-td=advice]').count(),1);assert.equal(await p.locator('#today :is([data-td*=line-],[data-td*=study-hold]):not(#trAllW *)').count(),0,'Oben nichts Fälliges')
-   assert.ok(await p.evaluate(()=>{const x=tdPlan().tasks.filter(t=>t.action==='opening').map(t=>'line-'+t.lesson.rep),k=tdFaellig(tdFaelligAlle(tdPlan().tasks)).acts.map(a=>a.t);return[0,1].every(i=>x.includes('line-'+i)||k.includes(trRaw(REP[i].line.name)))}),'Beide Eröffnungen stehen in „Heute“')
+   assert.ok(await p.evaluate(()=>{const x=tdPlan().tasks.filter(t=>t.action==='opening').map(t=>'line-'+t.lesson.rep),k=tdFaelligAlle(tdPlan().tasks).map(a=>a.id);return[0,1].every(i=>x.includes('line-'+i)||k.includes('line-'+i))}),'Beide Eröffnungen stehen in „Heute“')
    assert.equal(await p.locator('.trStart #lpProbe').count(),0,'Fälliges geht vor');assert.equal(await p.locator('#lpProbe,.trMore').count(),0)
    assert.equal(await p.locator('#today .btn.pri').count(),1,'Genau eine Empfehlung');assert.deepEqual(await bad(),[],'Voll bei '+at);await shot('voll')
    // Ein Ausschnitt nur bei echten Stellungen: vier mal vier Felder, der letzte Zug ist dabei. Themen haben ein Zeichen.

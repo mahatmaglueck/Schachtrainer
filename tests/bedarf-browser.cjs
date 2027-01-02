@@ -10,8 +10,8 @@ module.exports=async function bedarf(browser,out){
 async function one(browser,out,width,colorScheme,lang,wer){
  const p=await browser.newPage({viewport:{width,height:844},colorScheme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],at=lang+' '+width
  p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(e.stack||e.message))
- const T=k=>p.evaluate(k=>T(k),k),karte=p.locator('#tdRow-ursache'),bild=n=>out&&p.screenshot({path:path.join(out,`bedarf-${n}-${lang}-${width}.jpg`),type:'jpeg',quality:84})
- const los=()=>(width<851?karte.locator('.tdBrett,.tdIcon'):karte.locator('.tdFix .tdCard')).first().click()
+ const T=k=>p.evaluate(k=>T(k),k),karte=p.locator('[data-row="ursache"]'),bild=n=>out&&p.screenshot({path:path.join(out,`bedarf-${n}-${lang}-${width}.jpg`),type:'jpeg',quality:84})
+ const los=()=>karte.locator('button').click()
  const loesen=()=>p.evaluate(async()=>{const ende=Date.now()+6000;while(TC.state==='try'||TC.busy){if(Date.now()>ende)throw Error('hängt: '+TC.state+' '+TC.g.fen());if(!TC.busy){const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4))}await new Promise(r=>setTimeout(r,30))}})
  const ids=()=>p.locator('#jrLehre [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td))
  try{
@@ -21,7 +21,7 @@ async function one(browser,out,width,colorScheme,lang,wer){
    // Ein eigener Fehler: der Zug des Gegners, dann die beste Antwort. Ein Bauer macht jede Stellung einmalig (n von 1 bis 4).
    window.eigen=(t,c,z,n,x={})=>({t,ply:20+n,game:900+n,opp:'Ben',fen:`5k2/5ppp/8/8/${['P7','1P6','2P5','4P3'][n-1]}/8/5PPP/3R2K1 b - - 0 1`,pre:'f8g8',best:'d1d8',mine:'g1f1',loss:12,ok:1,line:['d1d8'],why:{c,...(z?{z}:{})},...x})
    window.lage=(c,eigene,plan=0)=>{TV.data={...TV.data,games:Array.from({length:5},(_,i)=>({id:900+i,my_color:'w',played_at:1790000000-i*9000,summary:{why:{v:1,e:i<3&&c?[{p:8,k:'blun',c,z:3}]:[]}}}))}
-    MISTS.by={other:eigene};HJ.s.mist={};HJ.s.ixe=[];delete HJ.s.ut;utStand=null
+    MISTS.by={other:eigene};HJ.s.mist={};HJ.s.ixe=[];delete HJ.s.ut;utStand=null;ls.set('ot-heute','null');HJ.s.tl=null
     // Wie viele eigene Fehler der Tagesplan schon nimmt
     window.planAlt||=tdPlan;tdPlan=()=>{const r=planAlt();return {...r,P:{...r.P,tasks:[...r.P.tasks.filter(t=>t.id!=='own'),...(plan?[{id:'own',action:'own',target:plan,solved:0}]:[])]}}}
     goTab('train');goTab('heute')}})
@@ -40,9 +40,9 @@ async function one(browser,out,width,colorScheme,lang,wer){
   // 3 · Eine Runde am Brett. Unterbrochen kommt nur der Rest, danach ruht die Karte.
   await p.evaluate(()=>lage('miss',[2,3].map(n=>eigen('other','miss',0,n))));await los();await p.waitForFunction(()=>TC.p?.own?.ply===22&&TC.state==='try'&&!TC.busy);await bild('brett');await loesen();assert.equal(await p.evaluate(()=>!!mistState().ok[mistKey(TC.p.own)]),true)
   await p.evaluate(()=>{goTab('heute')});await karte.waitFor();await los();await p.waitForFunction(()=>TC.p?.own?.ply===23&&TC.state==='try'&&!TC.busy);await loesen();assert.equal(await p.evaluate(()=>HJ.s.ut??null),null,'Erst am Ende geschafft');await p.evaluate(()=>tacNext());await p.waitForFunction(()=>TC.state==='ownDone');assert.equal(await p.evaluate(()=>HJ.s.ut?.c),'miss')
-  await p.evaluate(()=>goTab('heute'));assert.equal(await karte.count(),0,'Danach ruht die Karte '+at)
+  await p.evaluate(()=>goTab('heute'));assert.deepEqual([await karte.locator('button').count(),await karte.locator('.tdOk').count()],[0,1],'Danach ruht die Zeile, mit Haken '+at)
   // Vor der letzten Seite gegangen: Alles ist versucht, die Karte ruht trotzdem
-  await p.evaluate(()=>{lage('miss',[eigen('other','miss',0,2)]);mistState().at[mistKey(utStand.own[0])]=hjToday();goTab('train');goTab('heute')});assert.equal(await karte.count(),0);assert.equal(await p.evaluate(()=>HJ.s.ut?.c),'miss')
+  await p.evaluate(()=>{lage('miss',[eigen('other','miss',0,2)]);mistState().at[mistKey(utStand.own[0])]=hjToday();goTab('train');goTab('heute')});assert.deepEqual([await karte.locator('button').count(),await karte.locator('.tdOk').count()],[0,1]);assert.equal(await p.evaluate(()=>HJ.s.ut?.c),'miss')
   // Zeitnot bleibt eine Partie mit mehr Bedenkzeit
   await p.evaluate(()=>lage('zeit',[eigen('other','zeit',0,1)]));await karte.waitFor();assert.equal(await p.evaluate(()=>utStand),null)
   // 4 · Auf der Reise steht vorn, was fehlt. Jeder Trainer bleibt bei seinem Schwerpunkt.

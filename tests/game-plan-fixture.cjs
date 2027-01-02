@@ -14,6 +14,6 @@ module.exports=function gamePlanFixture(){
  if(view!=='heute')setView('heute')
  tdRender()
  const reason=T('focus.game.hang',{n:2,m:3,theme:tvTheme('hangingPiece')})
- if(document.querySelector('.tdsay p')?.textContent!==reason)throw Error('Partiebegründung fehlt: '+reason)
+ if(tdPlan().tasks.find(t=>t.id==='tac').f!==reason)throw Error('Partiebegründung fehlt: '+reason)
  return reason
 }

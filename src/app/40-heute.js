@@ -13,13 +13,6 @@ const TD_IC = {
   go: '<path d="m9 6 6 6-6 6"/>',
 };
 const tdIc = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${TD_IC[k]}</svg>`;
-const TD_HI = {
-  gustav: ['Schön, dass du da bist.', 'Good to have you here.'],
-  erna: ['Da bist du ja, Kind.', 'There you are, child.'],
-  theo: ['Gut, dass du da bist. Der Plan für heute:', 'Good that you’re here. Today’s plan:'],
-  fridolin: ['Sie sind da. Gut. Der Plan:', 'You’re here. Good. The plan:'],
-  irina: ['Training. Jetzt.', 'Training. Now.'],
-};
 function tdName() {
   const n = String(hjName() || '')
     .trim()
@@ -90,24 +83,6 @@ function tdMethod() {
   return selected && selected === CO.id && !hjLocked(selected)
     ? COACHES.find(c => c.id === selected) || tdMentor()
     : tdMentor();
-}
-function tdGuide() {
-  const m = tdMentor(),
-    teacher = tdMethod();
-  return teacher.n + (m.id !== teacher.id ? ' · ' + m.n + ' · ' + tdRole(m) : tdRole(m) ? ' · ' + tdRole(m) : '');
-}
-function tdRole(co) {
-  try {
-    if (!co || co.id === coach().id) return '';
-    const a = hjActive(),
-      k = a ? HCH.findIndex(c => c.id == a.ch) + 1 : 0;
-    return k
-      ? stT(['Mentor in Kapitel {k}', 'Mentor in chapter {k}']).replace('{k}', k)
-      : stT(['Mentor auf der Reise', 'Mentor on the journey']);
-  } catch (e) {
-    stErr(e);
-    return '';
-  }
 }
 function tdMentor() {
   const step = hjActive();
@@ -574,6 +549,21 @@ function tdText(t) {
   }
   return x;
 }
+// Geschafftes des Tages, auf allen Geräten: HJ.s.tl = {d, l: [{i, t, a, g}]} mit Zeile, Titel, Bild und Gerät
+function tdHier() {
+  const g = ls.get('ot-geraet', '') || Math.random().toString(36).slice(2, 8);
+  ls.set('ot-geraet', g);
+  return g;
+}
+const tdFertig = () => (HJ.s.tl?.d === hjToday() ? HJ.s.tl.l : []);
+// Geschafftes abhaken. Jede Zeile wird nur einmal gemerkt.
+function tdHak(zeilen) {
+  const fertig = tdFertig(),
+    neu = zeilen.filter((x, i) => ![...fertig, ...zeilen.slice(0, i)].some(y => y.i === x.i));
+  if (!neu.length) return;
+  HJ.s.tl = { d: hjToday(), l: [...fertig, ...neu.map(({ i, t, a }) => ({ i, t, a, g: tdHier() }))] };
+  hjSave();
+}
 function tdPlan() {
   const d = hjToday(),
     co = tdMentor().id,
@@ -600,6 +590,9 @@ function tdPlan() {
     };
   }
   P.method = method;
+  // Auf einem anderen Gerät schon geschafft
+  const dort = tdFertig().filter(x => x.g !== tdHier());
+  for (const t of P.tasks) if (dort.some(x => x.i === 'task-' + t.id)) t.done = true;
   const minutes = globalThis.__NC?.ui?.planMinutes;
   if (['0', '5', '10', '20'].includes(minutes) && lpLoad().minutes !== Number(minutes)) {
     const state = lpLoad();
@@ -689,34 +682,6 @@ function tdMood(tasks, weak) {
   if (weak) return 'besorgt';
   return 'nachdenklich';
 }
-// Nur tatsächlich ausgewertete Partien zitieren. Der Tagesplan bleibt unverändert.
-function tdWelcome(id, weak, first) {
-  if (id === 'erna' && first?.action === 'opening')
-    return stT([
-      'Der Apfelkuchen ist noch im Ofen, Kind. Setz dich zu mir ans Brett!',
-      'The apple pie is still in the oven, dear. Come sit at the board!',
-    ]);
-  if (first?.personal || first?.practice) return stT(TD_HI[id] || TD_HI.gustav);
-  if (
-    id === 'theo' &&
-    TV.data &&
-    (!first || (first.action === 'tac' && first.theme === 'hangingPiece' && !first.solved))
-  ) {
-    const w = (TV.sk || tvSkills()).W;
-    if (w?.motG && w.mot.hang > 0)
-      return (
-        T('tv.mot.hang', { n: w.mot.hang }) +
-        ' ' +
-        stT(['Was steht nach deinem Zug ungedeckt?', 'What will be undefended after your move?'])
-      );
-    if (!first && w?.g && weak && { open: w.o, mid: w.m, end: w.e, tac: w.motG, safe: w.motG }[weak.k])
-      return stT([
-        'In deinen Partien sehe ich Übungsbedarf im Bereich „{t}“.',
-        'Your games suggest we work on {t}.',
-      ]).replace('{t}', weak.l);
-  }
-  return stT(TD_HI[id] || TD_HI.gustav);
-}
 // Belegter Grund für die erste offene Aufgabe. Nur gespeicherte Daten, sonst leer (neutral).
 // „Gestern“ nur, wenn der gespeicherte lokale Tag genau gestern ist.
 function tdWhen(day) {
@@ -776,32 +741,6 @@ function hjDayOf(t) {
   const d = new Date(t);
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
-// Die Momentaufnahme des Tagesplans ist maßgeblich, auch nach einem Sprachwechsel.
-// Die Ausgabe kennt die Aufgabe, wenn der Satz selbst die konkrete Übung benennt.
-function tdFocusInfo(item) {
-  if (!item) return { text: '', named: false };
-  const why = tdReason(item);
-  if (why) return { text: why, named: item.action === 'opening' && !!item.lesson?.name };
-  if (item.action === 'opening' && item.lesson) {
-    const o = item.lesson;
-    if (o.count > 1 && ['see', 'guide', 'recall'].includes(o.stage))
-      return {
-        text: T('focus.' + o.stage, {
-          line: trRaw(o.name),
-          n: o.count,
-          side: trRaw(o.side === 'b' ? 'Schwarz' : 'Weiß'),
-        }),
-        named: !!o.name,
-      };
-  }
-  if (item.action === 'tac' && item.solved > 0 && item.solved < item.target)
-    return { text: tvTheme(item.theme) + ' · ' + tdPracticeText(item), named: !!item.theme };
-  if (item.action === 'end' && item.s) return { text: item.t + ' · ' + item.s, named: true };
-  return { text: item.f || '', named: item.action === 'tac' && !!item.theme && !!item.f };
-}
-function tdFocus(item) {
-  return tdFocusInfo(item).text;
-}
 /* 1.71.0: Einzelzeit einer Aufgabe, identisch in Aufgabenzeile und erster Aktion. Unbekannt oder erledigt: leer. */
 function tdTaskMin(t) {
   if (!t || t.done || !(t.min > 0)) return '';
@@ -842,9 +781,8 @@ function seitenKopf({ cls = '', kopf = '', szene, klein, titel, text = '', reihe
 const APP_SPRINGER =
   'M9 20h10v-2.2c0-1.2-.6-2.3-1.6-3l-1.4-1c-.4-.3-.5-.8-.3-1.2l2.9-5.4c.3-.6.2-1.3-.3-1.7L14.6 2.6c-.4-.4-1-.5-1.5-.3L11 3.4 9.2 2.2c-.4-.3-1-.1-1.1.4L7.6 5 5.3 7.6c-.5.6-.6 1.4-.2 2l.6 1c.4.6 1.2.8 1.8.4L10 9.5l-2.2 4c-.5 1-.6 2.1-.2 3.1L9 20zm-1 1a1 1 0 0 0-1 1v1h14v-1a1 1 0 0 0-1-1H8z';
 /* Der eine nächste Schritt steht im Kopfbild, golden wie auf Trainieren und Spielen (Wunsch von René, 27.12.2026).
-   Die Karten darunter bleiben ohne Knöpfe. Nach dem Training führt er Karte für Karte weiter (tdWeiter). */
-/* Die Lernprobe steht nur an einer Stelle: oben auf „Heute“ (Wunsch von René, 28.12.2026). Solange sie dran ist, entfällt „Dein Training“,
-   denn danach passt sich der Plan ohnehin an. Den Trainer wählt man so lange im Kopf. */
+   Er folgt der Liste „Heute zu tun“, danach den Kacheln in „Außerdem“ (tdWeiter). */
+/* Die Lernprobe steht nur an einer Stelle: oben auf „Heute“ (Wunsch von René, 28.12.2026). Ist sonst nichts zu lernen, entfällt die Liste darunter. */
 const tdProbe = t => t?.action === 'probe' || !!t?.probe;
 // Nur lesen: Wer hier fragt, legt keinen Tagesplan an.
 function tdProbeHeute() {
@@ -864,10 +802,11 @@ const coKlein = id =>
 // Gesicht, Name und Pfeil: Hier wechselt man den Trainer, im Profil mit coKnopf(). Er steht an jedem Tag im Kopfbild.
 const tdCoachHTML = c =>
   `<button type="button" id="tdcoachname" aria-label="${esc(T('co.change') + ': ' + c.n)}">${coKlein(c.id)}<span>${esc(c.n)}</span> ${tdIc('go')}</button>`;
-function tdKopfHTML(tasks, first) {
+function tdKopfHTML(x, n) {
   const wer = tdCoachHTML(tdMethod());
-  if (!first) return `<div class="tdsub">${wer}</div>`;
-  return `<div class="tdsub"><p><span${tdHandy() || tdProbe(first) ? ' id="tdnext"' : ''}>${esc(first.t)}</span>${esc(tdTaskMin(first) ? ' · ' + tdTaskMin(first) : '')}</p>${wer}</div><button type="button" class="btn pri" id="tdLos">${esc(tdGoText(first, first.solved || tasks.some(t => t.done)))}</button>`;
+  if (!x) return `<div class="tdsub">${wer}</div>`;
+  const min = tdTaskMin(x.task);
+  return `<div class="tdsub"><p><span id="tdnext">${esc(x.t)}</span>${esc(min ? ' · ' + min : '')}</p>${wer}</div><button type="button" class="btn pri" id="tdLos">${esc(tdGoText(x.task || x, x.task?.solved || n))}</button>`;
 }
 function tdRender() {
   const el = $('today');
@@ -880,9 +819,8 @@ function tdRender() {
     co = tdMethod(),
     weak = tdWeak(),
     mood = tdMood(tasks, weak),
-    open = tasks.filter(t => !t.done),
-    first = open[0],
-    all = tasks.length && !open.length;
+    L = view === 'heute' ? tdListe() : [],
+    first = L.find(x => !x.done);
   let date = '';
   try {
     date = new Date().toLocaleDateString(LANG == 'zh' ? 'zh-CN' : LANG, {
@@ -906,18 +844,17 @@ function tdRender() {
   el.innerHTML = `
 <section class="tdhero kopf tdMorgen" style="--td-scene:url('${esc(hjPic(scene))}')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
- ${tdKopfHTML(tasks, first)}
+ ${tdKopfHTML(first, L.filter(x => x.done).length)}
  ${stgCur() >= 2 ? `<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span class="tzLang">${esc(chip)}</span><span class="tzKurz" aria-hidden="true">${esc(streak ? String(streak) : Math.min(goal, HJ_GOAL) + ' / ' + HJ_GOAL)}</span> ${icon('chevron', 'tdDown')}</button>` : ''}
 </section>
 <section class="tdStreakBox" id="tdStreakBox" aria-label="${esc(HJT('goal'))}" hidden></section>
-${
-  tdHandy()
-    ? `<h3 class="vh">${esc(T('tab.today'))}</h3><div class="tdFeed" id="tdFeed"></div>`
-    : `<div class="tdcolumns tdHome"><div id="tdNew"></div><div id="tdDozent"></div>
-${first && !tdProbe(first) ? tdTrainHTML(tdTrain(tasks, first)) : ''}
-<div id="tdWait"></div><div id="tdShort"></div><div id="tdTripBox"></div><div id="tdDuell"></div>
-</div>`
-}
+<section class="tdGroup" id="tdTodo" aria-labelledby="tdTodoH" hidden>
+ <div class="tdGroupH"><h3 id="tdTodoH" tabindex="-1"></h3><small><span id="tdcount"></span><span id="tddur"></span></small></div>
+ <div id="tdBalken" aria-hidden="true"></div><ul id="tdListe"></ul>
+</section>
+<section class="tdGroup" id="tdMehr" aria-labelledby="tdMehrH" hidden>
+ <div class="tdGroupH"><h3 id="tdMehrH">${esc(T('today.also'))}</h3>${tdPager()}</div><ul class="tdShelf" id="tdDazu"></ul>
+</section>
 <div id="tdEnde"></div>
 <article id="tdZoom" aria-labelledby="tdZoomH" hidden></article>
 `;

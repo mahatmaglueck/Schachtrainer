@@ -107,7 +107,6 @@ const cpCards = () =>
       p: cpTitel(c),
       main: T(m.uci.length > 1 ? 'today.resume' : 'today.togame'),
       go: () => cpPartie(c),
-      also: { t: T('cup.table'), art: { ic: 'trophy' }, go: () => cpSeite(c) },
     };
   });
 const cpKacheln = (alle, group) =>

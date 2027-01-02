@@ -10,9 +10,9 @@ module.exports=async function training(browser,out){
 async function one(browser,out,width,colorScheme,lang){
  const p=await browser.newPage({viewport:{width,height:844},colorScheme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],at=lang+' '+width
  p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack||e.message))
- const karte=p.locator('#tdRow-ursache')
+ const karte=p.locator('[data-row="ursache"]')
  // n von fünf Partien zeigen die Ursache
- const muster=(c,n)=>p.evaluate(([c,n])=>{TV.data={...TV.data,games:Array.from({length:5},(_,i)=>({id:900+i,my_color:'w',played_at:1790000000-i*9000,summary:{why:{v:1,e:i<n?[{p:8,k:'blun',c}]:[]}}}))};delete HJ.s.ut;utStand=null;goTab('train');goTab('heute')},[c,n])
+ const muster=(c,n)=>p.evaluate(([c,n])=>{TV.data={...TV.data,games:Array.from({length:5},(_,i)=>({id:900+i,my_color:'w',played_at:1790000000-i*9000,summary:{why:{v:1,e:i<n?[{p:8,k:'blun',c}]:[]}}}))};delete HJ.s.ut;utStand=null;ls.set('ot-heute','null');HJ.s.tl=null;goTab('train');goTab('heute')},[c,n])
  try{
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdLos').waitFor();await p.waitForFunction(()=>HJ.synced&&MEHR.da)
@@ -21,11 +21,11 @@ async function one(browser,out,width,colorScheme,lang){
   const wege=new Set()
   for(const c of UW){
    await muster(c,3);await karte.waitFor();const soll=await p.evaluate(c=>({w:T('uw.'+c),t:T('ut.'+c),g:T('ut.grund',{n:3,m:5}),k:utStand?.cards||[]}),c),text=await karte.innerText()
-   for(const x of [soll.w,soll.t,soll.g])assert.ok(text.includes(x),c+' '+at+': '+x)
+   for(const x of [soll.t,soll.g])assert.ok(text.includes(x),c+' '+at+': '+x)
    assert.ok(await karte.evaluate(e=>e.getBoundingClientRect().right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth+1),'Passt in die Breite '+at)
    wege.add(soll.k.map(x=>x.id).join()||c)
    if(out&&['miss','zeit'].includes(c))await p.screenshot({path:path.join(out,`ursachentraining-${c}-${lang}-${width}.png`),fullPage:true})
-   const los=()=>(width<851?karte.locator('.tdBrett,.tdIcon'):karte.locator('.tdFix .tdCard')).first().click()
+   const los=()=>karte.locator('button').click()
    if(c==='zeit'){
     // Zeitnot: eine Partie mit mehr Bedenkzeit
     await p.evaluate(()=>{CK.tc='5+3'});await los();await p.waitForFunction(()=>mode==='play'&&!!game);assert.equal(await p.evaluate(()=>CK.tc),'10+5')
@@ -37,9 +37,9 @@ async function one(browser,out,width,colorScheme,lang){
     if(c==='wert'){
      // Die Runde zu Ende: Die Karte ruht zwei Tage und kommt danach wieder, solange das Muster da ist
      await p.evaluate(()=>{lpFreeRound.solved=lpFreeRound.target-1;TC.done=true;TC.state='ok';tacB()});assert.equal(await p.evaluate(()=>HJ.s.ut?.c),'wert')
-     await p.evaluate(()=>goTab('heute'));assert.equal(await karte.count(),0,'Geübt, Karte weg')
-     await p.evaluate(()=>{HJ.s.ut.d=hjToday(1);goTab('train');goTab('heute')});assert.equal(await karte.count(),0,'Einen Tag Ruhe')
-     await p.evaluate(()=>{HJ.s.ut.d=hjToday(2);goTab('train');goTab('heute')});await karte.waitFor()
+     await p.evaluate(()=>goTab('heute'));assert.deepEqual([await karte.locator('button').count(),await karte.locator('.tdOk').count()],[0,1],'Geübt, mit Haken')
+     await p.evaluate(()=>{HJ.s.ut.d=hjToday(1);goTab('train');goTab('heute')});assert.equal(await karte.locator('button').count(),0,'Einen Tag Ruhe')
+     await p.evaluate(()=>{HJ.s.ut.d=hjToday(2);ls.set('ot-heute','null');HJ.s.tl=null;goTab('train');goTab('heute')});await karte.waitFor()
     }
    }
   }

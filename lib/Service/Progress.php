@@ -50,6 +50,16 @@ class Progress {
 			usort($out->ixe, fn ($x, $y) => self::num($x, 'a') <=> self::num($y, 'a'));
 			$out->ixe = array_slice($out->ixe, -150);
 		}
+		// Geschafftes des Tages (40b-heute-liste.js): am selben Tag von beiden Geräten, sonst der spätere Tag.
+		$tl = self::map($b->tl ?? null);
+		$da = self::map($a->tl ?? null);
+		if ($tl && self::text($tl, 'd') >= self::text($da, 'd')) {
+			$out->tl = self::copy($tl);
+			if ($da && self::text($tl, 'd') === self::text($da, 'd')) {
+				$ids = array_map(fn ($x) => self::text($x, 'i'), (array)($da->l ?? []));
+				$out->tl->l = [...(array)($da->l ?? []), ...array_values(array_filter((array)($tl->l ?? []), fn ($x) => !in_array(self::text($x, 'i'), $ids, true)))];
+			}
+		}
 		// Zughilfe: die spätere Messung zählt.
 		if (self::map($b->zh ?? null) && self::num($b->zh, 'at') > self::num(self::map($a->zh ?? null) ?? new \stdClass(), 'at')) {
 			$out->zh = $b->zh;

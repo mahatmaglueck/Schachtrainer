@@ -201,7 +201,7 @@ function stgApply() {
   const z = $('zstgall');
   if (z) z.checked = stgAllOn();
 }
-/* Freischaltungen stehen auf „Heute“ (tdNewsHTML). Unterwegs sagt nur ein kurzer Hinweis Bescheid, je Stufe einmal. */
+/* Freischaltungen stehen auf „Heute“ (tdNews). Unterwegs sagt nur ein kurzer Hinweis Bescheid, je Stufe einmal. */
 let stgT = 0,
   stgSaid = 0;
 function stgTick() {
@@ -323,6 +323,7 @@ function stgResetAsk() {
       ls.set('ot-lm', '{}');
       ls.set('ot-endg', '{}');
       ls.set('ot-today', 'null');
+      ls.set('ot-heute', 'null');
       ls.set('ot-training-events', 'null');
       clearTimeout(stPushT.lp);
       ls.set(lpStorageKey(), 'null');

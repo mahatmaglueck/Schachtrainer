@@ -14,7 +14,7 @@ module.exports=async function wiederholen(browser){
    MISTS.by={other:[14,15].map(n=>({...x(n),t:'other'})),hang:[{fen:'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2',pre:'b8c6',mine:'f3g5',best:'f1b5',reply:'d8g5',opp:'Lotte',t:'hang'}]}
    ;(HJ.s.study||={}).intro='2026-01-01';s.lessons={'capture-0':{next:'2026-01-02'},'capture-1':{next:'2026-01-02'}};lpStore(s)
    window.weg=[];const alt=setView;setView=(...a)=>{weg.push(a[0]);return alt(...a)}
-   const k=tdFaellig(tdFaelligAlle(tdPlan().tasks));window.gruppen=k.acts.length;k.acts[0].go();return{gruppen:k.acts.length,n:k.n}
+   ls.set('ot-heute','null');HJ.s.tl=null;goTab('heute');const k=tdListe().filter(x=>!x.done&&!x.task);window.weg.length=0;window.gruppen=k.length;k[0].go();return{gruppen:k.length}
   })
   assert.ok(vor.gruppen>1,'mehrere Gruppen fällig');await p.waitForTimeout(500)
   const worte=[],rest=[]
@@ -29,7 +29,7 @@ module.exports=async function wiederholen(browser){
    })
    await p.waitForTimeout(350);worte.push(await p.evaluate(()=>TC.done?tacWeiter():''));rest.push(await p.evaluate(()=>TC.done?document.querySelector('#trainingLabel')?.textContent.trim():''))
   }
-  const nach=await p.evaluate(()=>({view,offen:tdFaellig(tdFaelligAlle(tdPlan().tasks))?.n||0,weg}))
+  const nach=await p.evaluate(()=>({view,offen:trainingDueRest().length,weg}))
   assert.equal(nach.view,'heute','am Ende zurück auf „Heute“');assert.equal(nach.weg.indexOf('heute'),nach.weg.length-1,'vorher kein Rückweg: '+nach.weg);assert.equal(nach.offen,0,'nichts mehr fällig')
   assert.ok(new Set(worte.filter(Boolean)).size>1,'der Knopf nennt, was als Nächstes kommt: '+worte)
   assert.ok(rest.some(t=>/\d/.test(t)),'unterwegs steht da, wie viel noch offen ist: '+rest)

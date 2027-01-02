@@ -39,14 +39,14 @@ async function one(browser,out,width,colorScheme,lang){
   await p.locator('[data-bs=sd]').click();await p.locator('#bsOne .bsPlan').nth(1).waitFor();const seite=await p.locator('#bsOne').innerText();for(const k of ['bs.sd.is','bs.sd.own','bs.sd.foe'])assert.ok(seite.includes(await T(k)),k+' '+at);await passt('Seite');await bild('seite')
   assert.equal(await p.locator('#bsGo').innerText(),await p.evaluate(()=>T('bs.train',{t:T(LP_SKILLS[44].label)})));assert.deepEqual(gm,[],'keine Anfrage');assert.equal(await p.evaluate(()=>lqOf('sd')),null,'keine spätere Abfrage')
   /* 3 · Tipp auf „Heute“: ab drei Partien, eine Struktur geht vor, Inseln nur ohne auffällige Art */
-  const partien=L=>p.evaluate(L=>{TV.data={...TV.data,games:L.map((x,i)=>({id:900+i,my_color:'w',result:'0-1',played_at:1790000000-i*9000,summary:{why:{v:1,ix:3,e:x?[{p:22,k:'blun',c:x.c||'offen',...x}]:[]}}}))};delete HJ.s.ix;MISTS.by=null;goTab('train');goTab('heute')},L),karte=p.locator('#tdRow-struktur'),D={ws:'d',w:'dn'}
+  const partien=L=>p.evaluate(L=>{TV.data={...TV.data,games:L.map((x,i)=>({id:900+i,my_color:'w',result:'0-1',played_at:1790000000-i*9000,summary:{why:{v:1,ix:3,e:x?[{p:22,k:'blun',c:x.c||'offen',...x}]:[]}}}))};delete HJ.s.ix;MISTS.by=null;ls.set('ot-heute','null');HJ.s.tl=null;goTab('train');goTab('heute')},L),karte=p.locator('[data-row="struktur"]'),D={ws:'d',w:'dn'}
   await partien([D,D,0,{...D,c:'zeit'}]);assert.equal(await karte.count(),0,'Zwei reichen nicht '+at)
   await partien([D,D,D,0,0,0,0,0]);await karte.waitFor();const t=await karte.innerText();for(const x of [await T('bs.sd'),await T('ix.weg',{n:3,m:8})])assert.ok(t.includes(x),at+': '+x);await passt('Heute');await bild('heute')
   assert.equal(await p.evaluate(()=>ixMuster().k),'sd');await partien([D,{ws:'i',w:'in'},{ws:'r',w:'rn'}]);assert.equal(await p.evaluate(()=>ixMuster().k),'sn')
   await partien([D,D,D].map(x=>({...x,bs:'iso',bo:1})));assert.equal(await p.evaluate(()=>{for(const g of TV.data.games)g.summary.why.bs={k:'iso',o:1,n:20};return ixMuster().k}),'iso')
   // Von der Karte zur Seite und zu den eigenen Stellungen
   await partien([D,D,D]);await karte.waitFor();await p.evaluate(()=>{const x=(id,why)=>({t:'other',ply:22,game:id,opp:'Ben',fen:'r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 b - - 0 10',pre:'b7b6',best:'a2a3',mine:'h2h3',loss:12,ok:1,line:['a2a3'],why});MISTS.by={other:[x(900,{ws:'d'}),x(901,{ws:'i'})]}})
-  await (width<851?karte.locator('.tdBrett,.tdIcon'):karte.locator('.tdFix .tdCard')).first().click();await p.locator('#bsOne .bsPlan').first().waitFor();assert.ok((await p.locator('#bsOne').innerText()).includes(await T('ix.weg',{n:3,m:3})));assert.equal(await p.locator('#bsGo').innerText(),await T('tr.practise'))
+  await karte.locator('button').click();await p.locator('#bsOne .bsPlan').first().waitFor();assert.ok((await p.locator('#bsOne').innerText()).includes(await T('ix.weg',{n:3,m:3})));assert.equal(await p.locator('#bsGo').innerText(),await T('tr.practise'))
   await p.locator('#bsGo').click();await p.waitForFunction(()=>TC.p?.own&&TC.state==='try');assert.deepEqual(await p.evaluate(()=>TC.own.list.map(x=>x.why.ws)),['d'])
   /* 4 · In der Partie: einmal, wenn die Struktur steht. x: was anders ist */
   const zug=(x={})=>p.evaluate(async({pgn,x,m})=>{

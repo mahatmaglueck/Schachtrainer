@@ -34,7 +34,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>{const lm={};REP.slice(0,2).forEach((r,i)=>{lm[r.line.name]={n:1,learning:{[r.side+':3']:{seen:true,guided:true,days:['a'],box:1,due:Date.now()-i*864e5-1000,attempts:[]}}}});ls.set('ot-lm',JSON.stringify(lm))});await again();c=await card()
   assert.equal(c.id,'advice');assert.deepEqual(c.row,['line-1','line-0']);assert.ok(!c.pick.some(x=>x.startsWith('line-')),'Oben nichts Fälliges');await fits('Fälliges');await shot('faellig')
   await p.evaluate(()=>{(HJ.s.study||={}).again={x:{id:'x',fen:'6k1/r4ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1',line:['b1b8'],s:0,next:'2020-01-01'}}});await again();c=await card();assert.equal(c.id,'advice');assert.deepEqual(c.row,['study-retry','line-1','line-0'])
-  assert.equal(await p.evaluate(()=>tdPlan().tasks.some(t=>t.action==='again')||tdFaellig(tdFaelligAlle(tdPlan().tasks)).acts[0].t===trRepeats(true).find(x=>x.id==='study-retry').t),true,'Misslungenes steht in „Heute“ vorn')
+  assert.equal(await p.evaluate(()=>tdPlan().tasks.some(t=>t.action==='again')||tdFaelligAlle(tdPlan().tasks)[0].id==='study-retry'),true,'Misslungenes steht in „Heute“ vorn')
   // 4 · Der eigene Partiefehler kommt vor der Statistik, mit Datum der Partie.
   await p.evaluate(()=>{HJ.s.study.again={};ls.set('ot-lm','{}');window.keep=[chainCur,chainNext,chainCheck];const at=Math.floor(Date.now()/1000)-86400;chainCur=()=>({t:'hang',at,color:'w'});chainNext=()=>'orig';chainCheck=()=>new Chess()});await again();c=await card();assert.match(c.why,new RegExp((await T('own.goal')).slice(0,8)));assert.equal(c.t,await T('class.errors'))
   await p.evaluate(()=>{[chainCur,chainNext,chainCheck]=keep;ST_LEARNING.tacticFocus=pr})

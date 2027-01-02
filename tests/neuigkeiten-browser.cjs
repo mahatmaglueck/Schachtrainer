@@ -19,28 +19,29 @@ async function open(browser,o,lang,hero,news,manage='/settings/admin/schachtrain
 }
 const old=()=>({xp:400,done:{dorf1:1},pro:1,stgV:1,stg:6,elo:900,eloN:9,eloH:[],news:{'s-uralt':1}})
 async function cards(browser,out,width,height,theme,lang){
- const p=await open(browser,{viewport:{width,height},colorScheme:theme},lang,old(),NEWS),at=lang+' '+width,box=p.locator('#tdRow-news'),T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o])
- const fits=async n=>{assert.equal(await box.count(),1,'höchstens eine Karte '+at);assert.deepEqual(await box.evaluate(b=>[...b.querySelectorAll('.tdCard,.tdMore')].filter(x=>{const r=x.getBoundingClientRect(),u=b,ende=u.getBoundingClientRect().left+u.scrollWidth-u.scrollLeft;return r.height<43.5&&x.getClientRects().length||r.right>ende+1||x.scrollWidth>x.clientWidth+1}).map(x=>x.textContent)),[],at);assert.doesNotMatch(await box.innerText(),/\bnews\.|\{\w\}/);if(out)await p.locator('#tdRow-news').screenshot({path:path.join(out,`neuigkeiten-${n}-${width}-${theme}.jpg`),quality:84})}
+ const p=await open(browser,{viewport:{width,height},colorScheme:theme},lang,old(),NEWS),at=lang+' '+width,box=p.locator('[data-row="news"]'),T=(k,o)=>p.evaluate(([k,o])=>window.eval('T')(k,o),[k,o])
+ const fits=async n=>{assert.equal(await box.count(),1,'höchstens eine Karte '+at);assert.deepEqual(await box.evaluate(b=>[...b.querySelectorAll('.tdCard')].filter(x=>{const r=x.getBoundingClientRect(),u=b,ende=u.getBoundingClientRect().left+u.scrollWidth-u.scrollLeft;return r.height<43.5&&x.getClientRects().length||r.right>ende+1||x.scrollWidth>x.clientWidth+1}).map(x=>x.textContent)),[],at);assert.doesNotMatch(await box.innerText(),/\bnews\.|\{\w\}/);if(out)await p.locator('[data-row="news"]').screenshot({path:path.join(out,`neuigkeiten-${n}-${width}-${theme}.jpg`),quality:84})}
  try{
   // 1 · Es gibt eine neue Geschichte: Der Weg zum Laden führt Administratoren in die Verwaltung. Der Titel ist Text, kein HTML.
-  await box.waitFor();assert.equal(await box.locator('h4').innerText(),await T('news.story',{t:'Der <b>Markt</b>'}));assert.equal(await p.locator('#tdFreshGo').getAttribute('href'),'/settings/admin/schachtrainer#stp-packs');assert.equal(await p.locator('#tdFreshGo').getAttribute('target'),'_top');await fits('geschichte')
+  // Die Kachel nennt sie, ein Tipp öffnet die Seite mit allem Weiteren.
+  const auf=async()=>{await box.locator('button').click();await p.locator('#tdFreshOk').waitFor()};await box.waitFor();assert.equal(await box.locator('.tdtx b').textContent(),await T('news.story',{t:'Der <b>Markt</b>'}));await fits('geschichte');await auf();assert.equal(await p.locator('#tdFreshGo').getAttribute('href'),'/settings/admin/schachtrainer#stp-packs');assert.equal(await p.locator('#tdFreshGo').getAttribute('target'),'_top')
   await p.locator('#tdFreshOk').click()
   // 2 · Schon geladen
-  assert.equal(await box.locator('h4').innerText(),await T('news.story',{t:'Der Mustertag'}));if(lang==='de')assert.match(await box.innerText(),/schon da[\s\S]*23\. April/);await fits('geladen');await p.locator('#tdFreshOk').click()
+  assert.equal(await box.locator('.tdtx b').textContent(),await T('news.story',{t:'Der Mustertag'}));await fits('geladen');await auf();if(lang==='de')assert.match(await p.locator('#tdZoom').innerText(),/schon da[\s\S]*23\. April/);await p.locator('#tdFreshOk').click()
   // 3 · Rätsel: Der Knopf führt zur Taktik und gilt als gelesen.
-  assert.match(await box.locator('h4').innerText(),/2.?000/);await fits('raetsel');await p.locator('#tdFreshGo').click();await p.waitForFunction(()=>view!=='heute');await p.evaluate(()=>goTab('heute'));assert.equal(await box.count(),0)
+  assert.match(await box.locator('.tdtx b').textContent(),/2.?000/);await fits('raetsel');await auf();await p.locator('#tdFreshGo').click();await p.waitForFunction(()=>view!=='heute');await p.evaluate(()=>goTab('heute'));assert.equal(await box.count(),0)
   // Gemerkt wird es auf dem Server, Altes fällt heraus.
   await p.waitForTimeout(900);assert.deepEqual(Object.keys(p.hero().news).sort(),['r-2027-01','s-markt','s-muster-da']);await p.reload();await p.locator('#tdLos').waitFor();await p.waitForTimeout(400);assert.equal(await box.count(),0)
   // Lädt später jemand die gemeldete Geschichte, gibt es dazu noch eine Karte. Freischaltungen gehen vor.
-  await p.evaluate(()=>{__NC.news.stories[0].ready=true;HJ.s.stgQ=[3];tdRender()});assert.equal(await p.locator('#stggo').count(),1);assert.equal(await p.locator('#tdFreshOk').count(),0);await p.evaluate(()=>{HJ.s.stgQ=[];tdRender()});assert.equal(await box.locator('h4').innerText(),await T('news.story',{t:'Der <b>Markt</b>'}))
-  await p.locator('#tdFreshGo').click();await p.locator('.nargrid').waitFor();assert.equal(await p.evaluate(()=>!!HJ.s.news['s-markt-da']),true,'Zum Kalender')
+  await p.evaluate(()=>{__NC.news.stories[0].ready=true;HJ.s.stgQ=[3];tdRender()});await box.locator('button').click();assert.equal(await p.locator('#stggo').count(),1);assert.equal(await p.locator('#tdFreshOk').count(),0);await p.evaluate(()=>{tdCloseCard();HJ.s.stgQ=[];tdRender()});assert.equal(await box.locator('.tdtx b').textContent(),await T('news.story',{t:'Der <b>Markt</b>'}))
+  await auf();await p.locator('#tdFreshGo').click();await p.locator('.nargrid').waitFor();assert.equal(await p.evaluate(()=>!!HJ.s.news['s-markt-da']),true,'Zum Kalender')
   assert.deepEqual(p.errors,[],at)
  }catch(e){e.message=at+': '+e.message;throw e}finally{await p.close()}
 }
 async function quiet(browser){
  const o={viewport:{width:390,height:844}}
  // Ohne Adminrechte kommt keine Karte zu etwas, das man nicht laden kann. Ist die Geschichte da, erfahren es alle.
- {const p=await open(browser,o,'de',old(),NEWS,'');try{await p.locator('#tdRow-news').waitFor();assert.match(await p.locator('#tdRow-news h4').innerText(),/Der Mustertag/);await p.evaluate(()=>narAlbum());await p.locator('.nargrid').waitFor();assert.equal(await p.locator('a[href*="/settings/"]').count(),0,'Kein Weg in die Verwaltung');assert.deepEqual(p.errors,[])}finally{await p.close()}}
+ {const p=await open(browser,o,'de',old(),NEWS,'');try{await p.locator('[data-row="news"]').waitFor();assert.match(await p.locator('[data-row="news"] .tdtx b').textContent(),/Der Mustertag/);await p.evaluate(()=>narAlbum());await p.locator('.nargrid').waitFor();assert.equal(await p.locator('a[href*="/settings/"]').count(),0,'Kein Weg in die Verwaltung');assert.deepEqual(p.errors,[])}finally{await p.close()}}
  // Ganz Neue haben anderes zu tun, Anfänger noch keine Taktik. Ohne Neuigkeiten bleibt alles, wie es war.
- for(const [name,hero,news] of [['Neu',null,NEWS],['Stufe 1',{...old(),stg:1},{stories:[],puzzles:NEWS.puzzles}],['Keine',old(),null],['Alter Server',old(),undefined]]){const p=await open(browser,o,'de',hero,news===undefined?null:news);try{await p.waitForTimeout(400);if(name==='Stufe 1')assert.equal(await p.evaluate(()=>{HJ.s.stg=1;HJ.s.stgQ=[];tdRender();return stgCur()}),1);assert.equal(await p.locator('#tdFreshOk').count(),0,name);assert.deepEqual(p.errors,[])}finally{await p.close()}}
+ for(const [name,hero,news] of [['Neu',null,NEWS],['Stufe 1',{...old(),stg:1},{stories:[],puzzles:NEWS.puzzles}],['Keine',old(),null],['Alter Server',old(),undefined]]){const p=await open(browser,o,'de',hero,news===undefined?null:news);try{await p.waitForTimeout(400);if(name==='Stufe 1')assert.equal(await p.evaluate(()=>{HJ.s.stg=1;HJ.s.stgQ=[];tdRender();return stgCur()}),1);assert.equal(await p.locator('#tdFreshOk,[data-row="news"]').count(),0,name);assert.deepEqual(p.errors,[])}finally{await p.close()}}
 }

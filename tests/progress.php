@@ -76,10 +76,12 @@ namespace {
 	// 3 · Zwei Geräte bauen auf demselben Stand auf. B speichert zuerst, A danach mit weniger Punkten.
 	$b = ['xp' => 1020, 'last' => 200, 'was' => 103, 'done' => ['dorf1' => 1, 'dorf2' => 2], 'stars' => ['dorf1' => 1, 'dorf2' => 3], 'cnt' => ['tac' => 9, 'own' => 1], 'elo' => 950, 'eloN' => 15, 'eloH' => [['t' => 1, 'r' => 950]],
 		'opp' => ['lotte' => ['w' => 3, 'd' => 0, 'l' => 1]], 'badges' => [['type' => 'x', 'ts' => 5]], 'study' => ['clean' => ['a' => '2026-12-24']], 'streak' => ['n' => 4, 'last' => '2026-12-25'], 'title' => 'Wanderer', 'duel' => null,
-		'ixe' => [['a' => 10, 'q' => 'taktik', 'ok' => 1, 'id' => 'a'], ['a' => 30, 'q' => 'mini', 'ok' => 0, 'id' => 'c']]];
+		'ixe' => [['a' => 10, 'q' => 'taktik', 'ok' => 1, 'id' => 'a'], ['a' => 30, 'q' => 'mini', 'ok' => 0, 'id' => 'c']],
+		'tl' => ['d' => '2027-01-02', 'l' => [['i' => 'karten', 't' => 'Karten'], ['i' => 'bs-iso', 't' => 'B']]]];
 	$a = ['xp' => 935, 'last' => 210, 'was' => 103, 'done' => ['dorf1' => 1, 'dorf3' => 3], 'stars' => ['dorf1' => 2], 'cnt' => ['tac' => 4, 'own' => 5], 'elo' => 900, 'eloN' => 14, 'eloH' => [], 'opp' => ['lotte' => ['w' => 1, 'd' => 0, 'l' => 1], 'ben' => ['w' => 1, 'd' => 0, 'l' => 0]],
 		'badges' => [['type' => 'y', 'ts' => 7]], 'study' => ['clean' => ['b' => '2026-12-25'], 'intro' => '2026-12-20'], 'streak' => ['n' => 1, 'last' => '2026-12-24'], 'pro' => true,
-		'ixe' => [['a' => 10, 'q' => 'taktik', 'ok' => 1, 'id' => 'a'], ['a' => 20, 'q' => 'ende', 'ok' => 1, 'id' => 'b']]];
+		'ixe' => [['a' => 10, 'q' => 'taktik', 'ok' => 1, 'id' => 'a'], ['a' => 20, 'q' => 'ende', 'ok' => 1, 'id' => 'b']],
+		'tl' => ['d' => '2027-01-02', 'l' => [['i' => 'bs-iso', 't' => 'A'], ['i' => 'task-tac', 't' => 'Taktik']]]];
 	check(!isset($hero($b)->merged), 'Gerät B passt noch');
 	$m = $hero($a)->merged ?? null;
 	check($m !== null && $m == $now(), 'zusammengeführt und zurückgeschickt');
@@ -89,6 +91,7 @@ namespace {
 	check($m->opp->lotte->w === 3 && $m->opp->ben->w === 1, 'Bilanzen');
 	check(array_column($m->badges, 'type') === ['y', 'x'] && (array)$m->study->clean == ['a' => '2026-12-24', 'b' => '2026-12-25'] && $m->study->intro === '2026-12-20', 'Abzeichen und Übungen');
 	check(array_map(fn ($e) => $e->id, $m->ixe) === ['a', 'b', 'c'], 'Übungen im Index: beide Geräte, nach Zeit, nichts doppelt');
+	check($m->tl->d === '2027-01-02' && array_map(fn ($e) => $e->i, $m->tl->l) === ['karten', 'bs-iso', 'task-tac'], 'heute Geschafftes: beide Geräte, nichts doppelt');
 	check($m->streak->n === 4 && $m->title === 'Wanderer' && $m->pro === true && $m->pub === false && $m->last === 211, 'Serie, Titel, Sichtbarkeit, neuer Stand');
 	// Dasselbe noch einmal zu schicken ändert nichts mehr.
 	$again = $hero($a)->merged;

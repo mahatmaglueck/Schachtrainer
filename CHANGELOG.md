@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.95.65 – 2027-01-02
+
+- **„Heute“ ist jetzt deine Liste zum Abhaken**: Oben steht „Heute zu tun“ mit allem, was zum Lernen dran ist. Ein Tipp startet die Aufgabe.
+- Was du geschafft hast, bleibt bis zum Abend mit goldenem Haken stehen. Ein Balken zeigt, wie weit du bist, auf allen deinen Geräten.
+- Die Liste wird tagsüber nicht länger. Was neu fällig wird, kommt am nächsten Tag dazu. Nur Aufgaben von deinem Dozenten erscheinen sofort.
+- Der goldene Knopf geht die Liste der Reihe nach durch.
+- Reise, Tagesrätsel, Wochenziel und Herausforderungen stehen darunter bei „Außerdem“. Wartet ein Freund auf deinen Zug, steht das dort ganz vorn.
+
 ## 1.95.64 – 2027-01-01
 
 - **Live zuschauen bei Partien gegen Bots**: Unter „Teilen“ steht jetzt neben Stellung und Partie auch „Live zuschauen“. Du wählst, wer zusehen darf, und schickst den Link weiter. Jeder Zug erscheint dort von selbst.

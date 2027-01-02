@@ -349,6 +349,13 @@ async function hjSync() {
         h.ixe = HJ.s.ixe = ixVereint(HJ.s.ixe, h.ixe);
         ls.set('ot-hero', JSON.stringify(HJ.s));
       }
+      // Heute Geschafftes von beiden Geräten
+      if (h.tl || HJ.s.tl) {
+        const l = tdFertig(),
+          dort = h.tl?.d === hjToday() ? h.tl.l : [];
+        h.tl = HJ.s.tl = { d: hjToday(), l: [...l, ...dort.filter(x => !l.some(y => y.i === x.i))] };
+        ls.set('ot-hero', JSON.stringify(HJ.s));
+      }
       if (h.mist || HJ.s.mist) {
         h.mist = HJ.s.mist = mistMerge(HJ.s.mist, h.mist);
         ls.set('ot-hero', JSON.stringify(HJ.s));
