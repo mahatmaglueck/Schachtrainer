@@ -58,6 +58,19 @@ module.exports=async function faellig(browser,out){
    assert.deepEqual(await p.evaluate(()=>{const n=()=>tdListe().filter(x=>!x.task).map(x=>x.id).sort()+'',setz=L=>{const P=JSON.parse(ls.get('ot-today','null'));P.tasks=L;ls.set('ot-today',JSON.stringify(P))},alt=ls.get('ot-today','null'),vor=n(),lesson={...olSpec(0,tdMethod().id,true),rep:0};setz([]);const ohne=n();setz([{id:'opening',ic:'rep',action:'opening',lesson,t:olTitle(lesson),s:'',min:1}]);const mit=n(),haken=tdListe().filter(x=>x.done).length;ls.set('ot-today',alt);const r=[ohne.includes('line-0'),mit.includes('line-0'),haken,n()===vor];return r}),[true,false,0,true])
    // Auf einem anderen Gerät geschafft: Hier steht dasselbe mit Haken.
    assert.deepEqual(await p.evaluate(()=>{const x=tdListe().find(x=>!x.done&&!x.task),m=tdListe().length;HJ.s.tl={d:hjToday(),l:[{i:x.id,t:x.t,a:x.art,g:'handy'},{i:'weg-1',t:'Nur dort',a:{ic:'book'},g:'handy'}]};tdListPaint();const L=tdListe(),r=[L.find(y=>y.id===x.id).done,L[0].t,L.length-m,document.querySelectorAll('#tdListe .tdOk').length];HJ.s.tl={d:hjToday(-1),l:HJ.s.tl.l};tdListPaint();r.push(document.querySelectorAll('#tdListe .tdOk').length);HJ.s.tl=null;return r}),[true,'Nur dort',1,2,0])
+   // „Weiter“ geht die Liste so durch, wie sie dasteht: von der begonnenen Zeile nach unten, dann oben weiter. Jede Zeile kommt einmal.
+   const reihe=await p.evaluate(()=>{
+    const merk=Object.fromEntries(['ot-today','ot-heute','ot-lm','ot-endg'].map(k=>[k,ls.get(k,'null')])),tl=HJ.s.tl,P0=JSON.parse(ls.get('ot-today','null')),lesson={...olSpec(0,tdMethod().id,true),rep:3},aus=[]
+    for(const k of [0,2,4]){
+     ls.set('ot-today',JSON.stringify({...P0,tasks:[{id:'opening',ic:'rep',action:'opening',lesson,t:olTitle(lesson),s:'',min:1}]}));ls.set('ot-heute','null');HJ.s.tl=null
+     const offen=tdListe().filter(x=>!x.done&&(x.task||x.rest)),soll=offen.map(x=>x.id),ist=[];offen[k].go()
+     for(let n=0;n<40;n++){
+      if(ist.at(-1)!==TDL.zeile)ist.push(TDL.zeile)
+      if(TDL.task){const P=JSON.parse(ls.get('ot-today','null'));for(const t of P.tasks)if(t.id===TDL.task)t.done=true;ls.set('ot-today',JSON.stringify(P))}
+      const w=trainingOn();if(!w||w.home)break;w.go()}
+     aus.push([ist+'',[...soll.slice(k),...soll.slice(0,k)]+'']);goTab('heute')}
+    for(const [k,v] of Object.entries(merk))ls.set(k,v);HJ.s.tl=tl;tdRender();return aus})
+   for(const [ist,soll] of reihe)assert.equal(ist,soll,'„Weiter“ folgt der Liste');assert.ok(reihe[0][1].split(',').length>6)
    // Eigene Fehler: höchstens drei am Tag, jede gelöste Stellung zählt herunter
    const eigene=()=>p.evaluate(()=>tdFaelligAlle(tdPlan().tasks).reduce((s,x)=>s+(x.n||1),0)),ohne=await eigene()
    await p.evaluate(()=>{MISTS.by={hang:[1,2,3,4,5].map(i=>({t:'hang',game:i,ply:4,fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',pre:'abcde'[i-1]+'2'+'abcde'[i-1]+'4',best:'e7e5',mine:'a7a6',opp:'Test',at:1.7e9+i}))}})

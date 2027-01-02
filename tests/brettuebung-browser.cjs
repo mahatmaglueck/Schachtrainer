@@ -24,9 +24,9 @@ async function brettuebung(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:99,elo:1050,eloN:14}})
  gruppe.out=out;const N=Object.keys(UEBUNG),fehler=[]
  await Promise.all([0,1,2,3].map(async k=>{for(let i=k;i<N.length;i+=4)await one(browser,out,N[i],i%2?1280:390).catch(e=>fehler.push(N[i]+': '+String(e.message).split('\n')[0]))}))
- await Promise.all([meister,falsch,wenig,gruppe,live].map(f=>f(browser).catch(e=>fehler.push(f.name+': '+String(e.message).split('\n')[0]))))
+ await Promise.all([meister,falsch,frueh,ansehen,wenig,gruppe,live].map(f=>f(browser).catch(e=>fehler.push(f.name+': '+String(e.message).split('\n')[0]))))
  assert.deepEqual(fehler,[])
- console.log('PASS: Üben auf dem elektronischen Brett in '+N.length+' Übungen, dazu Nachspielen, Gemeinsam lösen, Live auf Lichess, falsche Züge und die Wahl der nächsten Aufgabe')
+ console.log('PASS: Üben auf dem elektronischen Brett in '+N.length+' Übungen, dazu Nachspielen, Gemeinsam lösen, Live auf Lichess, falsche und zu frühe Züge und die Wahl der nächsten Aufgabe')
 }
 // Ein leeres Brett verbinden. B.stell(fen) stellt alles auf, B.zug(fen,zug) zieht, B.lichter() liest, was leuchtet
 async function brett(p){
@@ -81,6 +81,25 @@ async function falsch(browser){await seite(browser,'selbst',async(p,w)=>{
  await p.evaluate(()=>B.stell(ebSpiel().g.fen()));await w(()=>EB.stand&&EB.da,null,'Aufbau');const fen=await p.evaluate(()=>ebSpiel().g.fen())
  await p.evaluate(f=>B.zug(f,'a2a3'),fen);await w(()=>errs===1,null,'falscher Zug zählt');await w(()=>B.lichter()==='a2,a3'&&B.text(),null,'zeigt den Weg zurück');await p.waitForTimeout(1500);assert.equal(await p.evaluate(()=>errs),1,'zählt nur einmal')
  await p.evaluate(f=>B.stell(f),fen);await w(()=>!B.text()&&EB.da,null,'zurückgestellt');const v=await p.evaluate(()=>[ply,line.uci[ply]]);await p.evaluate(([f,u])=>B.zug(f,u),[fen,v[1]]);await w(v=>ply>v,v[0],'danach zählt der richtige')
+})}
+// Zu früh: ein Zug, der erst später drankommt, und einer, bevor der Gegenzug auf dem Brett steht
+async function frueh(browser){await seite(browser,'selbst',async(p,w)=>{
+ await p.evaluate(()=>B.stell(ebSpiel().g.fen()));await w(()=>EB.stand&&EB.da,null,'Aufbau');const a=await p.evaluate(()=>({fen:ebSpiel().g.fen(),ply,jetzt:line.uci[ply],dann:line.uci[ply+2]}))
+ await p.evaluate(a=>B.zug(a.fen,a.dann),a);await w(()=>errs===1,null,'falscher Zug zählt');assert.equal(await p.evaluate(a=>{const g=new Chess(a.fen);return drillWort===T('ol.later',{m:de(mvUci(g,a.dann).san)})},a),true,'sagt, dass der Zug später kommt')
+ await p.evaluate(a=>B.stell(a.fen),a);await w(()=>!B.text()&&EB.da,null,'zurückgestellt');await p.evaluate(a=>B.zug(a.fen,a.jetzt),a);await w(a=>ply===a.ply+2&&!busy&&B.text()&&B.lichter(),a,'Gegenzug leuchtet')
+ // Der eigene nächste Zug steht schon da, der Gegenzug nicht
+ const vor=await p.evaluate(a=>{const u=line.uci[a.ply+1],g=new Chess(ebSpiel().g.fen());mvUci(g,a.dann);B.ziel=g.fen();const s=[...ebStellung(B.ziel)],f=ebFeldNr(u.slice(0,2)),t=ebFeldNr(u.slice(2,4));s[f]=s[t];s[t]='.';s.forEach((x,i)=>B.setz(bgFeld(i),x));FB.push();return[u.slice(0,2),u.slice(2,4)]},a)
+ await w(()=>B.text().startsWith(T('bs.frueh',{m:''}).trim()),null,'bittet zu warten');assert.equal(await p.evaluate(()=>B.lichter()),[...vor].sort().join(),'nur der fehlende Zug leuchtet');assert.equal(await p.evaluate(()=>ply),a.ply+2);assert.ok(await p.evaluate(()=>$('bsSagt').getBoundingClientRect().right<=innerWidth+1))
+ await p.evaluate(()=>B.stell(B.ziel));await w(a=>ply>a.ply+2,a,'danach zählt der eigene Zug von selbst');assert.equal(await p.evaluate(()=>errs),1,'zu früh ist kein Fehler')
+})}
+// Beim Ansehen zieht man für beide Seiten: auch dort der Reihe nach
+async function ansehen(browser){await seite(browser,'erklaert',async(p,w)=>{
+ await p.evaluate(()=>B.stell(ebSpiel().g.fen()));await w(()=>EB.stand&&EB.da,null,'Aufbau');const a=await p.evaluate(()=>({fen:ebSpiel().g.fen(),ply,L:line.uci.slice(ply,ply+3)}))
+ await p.evaluate(a=>B.zug(a.fen,a.L[2]),a);await w(()=>B.text().includes(T('bs.um',{m:''}).trim())&&B.text().startsWith(T('ol.later',{m:'#'}).split('#')[0].trim()),null,'kommt später');await p.evaluate(a=>B.stell(a.fen),a);await w(()=>!B.text()&&EB.da,null,'zurück')
+ await p.evaluate(a=>B.zug(a.fen,a.L[0]),a);await w(a=>ply===a.ply+1&&EB.bis===EB.zahl&&!B.text(),a,'erster Zug')
+ await p.evaluate(a=>{const g=new Chess(a.fen);mvUci(g,a.L[0]);const h=thinkTurn(g,g.turn()==='w'?'b':'w');mvUci(h,a.L[2]);B.stell(h.fen());mvUci(g,a.L[1]);mvUci(g,a.L[2]);B.ziel=g.fen()},a)
+ await w(a=>B.text().startsWith(T('bs.frueh',{m:''}).trim())&&B.lichter()===[a.L[1].slice(0,2),a.L[1].slice(2,4)].sort().join(),a,'bittet zu warten');assert.equal(await p.evaluate(()=>ply),a.ply+1)
+ await p.evaluate(()=>B.stell(B.ziel));await w(a=>ply===a.ply+3,a,'beide Züge zählen')
 })}
 // Die nächste Aufgabe: auf dem leeren Brett die mit den wenigsten Figuren, sonst die mit dem kleinsten Umbau. Ohne Brett fragt die App nur einmal
 async function wenig(browser){await seite(browser,'selbst',async p=>{

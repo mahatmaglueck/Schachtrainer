@@ -505,6 +505,12 @@ function olFreiFalsch(o, von, nach) {
   f.sauber = false;
   f.wort = lehrSie(olWarum(line, ply, von + nach));
 }
+// Der eigene Zug stimmt, kommt in dieser Variante aber erst später.
+function olSpaeter(l, i, u) {
+  const figur = k => new Chess(lineFullFen(l, k)).get(u.slice(0, 2))?.type,
+    k = l.uci.findIndex((x, k) => k > i && (k - i) % 2 === 0 && x.slice(0, 4) === u.slice(0, 4));
+  return k > 0 && figur(k) === figur(i);
+}
 // Warum der Zug u an der Stelle i dieser Variante nicht passt
 function olWarum(l, i, u) {
   const pos = lineFullFen(l, i),
@@ -517,13 +523,15 @@ function olWarum(l, i, u) {
     soll = nachZug(l.uci[i]);
   // Steht der Zug in einer anderen Eröffnung an derselben Stelle, ist er gut, nur hier nicht dran.
   const auch = DATA.some(d => d.lines.some(x => x.uci[i]?.slice(0, 4) === u.slice(0, 4) && x.fen[i] === l.fen[i]));
-  return auch
-    ? T('ol.also', { m: de(soll.m.san) })
-    : openMate(g)
-      ? T('ol.mate', { m: de(m.san) })
-      : openWorst(g).loss > openWorst(soll.g).loss
-        ? T('ol.loses', { m: de(m.san) })
-        : T('ol.other', { m: de(m.san) });
+  return openMate(g)
+    ? T('ol.mate', { m: de(m.san) })
+    : olSpaeter(l, i, u)
+      ? T('ol.later', { m: de(m.san) })
+      : auch
+        ? T('ol.also', { m: de(soll.m.san) })
+        : openWorst(g).loss > openWorst(soll.g).loss
+          ? T('ol.loses', { m: de(m.san) })
+          : T('ol.other', { m: de(m.san) });
 }
 // Die nächste Lektion dieser Eröffnung, auch wenn der Lernplan heute keine mehr vorsieht
 function olFolge(o) {

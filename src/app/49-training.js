@@ -229,33 +229,40 @@ function trainingHome() {
 // Partie und Reise bekommen ihren eigenen Start auf „Heute“, ebenso das Ende des Plans und die Lernprobe.
 function trainingOn() {
   if (!TDL.run) return null;
-  if (TDL.due) return trainingDue() || trainingHome();
+  if (TDL.due) return trainingWeiter() || trainingHome();
   if (!TDL.task) return null;
-  const { P, tasks } = tdPlan(),
-    own = P.tasks.find(t => t.id === TDL.task);
+  const own = tdPlan().P.tasks.find(t => t.id === TDL.task);
   if (!own?.done) return null;
-  // Partie und Reise sind keine Pflicht. Davor kommt alles, was heute noch zu lernen ist.
-  const next = tasks.find(t => !t.done && TR_PLAN.includes(t.action));
   if (own.probe) return trainingHome();
-  return next ? { t: T('train.next'), go: () => trainingLaunch(next) } : trainingDue() || trainingHome();
+  return trainingWeiter() || trainingHome();
 }
-/* „Wiederholen“ auf „Heute“ besteht aus mehreren Gruppen. Nach jeder geht es mit der nächsten weiter, bis nichts mehr fällig ist
-   (Wunsch von René, 28.12.2026). Dieselbe Gruppe kommt nur wieder, wenn darin etwas geschafft wurde. Sonst liefe eine Eröffnung,
-   die noch nicht sitzt, im Kreis. Danach folgt, was im Tagesplan noch offen ist. */
+/* „Weiter“ geht die Liste „Heute zu tun“ genau so durch, wie sie dasteht (Wunsch von René, 2.1.2027): von der Zeile, die gerade geübt
+   wurde, nach unten, danach oben, was noch offen ist. Dieselbe Gruppe kommt nur wieder, wenn darin etwas geschafft wurde. Sonst liefe
+   eine Eröffnung, die noch nicht sitzt, im Kreis. Partie, Reise und Aufgaben vom Dozenten beginnen auf „Heute“. */
 const TR_PLAN = ['opening', 'tac', 'end', 'study', 'lp', 'again', 'own'];
 function trainingDueRest() {
-  return tdFaelligAlle(tdPlan().tasks).filter(x => tdDran(x.id) && !(TDL.due?.[x.id] <= (x.n || 1)));
+  return tdFaelligAlle(tdPlan().tasks).filter(x => tdDran(x.id) && !trainingWar(x));
 }
-function trainingDue() {
-  const x = trainingDueRest()[0];
-  if (x) return { t: T('train.on', { t: tdKurz(x.t) }), go: () => trainingDueGo(x) };
-  const next = TDL.due && tdPlan().tasks.find(t => !t.done && TR_PLAN.includes(t.action));
-  return next ? { t: T('train.next'), go: () => trainingLaunch(next) } : null;
+const trainingWar = x => TDL.war?.[x.id] <= (x.n || 1);
+function trainingWeiter() {
+  const L = tdListe(),
+    i = Math.max(
+      0,
+      L.findIndex(x => x.id === TDL.zeile),
+    );
+  for (const z of [...L.slice(i), ...L.slice(0, i)]) {
+    if (z.done) continue;
+    if (z.task && TR_PLAN.includes(z.task.action)) return { t: T('train.next'), go: () => trainingLaunch(z.task) };
+    const x = z.rest?.find(x => !trainingWar(x));
+    if (x) return { t: T('train.on', { t: tdKurz(x.t) }), go: () => trainingDueGo(x) };
+  }
+  return null;
 }
 function trainingDueGo(x) {
-  const due = { ...TDL.due, [x.id]: x.n || 1 };
+  TDL.zeile = tdZeileId(x.id);
+  TDL.war = { ...TDL.war, [x.id]: x.n || 1 };
   trainingLaunch({ go: x.go });
-  TDL.due = due;
+  TDL.due = true;
 }
 // Wie viel heute noch zu wiederholen ist, in einem Satz
 function trainingLeft() {
@@ -266,7 +273,10 @@ const trainingEnd = () => trainingOn() || trainingHome();
 function trainingLaunch(item) {
   HJ.train = null;
   TDL.task = (!item.done && item.id) || null;
-  if (item.id) TDL.due = null;
+  if (item.id) {
+    TDL.due = null;
+    TDL.zeile = 'task-' + item.id;
+  }
   hjBackHide();
   trainingPending = ['opening', 'tac', 'end', 'study', 'lp'].includes(item.action) ? tdMethod() : null;
   try {

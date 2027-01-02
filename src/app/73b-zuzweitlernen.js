@@ -176,7 +176,12 @@ function zlFalsch(L, i, u) {
   } else if (h !== 'keine' && (L.st === 'guide' || h === 'viel')) {
     hintSq = zlSoll()[0].slice(0, 2);
     L.wort = anders || olWarum(L.l, i, u);
-  } else L.wort = anders || `${zlSan(u)} ist nicht der Theoriezug. Versuch es nochmal.`;
+  } else
+    L.wort =
+      anders ||
+      (olSpaeter(L.l, i, u)
+        ? T('ol.later', { m: zlSan(u) })
+        : `${zlSan(u)} ist nicht der Theoriezug. Versuch es nochmal.`);
   // Falle und Geheimauftrag haben schon ihren eigenen Satz.
   L.wort = [!anders && zcTadel(), L.wort].filter(Boolean).join(' ');
   zlAb();

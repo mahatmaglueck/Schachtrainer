@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.66 – 2027-01-02
+
+- **„Weiter“ folgt der Liste auf „Heute“**: Nach einer Aufgabe kommt die, die in der Liste darunter steht. Am Ende geht es oben mit dem weiter, was noch offen ist. Auch das Training aus deinen Partien gehört jetzt dazu.
+- **Zu früh gezogen**: Spielst du in einer Eröffnung einen Zug, der erst später drankommt, sagt dir der Trainer genau das. Bisher hieß es nur, der Zug sei falsch.
+- **Elektronisches Brett**: Hast du schon gezogen, bevor der Zug des Gegners auf dem Brett steht, sollst du kurz warten, und der fehlende Zug leuchtet. Stellst du ihn nach, zählt dein Zug von selbst.
+
 ## 1.95.65 – 2027-01-02
 
 - **„Heute“ ist jetzt deine Liste zum Abhaken**: Oben steht „Heute zu tun“ mit allem, was zum Lernen dran ist. Ein Tipp startet die Aufgabe.
